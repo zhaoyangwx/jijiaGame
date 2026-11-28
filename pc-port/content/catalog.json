@@ -1,0 +1,6947 @@
+{
+  "Source": "\u88C5\u7532\u7279\u6218\u961F.jar:fe",
+  "Machines": [
+    {
+      "Id": 0,
+      "Reserved": 0,
+      "Flags": 523,
+      "MovementType": 1,
+      "Skills": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u7A81\u51FB\u8005"
+    },
+    {
+      "Id": 1,
+      "Reserved": 1,
+      "Flags": 514,
+      "MovementType": 1,
+      "Skills": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        25,
+        26,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "Name": "\u4FEE\u7406\u5458"
+    },
+    {
+      "Id": 2,
+      "Reserved": 2,
+      "Flags": 384,
+      "MovementType": 0,
+      "Skills": [
+        0,
+        13,
+        14,
+        15,
+        22,
+        23,
+        24,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u5BFC\u5F39\u5175"
+    },
+    {
+      "Id": 3,
+      "Reserved": 3,
+      "Flags": 513,
+      "MovementType": 1,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u683C\u6597\u5175"
+    },
+    {
+      "Id": 4,
+      "Reserved": 4,
+      "Flags": 80,
+      "MovementType": 0,
+      "Skills": [
+        0,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u72D9\u51FB\u624B"
+    },
+    {
+      "Id": 5,
+      "Reserved": 5,
+      "Flags": 546,
+      "MovementType": 1,
+      "Skills": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        22,
+        23,
+        24,
+        25,
+        26,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        42,
+        43,
+        44
+      ],
+      "Name": "\u5E72\u6270\u8005"
+    },
+    {
+      "Id": 6,
+      "Reserved": 6,
+      "Flags": 515,
+      "MovementType": 1,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u4FA6\u5BDF\u5458"
+    },
+    {
+      "Id": 7,
+      "Reserved": 7,
+      "Flags": 534,
+      "MovementType": 0,
+      "Skills": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u6B7C\u706D\u8005"
+    },
+    {
+      "Id": 8,
+      "Reserved": 8,
+      "Flags": 80,
+      "MovementType": 2,
+      "Skills": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u5766\u514B"
+    },
+    {
+      "Id": 9,
+      "Reserved": 9,
+      "Flags": 6,
+      "MovementType": 4,
+      "Skills": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u76F4\u5347\u673A"
+    },
+    {
+      "Id": 10,
+      "Reserved": 10,
+      "Flags": 128,
+      "MovementType": 3,
+      "Skills": [
+        13,
+        14,
+        15,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u5BFC\u5F39\u8F66"
+    },
+    {
+      "Id": 11,
+      "Reserved": 11,
+      "Flags": 2,
+      "MovementType": 2,
+      "Skills": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "Name": "\u8FD0\u8F93\u8F66"
+    },
+    {
+      "Id": 12,
+      "Reserved": 12,
+      "Flags": 2,
+      "MovementType": 3,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u88C5\u7532\u8F66"
+    },
+    {
+      "Id": 13,
+      "Reserved": 13,
+      "Flags": 8,
+      "MovementType": 3,
+      "Skills": [
+        7,
+        8,
+        9,
+        25,
+        26,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u6B66\u88C5\u6218\u8F66"
+    },
+    {
+      "Id": 14,
+      "Reserved": 8,
+      "Flags": 22,
+      "MovementType": 2,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u5766\u514B"
+    },
+    {
+      "Id": 15,
+      "Reserved": 9,
+      "Flags": 16,
+      "MovementType": 4,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u91CD\u88C5\u76F4\u5347\u673A"
+    },
+    {
+      "Id": 16,
+      "Reserved": 10,
+      "Flags": 128,
+      "MovementType": 3,
+      "Skills": [
+        13,
+        14,
+        15,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u5BFC\u5F39\u8F66"
+    },
+    {
+      "Id": 17,
+      "Reserved": 11,
+      "Flags": 4,
+      "MovementType": 2,
+      "Skills": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        25,
+        26,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u91CD\u88C5\u8FD0\u8F93\u8F66"
+    },
+    {
+      "Id": 18,
+      "Reserved": 12,
+      "Flags": 64,
+      "MovementType": 3,
+      "Skills": [
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u7532\u8F66"
+    },
+    {
+      "Id": 19,
+      "Reserved": 13,
+      "Flags": 256,
+      "MovementType": 3,
+      "Skills": [
+        13,
+        14,
+        15,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u6218\u8F66"
+    },
+    {
+      "Id": 20,
+      "Reserved": 0,
+      "Flags": 523,
+      "MovementType": 1,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u91CD\u88C5\u7A81\u51FB\u8005"
+    },
+    {
+      "Id": 21,
+      "Reserved": 1,
+      "Flags": 518,
+      "MovementType": 1,
+      "Skills": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "Name": "\u91CD\u88C5\u4FEE\u7406\u5175"
+    },
+    {
+      "Id": 22,
+      "Reserved": 4,
+      "Flags": 80,
+      "MovementType": 0,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u72D9\u51FB\u624B"
+    },
+    {
+      "Id": 23,
+      "Reserved": 2,
+      "Flags": 384,
+      "MovementType": 0,
+      "Skills": [
+        0,
+        13,
+        14,
+        15,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u5BFC\u5F39\u5175"
+    },
+    {
+      "Id": 24,
+      "Reserved": 3,
+      "Flags": 513,
+      "MovementType": 1,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u91CD\u88C5\u683C\u6597\u5175"
+    },
+    {
+      "Id": 25,
+      "Reserved": 5,
+      "Flags": 546,
+      "MovementType": 1,
+      "Skills": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        42,
+        43,
+        44
+      ],
+      "Name": "\u91CD\u88C5\u5E72\u6270\u8005"
+    },
+    {
+      "Id": 26,
+      "Reserved": 7,
+      "Flags": 534,
+      "MovementType": 0,
+      "Skills": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u91CD\u88C5\u6B7C\u706D\u8005"
+    },
+    {
+      "Id": 27,
+      "Reserved": 3,
+      "Flags": 521,
+      "MovementType": 5,
+      "Skills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u683C\u6597\u5175"
+    },
+    {
+      "Id": 28,
+      "Reserved": 4,
+      "Flags": 82,
+      "MovementType": 5,
+      "Skills": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u72D9\u51FB\u624B"
+    },
+    {
+      "Id": 29,
+      "Reserved": 7,
+      "Flags": 534,
+      "MovementType": 5,
+      "Skills": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "Name": "\u6B7C\u706D\u8005"
+    },
+    {
+      "Id": 30,
+      "Reserved": 0,
+      "Flags": 900,
+      "MovementType": 5,
+      "Skills": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "Name": "\u6307\u6325\u5B98"
+    }
+  ],
+  "Skills": [
+    {
+      "Id": 0,
+      "Icon": 0,
+      "Name": "\u9ED8\u5951",
+      "Description": "\u8303\u56F4\u653B\u51FB\u4E0D\u4F1A\u51FB\u4E2D\u540C\u4F34",
+      "Values": [
+        2,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 1,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 1,
+      "Icon": 1,
+      "Name": "\u8FDE\u51FB1",
+      "Description": "\u653B\u51FB\u65F6\u8FDE\u7EED\u653B\u51FB2\u6B21.\u5FC5\u6740-5,\u547D\u4E2D-10.",
+      "Values": [
+        4,
+        3,
+        1,
+        0,
+        0,
+        0,
+        -10,
+        -5,
+        0,
+        0,
+        0,
+        6
+      ],
+      "Flags": 2,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 2,
+      "Icon": 1,
+      "Name": "\u8FDE\u51FB2",
+      "Description": "\u653B\u51FB\u65F6\u8FDE\u7EED\u653B\u51FB2\u6B21.",
+      "Values": [
+        4,
+        13,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "Flags": 4194306,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 3,
+      "Icon": 1,
+      "Name": "\u8FDE\u51FB3",
+      "Description": "\u653B\u51FB\u65F6\u8FDE\u7EED\u653B\u51FB2\u6B21.\u5FC5\u6740\u002B5,\u547D\u4E2D\u002B10.",
+      "Values": [
+        4,
+        23,
+        1,
+        0,
+        0,
+        0,
+        10,
+        5,
+        0,
+        0,
+        0,
+        6
+      ],
+      "Flags": 4194306,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 4,
+      "Icon": 2,
+      "Name": "\u5148\u653B1",
+      "Description": "\u4E3B\u52A8\u653B\u51FB\u548C\u53CD\u51FB\u65F6\uFF0C\u4E00\u5B9A\u5148\u653B\u51FB\uFF0C\u5FC5\u6740\u002B5",
+      "Values": [
+        4,
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "Flags": 8,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 5,
+      "Icon": 2,
+      "Name": "\u5148\u653B2",
+      "Description": "\u4E3B\u52A8\u653B\u51FB\u548C\u53CD\u51FB\u65F6\uFF0C\u4E00\u5B9A\u5148\u653B\u51FB\uFF0C\u5FC5\u6740\u002B10\uFF0C\u547D\u4E2D\u002B10",
+      "Values": [
+        4,
+        14,
+        1,
+        0,
+        0,
+        0,
+        10,
+        10,
+        0,
+        0,
+        0,
+        3
+      ],
+      "Flags": 4194312,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 6,
+      "Icon": 2,
+      "Name": "\u5148\u653B3",
+      "Description": "\u4E3B\u52A8\u653B\u51FB\u548C\u53CD\u51FB\u65F6\uFF0C\u4E00\u5B9A\u5148\u653B\u51FB\uFF0C\u5FC5\u6740\u002B15\uFF0C\u547D\u4E2D\u002B20",
+      "Values": [
+        4,
+        21,
+        1,
+        0,
+        0,
+        0,
+        20,
+        15,
+        0,
+        0,
+        0,
+        3
+      ],
+      "Flags": 4194312,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 7,
+      "Icon": 3,
+      "Name": "\u626B\u5C041",
+      "Description": "\u672C\u56DE\u5408\u4F7F\u7528\u673A\u67AA,\u706B\u67AA\u653B\u51FB\u65F6\u5F39\u6570\u002B1,\u547D\u4E2D-10",
+      "Values": [
+        3,
+        4,
+        1,
+        0,
+        0,
+        1,
+        -10,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 16,
+      "WeaponTypes": [
+        1,
+        5,
+        2
+      ],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 8,
+      "Icon": 3,
+      "Name": "\u626B\u5C042",
+      "Description": "\u672C\u56DE\u5408\u4F7F\u7528\u673A\u67AA,\u706B\u67AA\u653B\u51FB\u65F6\u5F39\u6570\u002B1",
+      "Values": [
+        3,
+        14,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194320,
+      "WeaponTypes": [
+        1,
+        5,
+        2
+      ],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 9,
+      "Icon": 3,
+      "Name": "\u626B\u5C043",
+      "Description": "\u672C\u56DE\u5408\u4F7F\u7528\u673A\u67AA,\u706B\u67AA\u653B\u51FB\u65F6\u5F39\u6570\u002B1,\u547D\u4E2D\u002B10",
+      "Values": [
+        3,
+        25,
+        1,
+        0,
+        0,
+        1,
+        10,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194320,
+      "WeaponTypes": [
+        1,
+        5,
+        2
+      ],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 10,
+      "Icon": 4,
+      "Name": "\u4EA4\u4E921",
+      "Description": "\u4E24\u624B\u88C5\u5907\u7684\u6B66\u5668\u5404\u653B\u51FB1\u6B21",
+      "Values": [
+        4,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 11,
+      "Icon": 4,
+      "Name": "\u4EA4\u4E922",
+      "Description": "\u4E24\u624B\u88C5\u5907\u7684\u6B66\u5668\u5404\u653B\u51FB1\u6B21\uFF0C\u5FC5\u6740\u002B10\uFF0C\u547D\u4E2D\u002B10",
+      "Values": [
+        4,
+        13,
+        1,
+        0,
+        0,
+        0,
+        10,
+        10,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194308,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 12,
+      "Icon": 4,
+      "Name": "\u4EA4\u4E923",
+      "Description": "\u4E24\u624B\u88C5\u5907\u7684\u6B66\u5668\u5404\u653B\u51FB1\u6B21\uFF0C\u5FC5\u6740\u002B20\uFF0C\u547D\u4E2D\u002B20",
+      "Values": [
+        4,
+        23,
+        1,
+        0,
+        0,
+        0,
+        20,
+        20,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194308,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 13,
+      "Icon": 5,
+      "Name": "\u673A\u52A81",
+      "Description": "\u706B\u7BAD\u3001\u5BFC\u5F39\u80FD\u5728\u79FB\u52A8\u540E\u653B\u51FB,\u547D\u4E2D-15",
+      "Values": [
+        3,
+        6,
+        1,
+        0,
+        0,
+        0,
+        -15,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 32,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 14,
+      "Icon": 5,
+      "Name": "\u673A\u52A82",
+      "Description": "\u706B\u7BAD\u3001\u5BFC\u5F39\u80FD\u5728\u79FB\u52A8\u540E\u653B\u51FB",
+      "Values": [
+        3,
+        14,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194336,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 15,
+      "Icon": 5,
+      "Name": "\u673A\u52A83",
+      "Description": "\u706B\u7BAD\u3001\u5BFC\u5F39\u80FD\u5728\u79FB\u52A8\u540E\u653B\u51FB,\u547D\u4E2D\u002B20,\u5FC5\u6740\u002B5",
+      "Values": [
+        3,
+        22,
+        1,
+        0,
+        0,
+        0,
+        20,
+        5,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194336,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 16,
+      "Icon": 6,
+      "Name": "\u72D9\u51FB1",
+      "Description": "\u65E0\u89C6\u653B\u51FB\u8DEF\u7EBF\u4E0A\u7684\u540C\u4F34\u963B\u788D ,\u5FC5\u6740\u002B5",
+      "Values": [
+        2,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        3
+      ],
+      "Flags": 262144,
+      "WeaponTypes": [
+        3,
+        5
+      ],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 17,
+      "Icon": 6,
+      "Name": "\u72D9\u51FB2",
+      "Description": "\u65E0\u89C6\u653B\u51FB\u8DEF\u7EBF\u4E0A\u7684\u540C\u4F34,\u969C\u788D\u7269\u963B\u788D,\u5FC5\u6740\u002B10",
+      "Values": [
+        2,
+        12,
+        1,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        3
+      ],
+      "Flags": 4980736,
+      "WeaponTypes": [
+        3,
+        5
+      ],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 18,
+      "Icon": 6,
+      "Name": "\u72D9\u51FB3",
+      "Description": "\u65E0\u89C6\u653B\u51FB\u8DEF\u7EBF\u4E0A\u7684\u540C\u4F34,\u969C\u788D\u7269,\u654C\u4EBA\u963B\u788D,\u5FC5\u6740\u002B15",
+      "Values": [
+        2,
+        23,
+        1,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        3
+      ],
+      "Flags": 6029312,
+      "WeaponTypes": [
+        3,
+        5
+      ],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 19,
+      "Icon": 7,
+      "Name": "\u72D9\u67401",
+      "Description": "\u672C\u56DE\u5408\u547D\u4E2D\u002B30,\u5FC5\u6740\u002B10,\u4F46\u4E0D\u80FD\u79FB\u52A8\u540E\u653B\u51FB",
+      "Values": [
+        3,
+        7,
+        1,
+        0,
+        0,
+        0,
+        30,
+        10,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 64,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 20,
+      "Icon": 7,
+      "Name": "\u72D9\u67402",
+      "Description": "\u672C\u56DE\u5408\u547D\u4E2D\u002B60,\u5FC5\u6740\u002B20,\u4F46\u4E0D\u80FD\u79FB\u52A8\u540E\u653B\u51FB",
+      "Values": [
+        3,
+        15,
+        1,
+        0,
+        0,
+        0,
+        60,
+        20,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194368,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 21,
+      "Icon": 7,
+      "Name": "\u72D9\u67403",
+      "Description": "\u672C\u56DE\u5408\u547D\u4E2D\u002B100,\u5FC5\u6740\u002B30,\u4F46\u4E0D\u80FD\u79FB\u52A8\u540E\u653B\u51FB",
+      "Values": [
+        3,
+        23,
+        1,
+        0,
+        0,
+        0,
+        100,
+        30,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194368,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 22,
+      "Icon": 8,
+      "Name": "\u5F3A\u51FB1",
+      "Description": "\u5BF9\u65B9\u76FE\u9632\u5FA1\u65E0\u6548",
+      "Values": [
+        3,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 128,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 23,
+      "Icon": 8,
+      "Name": "\u5F3A\u51FB2",
+      "Description": "\u5BF9\u65B9\u76FE\u9632\u5FA1\u65E0\u6548,\u5FC5\u6740\u002B20",
+      "Values": [
+        3,
+        16,
+        1,
+        0,
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194432,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 24,
+      "Icon": 8,
+      "Name": "\u5F3A\u51FB3",
+      "Description": "\u5BF9\u65B9\u76FE\u9632\u5FA1\u65E0\u6548,\u5FC5\u6740\u002B40",
+      "Values": [
+        3,
+        26,
+        1,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        4
+      ],
+      "Flags": 4194432,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 25,
+      "Icon": 9,
+      "Name": "\u53CD\u653B1",
+      "Description": "\u5BF9\u65B9\u5148\u653B,\u7136\u540E\u4EE51.5\u500D\u653B\u51FB\u529B\u53CD\u51FB",
+      "Values": [
+        3,
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 256,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 26,
+      "Icon": 9,
+      "Name": "\u53CD\u653B2",
+      "Description": "\u5BF9\u65B9\u5148\u653B,\u7136\u540E\u4EE52\u500D\u653B\u51FB\u529B\u53CD\u51FB",
+      "Values": [
+        3,
+        21,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194816,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 27,
+      "Icon": 10,
+      "Name": "\u5F3A\u97071",
+      "Description": "\u51FB\u4E2D\u540E\u5BF9\u65B9\u4E0D\u80FD\u53CD\u51FB",
+      "Values": [
+        4,
+        12,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 1024,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 28,
+      "Icon": 10,
+      "Name": "\u5F3A\u97072",
+      "Description": "\u51FB\u4E2D\u540E\u5BF9\u65B9\u4E0D\u80FD\u53CD\u51FB\uFF0C\u5E76\u4E141\u56DE\u5408\u4E0D\u80FD\u79FB\u52A8",
+      "Values": [
+        4,
+        23,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4196352,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 29,
+      "Icon": 11,
+      "Name": "\u6218\u610F",
+      "Description": "\u53D7\u5230\u81F4\u547D\u653B\u51FB\u65F6,\u6D88\u801710AP,HP\u53D8\u62101",
+      "Values": [
+        10,
+        16,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7
+      ],
+      "Flags": 4096,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 30,
+      "Icon": 12,
+      "Name": "\u7CBE\u795E1",
+      "Description": "AP\u4E0A\u9650\u002B3",
+      "Values": [
+        0,
+        7,
+        -1,
+        9,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 0,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 31,
+      "Icon": 12,
+      "Name": "\u7CBE\u795E2",
+      "Description": "AP\u4E0A\u9650\u002B6",
+      "Values": [
+        0,
+        15,
+        -1,
+        9,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 32,
+      "Icon": 12,
+      "Name": "\u7CBE\u795E3",
+      "Description": "AP\u4E0A\u9650\u002B9",
+      "Values": [
+        0,
+        23,
+        -1,
+        9,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 33,
+      "Icon": 13,
+      "Name": "\u56DE\u590D1",
+      "Description": "AP\u56DE\u590D\u002B1",
+      "Values": [
+        0,
+        9,
+        -1,
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 0,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 34,
+      "Icon": 13,
+      "Name": "\u56DE\u590D2",
+      "Description": "AP\u56DE\u590D\u002B2",
+      "Values": [
+        0,
+        16,
+        -1,
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 35,
+      "Icon": 13,
+      "Name": "\u56DE\u590D3",
+      "Description": "AP\u56DE\u590D\u002B3",
+      "Values": [
+        0,
+        23,
+        -1,
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 36,
+      "Icon": 14,
+      "Name": "\u4FEE\u74061",
+      "Description": "\u4F7F1\u540D\u961F\u5458HP\u56DE\u590D250",
+      "Values": [
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        25,
+        5
+      ],
+      "Flags": 0,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 37,
+      "Icon": 14,
+      "Name": "\u4FEE\u74062",
+      "Description": "\u4F7F1\u540D\u961F\u5458HP\u56DE\u590D500",
+      "Values": [
+        5,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        50,
+        5
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 38,
+      "Icon": 14,
+      "Name": "\u4FEE\u74063",
+      "Description": "\u4F7F1\u540D\u961F\u5458HP\u56DE\u590D800",
+      "Values": [
+        5,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        80,
+        5
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 39,
+      "Icon": 15,
+      "Name": "\u52A0\u901F1",
+      "Description": "\u79FB\u52A8\u529B\u589E\u52A01",
+      "Values": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "Flags": 0,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 40,
+      "Icon": 15,
+      "Name": "\u52A0\u901F2",
+      "Description": "\u79FB\u52A8\u529B\u589E\u52A02",
+      "Values": [
+        2,
+        9,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 41,
+      "Icon": 15,
+      "Name": "\u52A0\u901F3",
+      "Description": "\u79FB\u52A8\u529B\u589E\u52A03",
+      "Values": [
+        2,
+        17,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "Flags": 4194304,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 42,
+      "Icon": 16,
+      "Name": "\u79FB\u52A8\u5E72\u6270",
+      "Description": "\u4F7F1\u540D\u654C\u4EBA1\u56DE\u5408\u4E0D\u80FD\u79FB\u52A8",
+      "Values": [
+        5,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        5,
+        0,
+        6
+      ],
+      "Flags": 8192,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 43,
+      "Icon": 17,
+      "Name": "\u6280\u80FD\u5E72\u6270",
+      "Description": "\u4F7F1\u540D\u654C\u4EBA1\u56DE\u5408\u4E0D\u80FD\u4F7F\u7528\u6280\u80FD",
+      "Values": [
+        5,
+        8,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        5,
+        0,
+        6
+      ],
+      "Flags": 16384,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 44,
+      "Icon": 18,
+      "Name": "\u653B\u51FB\u5E72\u6270",
+      "Description": "\u4F7F1\u540D\u654C\u4EBA1\u56DE\u5408\u4E0D\u80FD\u653B\u51FB",
+      "Values": [
+        5,
+        18,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        5,
+        0,
+        6
+      ],
+      "Flags": 32768,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 45,
+      "Icon": 19,
+      "Name": "\u63A2\u7D221",
+      "Description": "",
+      "Values": [
+        5,
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99,
+        0,
+        4
+      ],
+      "Flags": 65536,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    },
+    {
+      "Id": 46,
+      "Icon": 19,
+      "Name": "\u63A2\u7D222",
+      "Description": "",
+      "Values": [
+        5,
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99,
+        0,
+        4
+      ],
+      "Flags": 4325376,
+      "WeaponTypes": [],
+      "Rule": null,
+      "IconSheet": "skill",
+      "IconAssetVersion": "primary"
+    }
+  ],
+  "Weapons": [
+    {
+      "Id": 0,
+      "Type": 0,
+      "Name": "D6\u9488\u523A",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 1,
+      "Price": 7500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        96,
+        93,
+        1,
+        4,
+        1,
+        1,
+        -1,
+        3,
+        6,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 96,
+      "Pattern": null
+    },
+    {
+      "Id": 1,
+      "Type": 0,
+      "Name": "V362\u6C14\u538B\u9489",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 5,
+      "Price": 9000,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        105,
+        89,
+        1,
+        5,
+        2,
+        2,
+        -1,
+        5,
+        6,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 105,
+      "Pattern": null
+    },
+    {
+      "Id": 2,
+      "Type": 0,
+      "Name": "HG7\u7834\u7532\u94BB",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 11,
+      "Price": 11500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        116,
+        92,
+        1,
+        6,
+        1,
+        1,
+        -1,
+        8,
+        6,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 116,
+      "Pattern": null
+    },
+    {
+      "Id": 3,
+      "Type": 0,
+      "Name": "DU63\u6DB2\u538B\u6869\u9524",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 23,
+      "Price": 12900,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -127,
+        99,
+        1,
+        7,
+        1,
+        2,
+        -1,
+        12,
+        6,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 129,
+      "Pattern": null
+    },
+    {
+      "Id": 4,
+      "Type": 0,
+      "Name": "Z92\u578B\u51B2\u51FB\u94A2\u9489",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        107,
+        98,
+        1,
+        6,
+        1,
+        1,
+        -1,
+        20,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 107,
+      "Pattern": null
+    },
+    {
+      "Id": 5,
+      "Type": 1,
+      "Name": "MG585\u8F7B\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 7200,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        27,
+        78,
+        4,
+        5,
+        1,
+        4,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 27,
+      "Pattern": null
+    },
+    {
+      "Id": 6,
+      "Type": 1,
+      "Name": "F73\u8FDE\u5C04\u5F0F\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 5,
+      "Price": 9500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        21,
+        75,
+        6,
+        6,
+        1,
+        4,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 21,
+      "Pattern": null
+    },
+    {
+      "Id": 7,
+      "Type": 1,
+      "Name": "L29\u4F4E\u53CD\u52A8\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 11,
+      "Price": 10900,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        24,
+        95,
+        5,
+        7,
+        1,
+        4,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 24,
+      "Pattern": null
+    },
+    {
+      "Id": 8,
+      "Type": 1,
+      "Name": "K09\u5F3A\u706B\u529B\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 23,
+      "Price": 14500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        32,
+        76,
+        5,
+        8,
+        1,
+        4,
+        3,
+        10,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 32,
+      "Pattern": null
+    },
+    {
+      "Id": 9,
+      "Type": 1,
+      "Name": "AR8\u81EA\u88C5\u5F39\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        29,
+        80,
+        4,
+        7,
+        1,
+        4,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 29,
+      "Pattern": null
+    },
+    {
+      "Id": 10,
+      "Type": 2,
+      "Name": "G49\u56DE\u65CB\u91CD\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 1,
+      "Price": 9500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        32,
+        75,
+        4,
+        8,
+        2,
+        5,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 32,
+      "Pattern": null
+    },
+    {
+      "Id": 11,
+      "Type": 2,
+      "Name": "DM59\u91CD\u88C5\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 5,
+      "Price": 10700,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        36,
+        80,
+        4,
+        9,
+        2,
+        5,
+        6,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 36,
+      "Pattern": null
+    },
+    {
+      "Id": 12,
+      "Type": 2,
+      "Name": "HM28\u91CD\u578B\u673A\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 11,
+      "Price": 12500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        31,
+        81,
+        5,
+        10,
+        2,
+        5,
+        6,
+        5,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 31,
+      "Pattern": null
+    },
+    {
+      "Id": 13,
+      "Type": 2,
+      "Name": "D71\u81F4\u547D\u56DE\u65CB",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 23,
+      "Price": 13400,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        27,
+        82,
+        6,
+        11,
+        2,
+        5,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 27,
+      "Pattern": null
+    },
+    {
+      "Id": 14,
+      "Type": 2,
+      "Name": "RD84\u63A0\u593A\u8005",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        37,
+        94,
+        4,
+        10,
+        3,
+        5,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 37,
+      "Pattern": null
+    },
+    {
+      "Id": 15,
+      "Type": 3,
+      "Name": "SW769\u9730\u5F39\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 8800,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        47,
+        85,
+        3,
+        6,
+        1,
+        3,
+        3,
+        0,
+        2,
+        0,
+        0,
+        3
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 47,
+      "Pattern": null
+    },
+    {
+      "Id": 16,
+      "Type": 3,
+      "Name": "SW769\u6563\u5C04\u6A21\u5F0F",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 1,
+      "Price": 8800,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        98,
+        85,
+        1,
+        6,
+        1,
+        1,
+        3,
+        0,
+        6,
+        0,
+        1,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 98,
+      "Pattern": null
+    },
+    {
+      "Id": 17,
+      "Type": 3,
+      "Name": "P6\u9730\u5F39\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 5,
+      "Price": 9700,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        38,
+        87,
+        4,
+        7,
+        1,
+        3,
+        3,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 38,
+      "Pattern": null
+    },
+    {
+      "Id": 18,
+      "Type": 3,
+      "Name": "P6\u9730\u5F39\u67AA-\u6563\u5C04\u6A21\u5F0F",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 5,
+      "Price": 9700,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        107,
+        87,
+        1,
+        7,
+        1,
+        1,
+        3,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 107,
+      "Pattern": null
+    },
+    {
+      "Id": 19,
+      "Type": 3,
+      "Name": "Z0\u9730\u5F39\u67AA-\u6269\u6563",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 11,
+      "Price": 11000,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        120,
+        86,
+        1,
+        8,
+        1,
+        1,
+        4,
+        5,
+        6,
+        0,
+        1,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 120,
+      "Pattern": null
+    },
+    {
+      "Id": 20,
+      "Type": 3,
+      "Name": "R87\u5486\u54EE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 23,
+      "Price": 12100,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        44,
+        91,
+        4,
+        7,
+        1,
+        3,
+        4,
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 44,
+      "Pattern": null
+    },
+    {
+      "Id": 21,
+      "Type": 3,
+      "Name": "R87\u5486\u54EE-\u6563\u5C04\u6A21\u5F0F",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 23,
+      "Price": 12100,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        116,
+        91,
+        1,
+        7,
+        1,
+        3,
+        4,
+        0,
+        6,
+        0,
+        1,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 116,
+      "Pattern": null
+    },
+    {
+      "Id": 22,
+      "Type": 3,
+      "Name": "S58\u8FDE\u53D1\u9730\u5F39\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        52,
+        95,
+        3,
+        8,
+        2,
+        3,
+        9,
+        15,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 52,
+      "Pattern": null
+    },
+    {
+      "Id": 23,
+      "Type": 5,
+      "Name": "FS85\u706B\u7130\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 8500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        44,
+        94,
+        3,
+        6,
+        1,
+        3,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 44,
+      "Pattern": null
+    },
+    {
+      "Id": 24,
+      "Type": 5,
+      "Name": "FS85\u706B\u7130\u67AA-\u55B7\u5C04\u6A21\u5F0F",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 1,
+      "Price": 8500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        62,
+        82,
+        1,
+        6,
+        1,
+        1,
+        4,
+        0,
+        6,
+        0,
+        2,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 62,
+      "Pattern": null
+    },
+    {
+      "Id": 25,
+      "Type": 5,
+      "Name": "L94\u706B\u9F99",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 5,
+      "Price": 9500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        48,
+        82,
+        3,
+        7,
+        1,
+        3,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 48,
+      "Pattern": null
+    },
+    {
+      "Id": 26,
+      "Type": 5,
+      "Name": "L94\u706B\u9F99-\u55B7\u5C04\u6A21\u5F0F",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 5,
+      "Price": 9500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        66,
+        82,
+        1,
+        7,
+        1,
+        1,
+        5,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 66,
+      "Pattern": null
+    },
+    {
+      "Id": 27,
+      "Type": 5,
+      "Name": "J57\u6EB6\u89E3\u8005",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 11,
+      "Price": 10700,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        70,
+        91,
+        1,
+        8,
+        1,
+        1,
+        -1,
+        0,
+        6,
+        0,
+        2,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 70,
+      "Pattern": null
+    },
+    {
+      "Id": 28,
+      "Type": 5,
+      "Name": "IN35\u5730\u72F1\u706B",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 23,
+      "Price": 11500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        51,
+        101,
+        3,
+        9,
+        1,
+        3,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 51,
+      "Pattern": null
+    },
+    {
+      "Id": 29,
+      "Type": 5,
+      "Name": "IN35\u5730\u72F1\u706B-\u55B7\u5C04\u6A21\u5F0F",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 23,
+      "Price": 11500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        79,
+        101,
+        1,
+        9,
+        1,
+        1,
+        5,
+        0,
+        6,
+        0,
+        2,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 79,
+      "Pattern": null
+    },
+    {
+      "Id": 30,
+      "Type": 5,
+      "Name": "J62\u6EB6\u89E3\u8005\u6539",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        75,
+        107,
+        1,
+        8,
+        1,
+        1,
+        7,
+        10,
+        1,
+        0,
+        2,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 75,
+      "Pattern": null
+    },
+    {
+      "Id": 31,
+      "Type": 6,
+      "Name": "S73\u72D9\u51FB\u6B65\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 1,
+      "Price": 9100,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        102,
+        103,
+        1,
+        7,
+        2,
+        7,
+        5,
+        7,
+        6,
+        0,
+        0,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 102,
+      "Pattern": null
+    },
+    {
+      "Id": 32,
+      "Type": 6,
+      "Name": "RL75\u81EA\u52A8\u6B65\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 5,
+      "Price": 10500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        56,
+        94,
+        2,
+        8,
+        2,
+        7,
+        4,
+        8,
+        6,
+        0,
+        0,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 56,
+      "Pattern": null
+    },
+    {
+      "Id": 33,
+      "Type": 6,
+      "Name": "F67\u5F3A\u5316\u72D9\u51FB\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 11,
+      "Price": 11600,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        126,
+        99,
+        1,
+        12,
+        2,
+        7,
+        5,
+        13,
+        6,
+        0,
+        0,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 126,
+      "Pattern": null
+    },
+    {
+      "Id": 34,
+      "Type": 6,
+      "Name": "HT57\u730E\u6740\u8005",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 23,
+      "Price": 12900,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        123,
+        112,
+        1,
+        10,
+        2,
+        7,
+        4,
+        22,
+        6,
+        0,
+        0,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 123,
+      "Pattern": null
+    },
+    {
+      "Id": 35,
+      "Type": 6,
+      "Name": "C21\u7A7F\u7532\u6B65\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        121,
+        97,
+        1,
+        9,
+        2,
+        8,
+        4,
+        13,
+        1,
+        0,
+        0,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 121,
+      "Pattern": null
+    },
+    {
+      "Id": 36,
+      "Type": 4,
+      "Name": "K89\u69B4\u5F39\u67AA",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 5,
+      "Level": 1,
+      "Price": 9200,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        93,
+        72,
+        1,
+        8,
+        2,
+        6,
+        3,
+        0,
+        6,
+        0,
+        3,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 93,
+      "Pattern": null
+    },
+    {
+      "Id": 37,
+      "Type": 4,
+      "Name": "D63\u7834\u574F\u8005",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 5,
+      "Level": 5,
+      "Price": 10200,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        102,
+        79,
+        1,
+        9,
+        2,
+        6,
+        3,
+        0,
+        6,
+        0,
+        3,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 102,
+      "Pattern": null
+    },
+    {
+      "Id": 38,
+      "Type": 4,
+      "Name": "KX3\u5F3A\u51FB\u70AE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 5,
+      "Level": 11,
+      "Price": 10900,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        109,
+        81,
+        1,
+        10,
+        2,
+        6,
+        4,
+        0,
+        6,
+        0,
+        3,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 109,
+      "Pattern": null
+    },
+    {
+      "Id": 39,
+      "Type": 4,
+      "Name": "P63\u5F3A\u5316\u69B4\u5F39",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 23,
+      "Price": 11550,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        117,
+        90,
+        1,
+        12,
+        2,
+        6,
+        3,
+        5,
+        6,
+        0,
+        3,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 117,
+      "Pattern": null
+    },
+    {
+      "Id": 40,
+      "Type": 4,
+      "Name": "B12\u7206\u7834\u69B4\u5F39",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 6,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        108,
+        95,
+        1,
+        11,
+        2,
+        6,
+        4,
+        10,
+        1,
+        0,
+        3,
+        2
+      ],
+      "Item": null,
+      "Flags": 9,
+      "Rule": null,
+      "Damage": 108,
+      "Pattern": null
+    },
+    {
+      "Id": 41,
+      "Type": 8,
+      "Name": "RK56\u578B\u706B\u7BAD",
+      "Description": "\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 1,
+      "Price": 11000,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        125,
+        93,
+        1,
+        10,
+        5,
+        8,
+        3,
+        0,
+        6,
+        1,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 125,
+      "Pattern": null
+    },
+    {
+      "Id": 42,
+      "Type": 8,
+      "Name": "R43\u5F3A\u5316\u706B\u7BAD",
+      "Description": "\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 5,
+      "Price": 11500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -122,
+        95,
+        1,
+        14,
+        4,
+        8,
+        4,
+        0,
+        6,
+        1,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 134,
+      "Pattern": null
+    },
+    {
+      "Id": 43,
+      "Type": 8,
+      "Name": "RG35\u7206\u7834\u706B\u7BAD",
+      "Description": "\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 11,
+      "Price": 12300,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -110,
+        98,
+        1,
+        13,
+        5,
+        8,
+        4,
+        0,
+        6,
+        1,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 146,
+      "Pattern": null
+    },
+    {
+      "Id": 44,
+      "Type": 8,
+      "Name": "RT34\u6BC1\u706D\u706B\u7BAD",
+      "Description": "\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 23,
+      "Price": 13100,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -97,
+        103,
+        1,
+        15,
+        5,
+        8,
+        3,
+        0,
+        6,
+        1,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 159,
+      "Pattern": null
+    },
+    {
+      "Id": 45,
+      "Type": 8,
+      "Name": "RH46\u5F3A\u529B\u706B\u7BAD",
+      "Description": "\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -86,
+        108,
+        1,
+        13,
+        3,
+        8,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 170,
+      "Pattern": null
+    },
+    {
+      "Id": 46,
+      "Type": 7,
+      "Name": "M86\u5BFC\u5F39",
+      "Description": "\u5341\u5B57\u8303\u56F4,\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 9,
+      "Level": 1,
+      "Price": 10800,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        99,
+        95,
+        1,
+        10,
+        5,
+        8,
+        3,
+        0,
+        5,
+        1,
+        3,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 99,
+      "Pattern": null
+    },
+    {
+      "Id": 47,
+      "Type": 7,
+      "Name": "X4\u5BFC\u5F39",
+      "Description": "3\u00D73\u8303\u56F4,\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 9,
+      "Level": 5,
+      "Price": 11500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        108,
+        92,
+        1,
+        14,
+        6,
+        8,
+        2,
+        0,
+        5,
+        1,
+        4,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 108,
+      "Pattern": null
+    },
+    {
+      "Id": 48,
+      "Type": 7,
+      "Name": "MS61\u5BFC\u5F39",
+      "Description": "\u5341\u5B57\u8303\u56F4,\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 9,
+      "Level": 11,
+      "Price": 12700,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        117,
+        100,
+        1,
+        10,
+        5,
+        8,
+        3,
+        0,
+        5,
+        1,
+        3,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 117,
+      "Pattern": null
+    },
+    {
+      "Id": 49,
+      "Type": 7,
+      "Name": "MT53\u5BFC\u5F39",
+      "Description": "\u5341\u5B57\u8303\u56F4,\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 9,
+      "Level": 23,
+      "Price": 13600,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        126,
+        108,
+        1,
+        10,
+        5,
+        7,
+        4,
+        0,
+        5,
+        1,
+        3,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 126,
+      "Pattern": null
+    },
+    {
+      "Id": 50,
+      "Type": 7,
+      "Name": "MK36\u5BFC\u5F39",
+      "Description": "\u5341\u5B57\u8303\u56F4,\u4E0D\u80FD\u5728\u79FB\u52A8\u540E\u4F7F\u7528",
+      "Count": -1,
+      "ApCost": 9,
+      "Level": 19,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -125,
+        111,
+        1,
+        13,
+        5,
+        8,
+        3,
+        0,
+        1,
+        1,
+        3,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 131,
+      "Pattern": null
+    },
+    {
+      "Id": 51,
+      "Type": 9,
+      "Name": "S63\u5C0F\u578B\u76FE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 1,
+      "Level": 1,
+      "Price": 3500,
+      "Attribute": 0,
+      "Bonus": 4,
+      "Combat": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 52,
+      "Type": 9,
+      "Name": "P80\u9632\u66B4\u76FE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 1,
+      "Level": 5,
+      "Price": 6800,
+      "Attribute": 0,
+      "Bonus": 7,
+      "Combat": [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 53,
+      "Type": 9,
+      "Name": "G410\u88C5\u7532\u76FE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 11,
+      "Price": 9000,
+      "Attribute": 0,
+      "Bonus": 12,
+      "Combat": [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 54,
+      "Type": 9,
+      "Name": "G425\u52A0\u5F3A\u76FE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 23,
+      "Price": 12200,
+      "Attribute": 0,
+      "Bonus": 20,
+      "Combat": [
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 55,
+      "Type": 10,
+      "Name": "\u5E94\u6025\u4FEE\u590D\u56DE\u8DEF",
+      "Description": "\u56DE\u590D\u81EA\u8EAB200HP",
+      "Count": 3,
+      "ApCost": 2,
+      "Level": 1,
+      "Price": 1800,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": null,
+      "Item": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 56,
+      "Type": 10,
+      "Name": "\u81EA\u52A8\u4FEE\u590D\u56DE\u8DEF",
+      "Description": "\u56DE\u590D\u81EA\u8EAB400HP",
+      "Count": 3,
+      "ApCost": 2,
+      "Level": 6,
+      "Price": 4500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": null,
+      "Item": [
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 57,
+      "Type": 10,
+      "Name": "\u5F3A\u5316\u4FEE\u590D\u56DE\u8DEF",
+      "Description": "\u56DE\u590D\u81EA\u8EAB600HP",
+      "Count": 3,
+      "ApCost": 2,
+      "Level": 15,
+      "Price": 9500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": null,
+      "Item": [
+        0,
+        0,
+        60,
+        0,
+        0,
+        0
+      ],
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 58,
+      "Type": 10,
+      "Name": "\u96C6\u4E2D\u82AF\u7247",
+      "Description": "\u56DE\u590D\u81EA\u8EAB5AP",
+      "Count": 5,
+      "ApCost": 0,
+      "Level": 1,
+      "Price": 2500,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": null,
+      "Item": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 59,
+      "Type": 10,
+      "Name": "\u7CBE\u795E\u82AF\u7247",
+      "Description": "\u56DE\u590D\u81EA\u8EAB10AP",
+      "Count": 5,
+      "ApCost": 0,
+      "Level": 11,
+      "Price": 5400,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": null,
+      "Item": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 60,
+      "Type": 10,
+      "Name": "\u536B\u661F\u52A0\u519C\u70AE",
+      "Description": "\u5BF9\u4EFB\u610F\u5341\u5B57\u8303\u56F4\u654C\u4EBA\u9020\u6210\u4F24\u5BB3",
+      "Count": 3,
+      "ApCost": 0,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 10,
+      "Bonus": 0,
+      "Combat": null,
+      "Item": [
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      "Flags": 4,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 61,
+      "Type": 0,
+      "Name": "W12\u56DE\u8F6C\u7A7F\u7532\u9489",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        105,
+        94,
+        2,
+        5,
+        1,
+        1,
+        -1,
+        20,
+        7,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 105,
+      "Pattern": null
+    },
+    {
+      "Id": 62,
+      "Type": 3,
+      "Name": "W8\u53CD\u51B2\u9489\u7D22",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 5,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        92,
+        86,
+        2,
+        8,
+        2,
+        3,
+        -1,
+        10,
+        7,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 92,
+      "Pattern": null
+    },
+    {
+      "Id": 63,
+      "Type": 6,
+      "Name": "Z83\u72D9\u51FB\u6A21\u5F0F-\u9ED1",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -94,
+        102,
+        1,
+        13,
+        4,
+        9,
+        6,
+        10,
+        7,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 162,
+      "Pattern": null
+    },
+    {
+      "Id": 64,
+      "Type": 4,
+      "Name": "Z83\u69B4\u5F39\u6A21\u5F0F-\u767D",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 5,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -114,
+        102,
+        1,
+        13,
+        4,
+        6,
+        5,
+        0,
+        7,
+        0,
+        3,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 142,
+      "Pattern": null
+    },
+    {
+      "Id": 65,
+      "Type": 1,
+      "Name": "Z80\u8F7B\u673A\u67AA-\u7EA2",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        32,
+        97,
+        4,
+        6,
+        1,
+        3,
+        8,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 32,
+      "Pattern": null
+    },
+    {
+      "Id": 66,
+      "Type": 2,
+      "Name": "VH87-\u5973\u6B66\u795E",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 5,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        40,
+        88,
+        6,
+        11,
+        1,
+        4,
+        6,
+        10,
+        3,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 40,
+      "Pattern": null
+    },
+    {
+      "Id": 67,
+      "Type": 4,
+      "Name": "SS63-\u65AF\u5DF4\u8FBE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 7,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -80,
+        89,
+        1,
+        10,
+        2,
+        6,
+        4,
+        18,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 176,
+      "Pattern": null
+    },
+    {
+      "Id": 68,
+      "Type": 7,
+      "Name": "\u5E1D\u738B\u6BC1\u706D\u70AE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 9,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -64,
+        121,
+        1,
+        10,
+        2,
+        8,
+        4,
+        25,
+        0,
+        0,
+        4,
+        0
+      ],
+      "Item": null,
+      "Flags": 2,
+      "Rule": null,
+      "Damage": 192,
+      "Pattern": null
+    },
+    {
+      "Id": 69,
+      "Type": 2,
+      "Name": "\u5E1D\u738B\u51FB\u706D\u70AE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 4,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        -81,
+        110,
+        1,
+        10,
+        1,
+        4,
+        9,
+        10,
+        10,
+        0,
+        4,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 175,
+      "Pattern": null
+    },
+    {
+      "Id": 70,
+      "Type": 9,
+      "Name": "AS57-\u5B99\u65AF\u76FE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 15,
+      "Combat": [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 71,
+      "Type": 9,
+      "Name": "W17\u9632\u51B2\u51FB\u62A4\u76FE",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 2,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 12,
+      "Combat": [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    },
+    {
+      "Id": 72,
+      "Type": 9,
+      "Name": "\u5E1D\u738B\u62A4\u536B\u8005",
+      "Description": "",
+      "Count": -1,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 25,
+      "Combat": [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Rule": null,
+      "Damage": 0,
+      "Pattern": null
+    }
+  ],
+  "Tiles": [
+    {
+      "Id": 0,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 1,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 2,
+      "Terrain": 7,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 3,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 4,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 5,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 6,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 7,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 8,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 9,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 10,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 11,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 12,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 13,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 14,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 15,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 16,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 17,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 18,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 19,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 20,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 21,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 22,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 23,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 24,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 25,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 26,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 27,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 28,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 29,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 30,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 31,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 32,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 33,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 34,
+      "Terrain": 5,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": [
+        2,
+        -1
+      ]
+    },
+    {
+      "Id": 35,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 36,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 37,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 38,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 39,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 40,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 41,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 42,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 43,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 44,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 45,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 46,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 47,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 48,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 49,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 50,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 51,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 52,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 53,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 54,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": [
+        3,
+        44
+      ]
+    },
+    {
+      "Id": 55,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 56,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": [
+        3,
+        46
+      ]
+    },
+    {
+      "Id": 57,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": [
+        3,
+        47
+      ]
+    },
+    {
+      "Id": 58,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 59,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 60,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 61,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 62,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 63,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 64,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 65,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": [
+        3,
+        42
+      ]
+    },
+    {
+      "Id": 66,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": [
+        3,
+        41
+      ]
+    },
+    {
+      "Id": 67,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 68,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 69,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 70,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 71,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 72,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 73,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 74,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 75,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 76,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 77,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 78,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 79,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 80,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 81,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 82,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 83,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 84,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 85,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 86,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 87,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 88,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 89,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 90,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 91,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 92,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 93,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 94,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 95,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 96,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 97,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 98,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 99,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 100,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 101,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 102,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 103,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 104,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 105,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 106,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 107,
+      "Terrain": 3,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 108,
+      "Terrain": 7,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 109,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 110,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 111,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 112,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 113,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 114,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 115,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 116,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 117,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 118,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 119,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 120,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 121,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 122,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 123,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 124,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 125,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 126,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 127,
+      "Terrain": 2,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 128,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 129,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 130,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 131,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 132,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 133,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 134,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 135,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 136,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 137,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 138,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 139,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 140,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 141,
+      "Terrain": 9,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": [
+        1,
+        -1
+      ]
+    },
+    {
+      "Id": 142,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 143,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 144,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 145,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 146,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 147,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 148,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 149,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 150,
+      "Terrain": 2,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 151,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 152,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 153,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 154,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 155,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 156,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 157,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 158,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 159,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 160,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 161,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 162,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 163,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 164,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 165,
+      "Terrain": 0,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 166,
+      "Terrain": 0,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 167,
+      "Terrain": 0,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 168,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 169,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 170,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 171,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 172,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 173,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 174,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 175,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 176,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 177,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 178,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 179,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 180,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 181,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 182,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 183,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 184,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 185,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 186,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 187,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 188,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 189,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 190,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 1,
+      "Destroyed": null
+    },
+    {
+      "Id": 191,
+      "Terrain": 7,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 192,
+      "Terrain": 7,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 193,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 194,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 195,
+      "Terrain": 0,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 196,
+      "Terrain": 1,
+      "Surface": 1,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 197,
+      "Terrain": 4,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 198,
+      "Terrain": 4,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 199,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 200,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 201,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 202,
+      "Terrain": 4,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 203,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    },
+    {
+      "Id": 204,
+      "Terrain": 1,
+      "Surface": 0,
+      "Attribute": 0,
+      "Destroyed": null
+    }
+  ],
+  "Stocks": {
+    "0": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      15,
+      17,
+      19,
+      20,
+      23,
+      25,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "1": [],
+    "2": [],
+    "3": []
+  },
+  "Characters": [
+    {
+      "Id": 0,
+      "Name": "\u7EB3\u91CC\u65AF",
+      "Description": "S409-\u788E\u706B",
+      "Portrait": 1,
+      "Kind": 0
+    },
+    {
+      "Id": 1,
+      "Name": "\u7EF4\u5965\u62C9",
+      "Description": "R/H125-\u9633\u52A8",
+      "Portrait": 2,
+      "Kind": 0
+    },
+    {
+      "Id": 2,
+      "Name": "\u5854\u5E93\u6069",
+      "Description": "M56-\u94F6\u8F70",
+      "Portrait": 3,
+      "Kind": 0
+    },
+    {
+      "Id": 3,
+      "Name": "\u52A0\u5C14",
+      "Description": "Ft962-\u521A\u6B66",
+      "Portrait": 4,
+      "Kind": 0
+    },
+    {
+      "Id": 4,
+      "Name": "\u4E1D\u6C40\u5A1C",
+      "Description": "SC46-\u98CE\u9635",
+      "Portrait": 5,
+      "Kind": 0
+    },
+    {
+      "Id": 5,
+      "Name": "\u5E15\u59AE\u7F57",
+      "Description": "SN8-\u9006\u523A",
+      "Portrait": 6,
+      "Kind": 0
+    },
+    {
+      "Id": 6,
+      "Name": "\u5E03\u62C9\u7279",
+      "Description": "D.75-\u88C2\u97F3",
+      "Portrait": 7,
+      "Kind": 0
+    },
+    {
+      "Id": 7,
+      "Name": "\u5DF4\u4FEE",
+      "Description": "A800-\u94C1\u51FB",
+      "Portrait": 8,
+      "Kind": 0
+    },
+    {
+      "Id": 8,
+      "Name": "\u585E\u514B\u56FE\u65AF",
+      "Description": "H26\u91CD\u88C5\u8FD0\u8F93\u8F66",
+      "Portrait": 9,
+      "Kind": 1
+    },
+    {
+      "Id": 9,
+      "Name": "\u58EB\u5175",
+      "Description": "",
+      "Portrait": 10,
+      "Kind": 1
+    },
+    {
+      "Id": 10,
+      "Name": "\u58EB\u5175",
+      "Description": "",
+      "Portrait": 10,
+      "Kind": 1
+    },
+    {
+      "Id": 11,
+      "Name": "\u58EB\u5175",
+      "Description": "",
+      "Portrait": 10,
+      "Kind": 1
+    },
+    {
+      "Id": 12,
+      "Name": "\u58EB\u5175",
+      "Description": "",
+      "Portrait": 10,
+      "Kind": 1
+    },
+    {
+      "Id": 13,
+      "Name": "\u58EB\u5175",
+      "Description": "",
+      "Portrait": 10,
+      "Kind": 1
+    },
+    {
+      "Id": 14,
+      "Name": "\u58EB\u5175",
+      "Description": "H476\u8FD0\u8F93\u76F4\u5347\u673A",
+      "Portrait": 10,
+      "Kind": 1
+    },
+    {
+      "Id": 15,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 16,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 17,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 18,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 19,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 20,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 21,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 22,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 23,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 24,
+      "Name": "\u58EB\u5175",
+      "Description": "SD02-\u7FD4\u7130",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 25,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 26,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 27,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 2
+    },
+    {
+      "Id": 28,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 29,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 30,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 31,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 32,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 33,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 34,
+      "Name": "\u58EB\u5175",
+      "Description": "U52-\u5CA9\u5203",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 35,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 36,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 37,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 38,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 39,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 40,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 41,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 42,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 43,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 44,
+      "Name": "\u58EB\u5175",
+      "Description": "S38-\u65CB\u9707",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 45,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 46,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 47,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 48,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 49,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 50,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 51,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 52,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 53,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 54,
+      "Name": "\u58EB\u5175",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 55,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 56,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 57,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 58,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 59,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 60,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 61,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 62,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 63,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 64,
+      "Name": "\u58EB\u5175",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 65,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 66,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 67,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 68,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 69,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 70,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 71,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 72,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 73,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 74,
+      "Name": "\u58EB\u5175",
+      "Description": "F47-\u8FF7\u5149",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 75,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 76,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 77,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 78,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 79,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 80,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 81,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 82,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 83,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 84,
+      "Name": "\u58EB\u5175",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 85,
+      "Name": "\u4F0A\u683C\u5C14",
+      "Description": "K156-\u8D64\u96F7",
+      "Portrait": 12,
+      "Kind": 5
+    },
+    {
+      "Id": 86,
+      "Name": "\u83B1\u5A1C",
+      "Description": "GP64-\u714C\u706D",
+      "Portrait": 13,
+      "Kind": 5
+    },
+    {
+      "Id": 87,
+      "Name": "\u5A01\u5229",
+      "Description": "W6-\u7D2B\u6597",
+      "Portrait": 14,
+      "Kind": 5
+    },
+    {
+      "Id": 88,
+      "Name": "\u683C\u96F7\u5FB7",
+      "Description": "X399-\u708E\u5E1D",
+      "Portrait": 15,
+      "Kind": 5
+    },
+    {
+      "Id": 89,
+      "Name": "\u58EB\u5175",
+      "Description": "A95\u91CD\u88C5\u5766\u514B",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 90,
+      "Name": "\u58EB\u5175",
+      "Description": "A95\u91CD\u88C5\u5766\u514B",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 91,
+      "Name": "\u58EB\u5175",
+      "Description": "A95\u91CD\u88C5\u5766\u514B",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 92,
+      "Name": "\u58EB\u5175",
+      "Description": "A95\u91CD\u88C5\u5766\u514B",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 93,
+      "Name": "\u58EB\u5175",
+      "Description": "H476\u6B66\u88C5\u76F4\u5347\u673A",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 94,
+      "Name": "\u58EB\u5175",
+      "Description": "H476\u6B66\u88C5\u76F4\u5347\u673A",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 95,
+      "Name": "\u58EB\u5175",
+      "Description": "H476\u6B66\u88C5\u76F4\u5347\u673A",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 96,
+      "Name": "\u58EB\u5175",
+      "Description": "H476\u6B66\u88C5\u76F4\u5347\u673A",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 97,
+      "Name": "\u58EB\u5175",
+      "Description": "M38\u578B\u5BFC\u5F39\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 98,
+      "Name": "\u58EB\u5175",
+      "Description": "M38\u578B\u5BFC\u5F39\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 99,
+      "Name": "\u58EB\u5175",
+      "Description": "M38\u578B\u5BFC\u5F39\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 100,
+      "Name": "\u58EB\u5175",
+      "Description": "M38\u578B\u5BFC\u5F39\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 101,
+      "Name": "\u58EB\u5175",
+      "Description": "C84\u5F0F\u8FD0\u8F93\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 102,
+      "Name": "\u58EB\u5175",
+      "Description": "C84\u5F0F\u8FD0\u8F93\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 103,
+      "Name": "\u58EB\u5175",
+      "Description": "C84\u5F0F\u8FD0\u8F93\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 104,
+      "Name": "\u58EB\u5175",
+      "Description": "C84\u5F0F\u8FD0\u8F93\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 105,
+      "Name": "\u58EB\u5175",
+      "Description": "S45\u88C5\u7532\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 106,
+      "Name": "\u58EB\u5175",
+      "Description": "S45\u88C5\u7532\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 107,
+      "Name": "\u58EB\u5175",
+      "Description": "S45\u88C5\u7532\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 108,
+      "Name": "\u58EB\u5175",
+      "Description": "S45\u88C5\u7532\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 109,
+      "Name": "\u58EB\u5175",
+      "Description": "S47\u6B66\u88C5\u6218\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 110,
+      "Name": "\u58EB\u5175",
+      "Description": "S47\u6B66\u88C5\u6218\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 111,
+      "Name": "\u58EB\u5175",
+      "Description": "S47\u6B66\u88C5\u6218\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 112,
+      "Name": "\u58EB\u5175",
+      "Description": "S47\u6B66\u88C5\u6218\u8F66",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 113,
+      "Name": "\u4F0A\u683C\u5C14",
+      "Description": "B29-\u95EA\u9E23",
+      "Portrait": 0,
+      "Kind": 3
+    },
+    {
+      "Id": 114,
+      "Name": "\u83B1\u5A1C",
+      "Description": "D24-\u94A2\u5C18",
+      "Portrait": 0,
+      "Kind": 3
+    },
+    {
+      "Id": 115,
+      "Name": "\u5A01\u5229",
+      "Description": "S43-\u72FC\u5F71",
+      "Portrait": 0,
+      "Kind": 3
+    },
+    {
+      "Id": 116,
+      "Name": "\u7279\u6B8A\u88C5\u5907\u5175",
+      "Description": "SP35-\u9690\u7269",
+      "Portrait": 11,
+      "Kind": 3
+    },
+    {
+      "Id": 117,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 118,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 119,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 120,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 121,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 122,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 123,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 124,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 125,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 126,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    },
+    {
+      "Id": 127,
+      "Name": "\u589E\u63F4\u5175",
+      "Description": "",
+      "Portrait": 0,
+      "Kind": 6
+    }
+  ],
+  "Terrains": [
+    {
+      "Id": 0,
+      "Values": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Defense": 0,
+      "Evasion": 0,
+      "HpPercent": 0
+    },
+    {
+      "Id": 1,
+      "Values": [
+        0,
+        0,
+        0,
+        99,
+        99,
+        99,
+        99,
+        1,
+        99
+      ],
+      "Defense": 0,
+      "Evasion": 0,
+      "HpPercent": 0
+    },
+    {
+      "Id": 2,
+      "Values": [
+        1,
+        15,
+        0,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "Defense": 1,
+      "Evasion": 15,
+      "HpPercent": 0
+    },
+    {
+      "Id": 3,
+      "Values": [
+        1,
+        10,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "Defense": 1,
+      "Evasion": 10,
+      "HpPercent": 0
+    },
+    {
+      "Id": 4,
+      "Values": [
+        1,
+        -10,
+        0,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "Defense": 1,
+      "Evasion": -10,
+      "HpPercent": 0
+    },
+    {
+      "Id": 5,
+      "Values": [
+        0,
+        0,
+        0,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "Defense": 0,
+      "Evasion": 0,
+      "HpPercent": 0
+    },
+    {
+      "Id": 6,
+      "Values": [
+        0,
+        0,
+        10,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Defense": 0,
+      "Evasion": 0,
+      "HpPercent": 10
+    },
+    {
+      "Id": 7,
+      "Values": [
+        0,
+        15,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Defense": 0,
+      "Evasion": 15,
+      "HpPercent": 0
+    },
+    {
+      "Id": 8,
+      "Values": [
+        -2,
+        -20,
+        0,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Defense": -2,
+      "Evasion": -20,
+      "HpPercent": 0
+    },
+    {
+      "Id": 9,
+      "Values": [
+        0,
+        0,
+        0,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "Defense": 0,
+      "Evasion": 0,
+      "HpPercent": 0
+    },
+    {
+      "Id": 10,
+      "Values": [
+        1,
+        -15,
+        10,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Defense": 1,
+      "Evasion": -15,
+      "HpPercent": 10
+    },
+    {
+      "Id": 11,
+      "Values": [
+        0,
+        8,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Defense": 0,
+      "Evasion": 8,
+      "HpPercent": 0
+    },
+    {
+      "Id": 12,
+      "Values": [
+        0,
+        0,
+        0,
+        15,
+        16,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Defense": 0,
+      "Evasion": 0,
+      "HpPercent": 0
+    }
+  ],
+  "Shops": [
+    {
+      "Id": 0,
+      "Stock": -1,
+      "Name": "\u4F11\u606F\u5BA4"
+    },
+    {
+      "Id": 1,
+      "Stock": 0,
+      "Name": "\u673A\u7532\u5E93"
+    },
+    {
+      "Id": 2,
+      "Stock": -1,
+      "Name": "\u6F14\u4E60\u573A"
+    },
+    {
+      "Id": 3,
+      "Stock": -1,
+      "Name": "\u8D44\u6599\u5BA4"
+    },
+    {
+      "Id": 4,
+      "Stock": -1,
+      "Name": "\u51FA\u51FB"
+    },
+    {
+      "Id": 5,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A11 \u98CE\u4E2D\u7684\u7A81\u51FB\u8005"
+    },
+    {
+      "Id": 6,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A12 \u63A0\u593A\u8005\u4E0E\u523A\u5BA2"
+    },
+    {
+      "Id": 7,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A13 \u88AB\u963B\u65AD\u7684\u63F4\u519B"
+    },
+    {
+      "Id": 8,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A14 \u71C3\u70E7\u7684\u8352\u91CE"
+    },
+    {
+      "Id": 9,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A15 \u7A81\u88AD\u6D77\u5CB8"
+    },
+    {
+      "Id": 10,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A16 \u6BC1\u706D\u7684\u8D77\u6E90"
+    },
+    {
+      "Id": 11,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A17 \u57FA\u5730\u7684\u6218\u706B"
+    },
+    {
+      "Id": 12,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A18 \u4E0D\u53EF\u7A81\u7834\u7684\u5899"
+    },
+    {
+      "Id": 13,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A19 \u901A\u5F80\u9ED1\u6697\u4E4B\u95E8"
+    },
+    {
+      "Id": 14,
+      "Stock": -1,
+      "Name": "\u4EFB\u52A110 \u785D\u70DF\u4E2D\u7684\u548C\u5E73"
+    }
+  ],
+  "UnreadTrailer": "CAYAAAAAAPjQQACoQAgAGGiQACBAYAAIiKgAGEBIADhYaACoUCAAUAgoAGAgQAAAAAAA+Pj4AKioqACA0DAA+PgAAPjgCAD40AgAoKiwAEBQSAAwKCAAUCgAACCIgAAYkLgAEDhgAAhIEAAQiBgAuOjYAKjQWAAwcIAACDBYAPBAGAD46HAA+IBAAPjAWAAgQGgAEGCAADBokAAYYIgAGEBoABhokAAgSHAAGGiQACAwgAAQOGA="
+}

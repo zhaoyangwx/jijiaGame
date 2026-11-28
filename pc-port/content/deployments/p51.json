@@ -1,0 +1,172 @@
+[
+  {
+    "RecordKind": 0,
+    "CharacterId": 76,
+    "MachineId": 2,
+    "Stats": [
+      5,
+      4,
+      4,
+      20,
+      0,
+      1,
+      13,
+      8,
+      3,
+      16,
+      8
+    ],
+    "Hp": 510,
+    "Upgrade": 0,
+    "Level": 5,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      41,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 1,
+    "Y": 3,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 76,
+    "MachineId": 3,
+    "Stats": [
+      4,
+      8,
+      6,
+      16,
+      0,
+      10,
+      2,
+      9,
+      9,
+      16,
+      8
+    ],
+    "Hp": 500,
+    "Upgrade": 0,
+    "Level": 5,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      1,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 6,
+    "Y": 4,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 76,
+    "MachineId": 4,
+    "Stats": [
+      4,
+      4,
+      4,
+      14,
+      0,
+      1,
+      12,
+      8,
+      5,
+      16,
+      8
+    ],
+    "Hp": 500,
+    "Upgrade": 1,
+    "Level": 5,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      33,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 12,
+    "Y": 7,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 76,
+    "MachineId": 0,
+    "Stats": [
+      5,
+      7,
+      0,
+      16,
+      0,
+      8,
+      10,
+      6,
+      8,
+      16,
+      8
+    ],
+    "Hp": 500,
+    "Upgrade": 0,
+    "Level": 5,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      5,
+      0
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 8,
+    "Y": 7,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 76,
+    "MachineId": 1,
+    "Stats": [
+      6,
+      5,
+      5,
+      19,
+      0,
+      1,
+      8,
+      8,
+      7,
+      16,
+      8
+    ],
+    "Hp": 520,
+    "Upgrade": 1,
+    "Level": 5,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      6,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 10,
+    "Y": 3,
+    "Zones": []
+  }
+]

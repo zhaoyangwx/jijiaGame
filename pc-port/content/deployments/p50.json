@@ -1,0 +1,138 @@
+[
+  {
+    "RecordKind": 0,
+    "CharacterId": 25,
+    "MachineId": 1,
+    "Stats": [
+      4,
+      3,
+      4,
+      16,
+      0,
+      1,
+      6,
+      6,
+      5,
+      12,
+      6
+    ],
+    "Hp": 450,
+    "Upgrade": 0,
+    "Level": 3,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      5,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 9,
+    "Y": 4,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 45,
+    "MachineId": 3,
+    "Stats": [
+      4,
+      6,
+      6,
+      12,
+      0,
+      7,
+      1,
+      8,
+      7,
+      10,
+      6
+    ],
+    "Hp": 400,
+    "Upgrade": 0,
+    "Level": 3,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      0,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 8,
+    "Y": 7,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 35,
+    "MachineId": 2,
+    "Stats": [
+      2,
+      3,
+      4,
+      20,
+      0,
+      1,
+      9,
+      6,
+      3,
+      13,
+      7
+    ],
+    "Hp": 440,
+    "Upgrade": 0,
+    "Level": 3,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      41,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 5,
+    "Y": 3,
+    "Zones": []
+  },
+  {
+    "RecordKind": 0,
+    "CharacterId": 15,
+    "MachineId": 0,
+    "Stats": [
+      3,
+      4,
+      4,
+      16,
+      0,
+      4,
+      6,
+      6,
+      7,
+      11,
+      6
+    ],
+    "Hp": 420,
+    "Upgrade": 0,
+    "Level": 3,
+    "Team": 2,
+    "AiMode": 0,
+    "Flag": 0,
+    "WeaponChoice": 0,
+    "Weapons": [
+      15,
+      -1
+    ],
+    "Skill": -1,
+    "SpecialWeapon": -1,
+    "X": 2,
+    "Y": 4,
+    "Zones": []
+  }
+]

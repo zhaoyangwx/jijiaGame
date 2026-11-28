@@ -440,7 +440,15 @@ public sealed partial class TacticalForm
                 DrawRangeTile(g, cell % canvas.Map.Width, cell / canvas.Map.Width, size, true);
         }
         else if (targetMode is "item" or "skill")
-            foreach (var target in rangeTargets) DrawRangeTile(g, target.X, target.Y, size, true);
+        {
+            var rule = targetMode == "skill" ? content.Skills[targetSkill].Rule! : content.Weapons[unit.Weapons[targetSlot].Definition].Rule!;
+            if (rule.TargetRadius > 0 && (confirmedAim ?? hoverCell) is Point point && View.At(point.X, point.Y) is { } center && View.AbilityTarget(unit, rule, center))
+            {
+                foreach (var recipient in View.State.Units.Where(t => View.InAbilityArea(unit, rule, center, t)))
+                    DrawRangeTile(g, recipient.X, recipient.Y, size, true);
+            }
+            else foreach (var target in rangeTargets) DrawRangeTile(g, target.X, target.Y, size, true);
+        }
     }
     private void DrawRangeTile(Graphics g, int x, int y, float size, bool impact)
     {

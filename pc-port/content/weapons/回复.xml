@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Weapon>
+  <General>
+    <Name>空中支援</Name>
+    <Type>10</Type>
+    <FillCount>0</FillCount>
+    <WeaponWeight>0</WeaponWeight>
+    <HP>True</HP>
+    <HPValue>-400</HPValue>
+    <HPInv>1.10</HPInv>
+    <EP>False</EP>
+    <EPValue>10</EPValue>
+    <EPInv>1.00</EPInv>
+    <Defence>False</Defence>
+    <DefValue>50</DefValue>
+    <DefInv>1.00</DefInv>
+  </General>
+  <Setting>
+    <Dist>
+      <_33024>True</_33024>
+    </Dist>
+    <Dist_Relationship />
+    <Range />
+    <Range_Effect />
+  </Setting>
+</Weapon>

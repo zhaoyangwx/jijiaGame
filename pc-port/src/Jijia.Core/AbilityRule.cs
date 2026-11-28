@@ -6,6 +6,8 @@ public sealed class AbilityRule
     public string RequiredLevel { get; set; } = "1";
     public string Cost { get; set; } = "0";
     public string Range { get; set; } = "0";
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int TargetRadius { get; set; }
     public string Duration { get; set; } = "1";
     public string Condition { get; set; } = "1";
     public string Target { get; set; } = "self";
@@ -22,6 +24,8 @@ public sealed class AbilityRule
         if (Target is not ("self" or "ally" or "enemy" or "cell" or "all-enemies" or "all-allies") || Effects == null || Effects.Count > 64) throw new InvalidDataException("效果规则无效。");
         if (RangeCells is { Count: > MaxRangeCells })
             throw new InvalidDataException($"技能或物品的作用格最多可选择 {MaxRangeCells} 格。");
+        if (TargetRadius is < 0 or > 999 || TargetRadius > 0 && Target is not ("ally" or "enemy"))
+            throw new InvalidDataException("目标周围半径须为0至999，仅指定友军或敌军时可设置正半径。");
         WeaponPattern.ValidateMask(RangeCells);
         foreach (string expression in new[] { RequiredLevel, Cost, Range, Duration, Condition }) RuleExpression.Validate(expression);
         foreach (var e in Effects) { if (!Hooks.Contains(e.Hook)) throw new InvalidDataException("未知效果钩子：" + e.Hook); RuleExpression.Validate(e.Value); RuleExpression.Validate(e.Condition); }

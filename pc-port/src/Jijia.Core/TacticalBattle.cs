@@ -115,7 +115,7 @@ public static class OriginalCombatMath
 
 public sealed partial class TacticalBattle
 {
-    public const string Compatibility = "original-core-v1/2026-11-27.44";
+    public const string Compatibility = "original-core-v1/2026-11-28.45";
     public IReadOnlyList<BattleEvent> OpeningPresentation { get; private set; } = [];
     public TacticalState State { get; private set; }
     public ContentRegistry Content { get; }
@@ -338,6 +338,24 @@ public sealed partial class TacticalBattle
         .Where(i => InRange(defender, attacker, i, true)).OrderByDescending(i => { var w = Weapon(defender, i); return w.Damage * w.Combat![1] * w.Combat[2]; }).DefaultIfEmpty(-1).First();
     private CounterOption? AutomaticReaction(TacticalUnit defender, TacticalUnit attacker, int weapon, bool? alternateMode)
     {
+        ulong random = State.RandomState;
+        var choice = AutomaticReaction(defender, attacker, weapon, alternateMode, ref random);
+        State.RandomState = random;
+        return choice;
+    }
+
+    internal AttackPreview PreviewAutoDefense(TacticalUnit attacker, TacticalUnit defender, int slot, bool alternate, AttackPreview hit)
+    {
+        ulong random = State.RandomState;
+        var reaction = AutomaticReaction(defender, attacker, slot, alternate, ref random);
+        if (reaction?.Weapon.Type != 9) return hit;
+        var guarded = defender.PlanningCopy();
+        guarded.GuardSlot = reaction.Slot;
+        return PreviewValues(attacker, guarded, slot, Weapon(attacker, slot, alternate), false);
+    }
+
+    private CounterOption? AutomaticReaction(TacticalUnit defender, TacticalUnit attacker, int weapon, bool? alternateMode, ref ulong random)
+    {
         var attack = Values(attacker, defender, weapon, Weapon(attacker, weapon, alternateMode), false);
         CounterOption? best = null;
         long bestScore = 0;
@@ -349,7 +367,7 @@ public sealed partial class TacticalBattle
             {
                 score = 10;
                 if (attack.Accuracy > 45 + defender.Hp / 30 &&
-                    Random100() < ((long)attack.Damage * (choice.Weapon.Combat?[2] ?? 1) > defender.Hp ? 80 : 20))
+                    JavaRandom48.Bounded(ref random, 100) < ((long)attack.Damage * (choice.Weapon.Combat?[2] ?? 1) > defender.Hp ? 80 : 20))
                     return choice;
             }
             else

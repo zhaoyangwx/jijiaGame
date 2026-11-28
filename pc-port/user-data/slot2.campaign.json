@@ -1,0 +1,1054 @@
+{
+  "Campaign": "original:campaign",
+  "ContentHash": "79f1647a7a1c23ed46b4242dc3fc844e3ba09525e4ecf4a27bfb6f5355ee9a03",
+  "Stage": 3,
+  "Money": 47500,
+  "SettledPractice": [
+    "original:m51/3546702474"
+  ],
+  "SettledReplays": [],
+  "TemporaryProfiles": {},
+  "Roster": {
+    "original:character:2": {
+      "Level": 6,
+      "Experience": 928,
+      "Points": 16,
+      "Allocated": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Skills": [
+        "original:skill:0",
+        "original:skill:13"
+      ],
+      "Equipment": [
+        "original:weapon:41",
+        "original:weapon:55",
+        "original:weapon:68",
+        "original:weapon:72",
+        "original:weapon:60",
+        "original:item:satellite-all"
+      ],
+      "ConsumableCounts": [
+        null,
+        3,
+        null,
+        null,
+        3,
+        3
+      ],
+      "Upgrades": [
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        }
+      ],
+      "Machine": {
+        "Hp": 0,
+        "Armor": 0,
+        "Speed": 0,
+        "Weight": 0
+      },
+      "Palette": null,
+      "HomeBlueprint": "original:m0:unit:0",
+      "StatOverrides": [
+        99,
+        99,
+        99,
+        99,
+        null,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "HpOverride": null
+    },
+    "original:character:0": {
+      "Level": 5,
+      "Experience": 661,
+      "Points": 12,
+      "Allocated": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Skills": [
+        "original:skill:7",
+        "original:skill:10"
+      ],
+      "Equipment": [
+        "original:weapon:15",
+        "original:weapon:0",
+        "original:weapon:55",
+        "original:weapon:3",
+        "original:weapon:8",
+        "original:weapon:20",
+        "original:weapon:61",
+        "original:weapon:72"
+      ],
+      "ConsumableCounts": [
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Upgrades": [
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        }
+      ],
+      "Machine": {
+        "Hp": 20,
+        "Armor": 20,
+        "Speed": 20,
+        "Weight": 20
+      },
+      "Palette": null,
+      "HomeBlueprint": "original:m0:unit:1",
+      "StatOverrides": [
+        139,
+        139,
+        99,
+        139,
+        null,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "HpOverride": null
+    },
+    "original:character:1": {
+      "Level": 3,
+      "Experience": 333,
+      "Points": 4,
+      "Allocated": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Skills": [
+        "original:skill:1",
+        "original:skill:36"
+      ],
+      "Equipment": [
+        "original:weapon:5",
+        "original:weapon:51",
+        "original:weapon:55",
+        "original:weapon:8",
+        "original:weapon:65"
+      ],
+      "ConsumableCounts": [
+        null,
+        null,
+        3,
+        null,
+        null
+      ],
+      "Upgrades": [
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        }
+      ],
+      "Machine": {
+        "Hp": 20,
+        "Armor": 20,
+        "Speed": 20,
+        "Weight": 20
+      },
+      "Palette": null,
+      "HomeBlueprint": "original:m0:unit:2",
+      "StatOverrides": [
+        139,
+        139,
+        99,
+        139,
+        null,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "HpOverride": null
+    },
+    "original:character:3": {
+      "Level": 5,
+      "Experience": 671,
+      "Points": 10,
+      "Allocated": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Skills": null,
+      "Equipment": [
+        "original:weapon:0",
+        "original:weapon:51",
+        "original:weapon:55",
+        "original:weapon:3",
+        "original:weapon:61",
+        "original:weapon:72"
+      ],
+      "ConsumableCounts": [
+        null,
+        null,
+        3,
+        null,
+        null,
+        null
+      ],
+      "Upgrades": [
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        }
+      ],
+      "Machine": {
+        "Hp": 20,
+        "Armor": 20,
+        "Speed": 20,
+        "Weight": 20
+      },
+      "Palette": 0,
+      "HomeBlueprint": "original:m1:unit:4",
+      "StatOverrides": [
+        139,
+        139,
+        99,
+        139,
+        null,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "HpOverride": null
+    },
+    "original:character:5": {
+      "Level": 7,
+      "Experience": 1013,
+      "Points": 2,
+      "Allocated": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Skills": [
+        "original:skill:0",
+        "original:skill:16",
+        "original:skill:19",
+        "original:skill:22"
+      ],
+      "Equipment": [
+        "original:weapon:31",
+        "original:weapon:63",
+        "original:weapon:72"
+      ],
+      "ConsumableCounts": [
+        null,
+        null,
+        null
+      ],
+      "Upgrades": [
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        }
+      ],
+      "Machine": {
+        "Hp": 20,
+        "Armor": 20,
+        "Speed": 20,
+        "Weight": 20
+      },
+      "Palette": null,
+      "HomeBlueprint": "original:m2:unit:0",
+      "StatOverrides": [
+        139,
+        139,
+        99,
+        139,
+        null,
+        null,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "HpOverride": null
+    },
+    "original:character:6": {
+      "Level": 7,
+      "Experience": 975,
+      "Points": 0,
+      "Allocated": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Skills": null,
+      "Equipment": [
+        "original:weapon:23",
+        "original:weapon:51",
+        "original:weapon:8",
+        "original:weapon:28",
+        "original:weapon:72",
+        "terrainlab:weapon:flame"
+      ],
+      "ConsumableCounts": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Upgrades": [
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 5,
+          "Accuracy": 5
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        },
+        {
+          "Damage": 0,
+          "Accuracy": 0
+        }
+      ],
+      "Machine": {
+        "Hp": 25,
+        "Armor": 20,
+        "Speed": 20,
+        "Weight": 20
+      },
+      "Palette": null,
+      "HomeBlueprint": "original:m3:unit:2",
+      "StatOverrides": [
+        139,
+        139,
+        99,
+        139,
+        null,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "HpOverride": null
+    }
+  },
+  "StoryHistory": [
+    {
+      "Text": "\u968F\u7740\u4E0D\u65AD\u7684\u6218\u4E89\uFF0C\u4EBA\u7C7B\u5F00\u59CB\u5F00\u53D1\u66F4\u5F3A\u7684\u5175\u5668\u2026\nPN173\u5E74\uFF0C\u666E\u96F7\u4E9A\u5E1D\u56FD\u5411\u5FB7\u8D5B\u7EB3\u8054\u76DF\u56FD\u5BA3\u6218\uFF0C\u666E\u96F7\u4E9A\u9760\u7740\u65B0\u5F00\u53D1\u7684\u673A\u7532\uFF08\u5168\u79F0\u4E3A\u673A\u52A8\u6218\u6597\u88C5\u7532\uFF09\u638C\u63E1\u7740\u6218\u4E89\u7684\u4E3B\u52A8\u3002\n\u7136\u800C\uFF0C\u5FB7\u8D5B\u7EB3\u4E5F\u5F00\u53D1\u51FA\u4E86\u80FD\u4E0E\u666E\u96F7\u4E9A\u6297\u8861\u7684\u540C\u7C7B\u578B\u5175\u5668\uFF0C\u5728\u6218\u4E89\u50F5\u6301\u4E0D\u4E0B\u7684\u72B6\u51B5\u4E0B\uFF0C\u53CC\u65B9\u7B7E\u5B9A\u4E86\u548C\u5E73\u534F\u8BAE\u3002\nPN176\u5E74\uFF0C\u666E\u96F7\u4E9A\u7A81\u7136\u6253\u7834\u4E86\u548C\u5E73\u534F\u8BAE\uFF0C\u518D\u6B21\u5411\u5FB7\u8D5B\u7EB3\u5BA3\u6218\uFF0C\u6218\u4E89\u518D\u5EA6\u7206\u53D1\u3002",
+      "Portrait": null,
+      "PortraitRight": false,
+      "Speaker": null
+    },
+    {
+      "Text": "\u62A5\u544A\uFF0C\u7EB3\u91CC\u65AF\u4E2D\u5C09\u5DF2\u7ECF\u5230\u4E86\u3002",
+      "Portrait": 10,
+      "PortraitRight": false,
+      "Speaker": "\u58EB\u5175"
+    },
+    {
+      "Text": "\u6211\u662F\u7EB3\u91CC\u65AF\u00B7\u5361\u6069\uFF0C\u4ECA\u5929\u5F00\u59CB\u5728\u8FD9\u91CC\u767B\u8BB0\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u6211\u662F\u585E\u514B\u56FE\u65AF\u4E0A\u6821\uFF0C\u73B0\u5728\u5728\u5E02\u533A\u53D1\u751F\u4E86\u7D27\u6025\u60C5\u51B5\uFF0C\u6709\u654C\u673A\u51FA\u73B0\uFF0C\u6211\u4EEC\u5DF2\u7ECF\u6D3E\u4EBA\u8FC7\u53BB\u4E86\uFF0C\u73B0\u5728\u9700\u8981\u4F60\u4E5F\u8D76\u5F80\u73B0\u573A\u652F\u63F4\u3002\u5728\u673A\u7532\u5E93\u91CC\u5DF2\u7ECF\u4E3A\u4F60\u51C6\u5907\u4E86\u65B0\u7684\u5EA7\u673A\u4E86\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u662F\uFF0C\u957F\u5B98\uFF01",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u597D\u4E86\uFF0C\u758F\u6563\u5DF2\u7ECF\u5B8C\u6210\uFF0C\u73B0\u5728\u53EF\u4EE5\u5B89\u5FC3\u7684\u6218\u6597\u4E86\uFF01",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u5475\uFF0C\u7EC8\u4E8E\u53EF\u4EE5\u5F00\u59CB\u4E86\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u54DF\uFF0C\u770B\u6211\u628A\u4ED6\u4EEC\u6253\u6210\u788E\u7247\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u6F02\u4EAE\uFF01\u4F46\u662F\u76EE\u6807\u8FD8\u67094\u4E2A\uFF0C\u4E0D\u8981\u6389\u4EE5\u8F7B\u5FC3\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u6211\u4EEC\u90FD\u4E0D\u9002\u5408\u63A5\u8FD1\u6218\u554A\uFF0C\u654C\u4EBA\u4E00\u4E0B\u5B50\u5168\u538B\u4E0A\u6765\u5BF9\u6211\u4EEC\u5F88\u4E0D\u5229\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u5475\uFF0C\u90A3\u5012\u4E0D\u4E00\u5B9A\uFF0C\u770B\u770B\u96F7\u8FBE\u5427\uFF0C\u63F4\u519B\u5E94\u8BE5\u5230\u4E86\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u8FD9\u91CC\u662FS409\u788E\u706B\uFF0C\u6211\u662F\u7EB3\u91CC\u65AF\u00B7\u5361\u6069\u4E2D\u5C09\u3002\u8BF7\u56DE\u8BDD\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u8FD9\u91CC\u662FR/H125-\u9633\u52A8\uFF0C\u7EF4\u5965\u62C9\u00B7\u8C22\u5C14\u65AF\uFF0C\u5730\u70B9B32\u9700\u8981\u652F\u63F4\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "M56-\u94F6\u8F70\uFF0C\u5854\u5E93\u6069\u00B7\u963F\u57FA\u7279\uFF0C\u8BF7\u591A\u591A\u5173\u7167\uFF0C\u7EB3\u91CC\u65AF\u4E2D\u5C09\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u76EE\u524D\u6218\u51B5\u600E\u4E48\u6837\uFF1F",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u654C\u519B4\u673A\uFF0C\u5176\u4E2D3\u67B6\u662F\u673A\u7532\u3002\u72FC\u5F71\u3001\u7FD4\u7130\u3001\u5CA9\u5203\u5404\u4E00\u673A\uFF0C\u76EE\u524D\u56E0\u4E3A\u6211\u65B92\u673A\u4E0D\u9002\u5408\u8FD1\u6218\u5904\u4E8E\u4E0D\u5229\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u90A3\u4E48\u4F5C\u4E3A\u7A81\u51FB\u8005\u6211\u5728\u524D\u9762\u7275\u5236\u654C\u4EBA\u518D\u9002\u5408\u4E0D\u8FC7\u4E86\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u90A3\u4E48\u5C31\u62DC\u6258\u4E86\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u7EB3\u91CC\u65AF\u4E2D\u5C09\uFF0C\u5DF2\u7ECF\u5230\u73B0\u573A\u4E86\u5417\uFF1F",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5DF2\u7ECF\u5230\u4E86\uFF0C\u8BF7\u6307\u793A\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u63A5\u4E0B\u6765\u8981\u51C6\u5907\u6218\u6597\u4E86\uFF0C\u6211\u6765\u548C\u4F60\u9010\u6B65\u8BB2\u89E3\u5427\uFF0C\u9996\u5148\u6700\u57FA\u672C\u7684\u662F/c3381759/i\u79FB\u52A8/c\u548C/c16737894/i\u653B\u51FB/c\uFF0C\u5C06\u5149\u6807\u79FB\u52A8\u5230\u6211\u65B9\u5355\u4F4D\u8EAB\u4E0A\u6309\u786E\u5B9A\u9009\u5B9A\u6211\u65B9\u5355\u4F4D\uFF0C\u5C31\u4F1A\u51FA\u73B0/c3381759/i\u79FB\u52A8\u8303\u56F4/c\uFF0C\u5728/c3381759/i\u79FB\u52A8\u8303\u56F4/c\u5185\u9009\u62E9\u76EE\u6807\u5730\u70B9\u5C31\u53EF\u4EE5\u6267\u884C\u79FB\u52A8\u64CD\u4F5C\uFF0C\u5F53\u79FB\u52A8\u5230\u7684\u5730\u70B9\u5728\u6B66\u5668\u7684/c16737894/i\u653B\u51FB\u8303\u56F4/c\u5185\u7684\u65F6\u5019\u5C31\u53EF\u4EE5\u9009\u62E9/c16737894/i\u653B\u51FB/c\uFF0C\u7136\u540E\u9009\u62E9\u76F8\u5E94\u7684\u6B66\u5668\u5C31\u53EF\u4EE5\u5B9E\u884C/c16737894/i\u653B\u51FB/c\u4E86\uFF0C\u5F53\u7136\u5982\u679C\u8303\u56F4\u5185\u5B58\u5728\u591A\u4E2A\u654C\u4EBA\u7684\u8BDD\u4E5F\u9700\u8981\u9009\u62E9\u76EE\u6807\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5475\uFF0C\u4E0D\u8FC7\u4E5F\u6709\u7279\u6B8A\u7684\uFF0C\u4F8B\u5982\u6211\u7684\u706B\u7BAD\u548C\u5BFC\u5F39\u867D\u7136\u6709\u5F88\u8FDC\u7684\u5C04\u7A0B\uFF0C\u4F46\u662F\u4E0D\u80FD\u5728/c3381759/i\u79FB\u52A8/c\u540E/c16737894/i\u653B\u51FB/c\u7684\uFF0C\u8981/c16737894/i\u653B\u51FB/c\u7684\u8BDD\u5C31\u8981\u63D0\u65E9\u5B9A\u4F4D\u597D\u5594\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u90A3\u4E48\u9A6C\u4E0A\u8FDB\u5165\u5B9E\u6218\u5427\uFF0C\u63A5\u4E0B\u6765\u5C31\u4EA4\u7ED9\u4F60\u4EEC\u51E0\u4F4D\u4E86\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u80DC\u5229\u6761\u4EF6\uFF1A\n\u51FB\u8D25\u6240\u6709\u654C\u4EBA\n\u5931\u8D25\u6761\u4EF6\uFF1A\n\u6211\u65B9\u961F\u5458\u5168\u706D",
+      "Portrait": null,
+      "PortraitRight": false,
+      "Speaker": null
+    },
+    {
+      "Text": "\u597D\u4E86\uFF0C\u4F60\u662F\u4E0D\u662F\u4E5F\u7559\u610F\u5230\u4E86\uFF0C\u5728\u72B6\u6001\u680F\u4E2D\u53EF\u4EE5\u770B\u5230\u6709\u4E00\u4E2AAP\u503C\uFF0C\u8FD9\u4E2A\u662F\u884C\u52A8\u5FC5\u987B\u7684\u3002\u4F8B\u5982\u79FB\u52A8\u6BCF\u4E00\u683C\u6D88\u80171\uFF0C\u653B\u51FB\u548C\u53CD\u51FB\u4F1A\u6839\u636E\u6B66\u5668\u6D88\u8017\u4E0D\u540C\uFF0C\u800C\u4E14\u4F7F\u7528\u6280\u80FD\u4E5F\u9700\u8981\u6D88\u8017\uFF0C\u800C\u8FD9\u4E2A\u503C\u4F1A\u5728\u56DE\u5408\u5F00\u59CB\u7684\u65F6\u5019\u8865\u5145\u57FA\u672C\u503C\u3002\u8981\u597D\u597D\u638C\u63E1\u5206\u914DAP\u662F\u6218\u672F\u7684\u5173\u952E\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5F53\u4F60\u4F7F\u7528\u8FDC\u7A0B\u6B66\u5668\u7684\u65F6\u5019\u6709\u6CA1\u6709\u53D1\u73B0\uFF0C\u6B66\u5668\u6709\u4E00\u4E2A\u88C5\u586B\u6570\u7684\u6570\u503C\uFF0C\u5F53\u8FD9\u4E2A\u6570\u51CF\u52300\u7684\u65F6\u5019\u8BE5\u6B66\u5668\u5C31\u6682\u65F6\u4E0D\u80FD\u4F7F\u7528\u4E86\uFF0C\u5FC5\u987B\u6267\u884C\u4E00\u6B21\u201C\u88C5\u5F39\u201D\u64CD\u4F5C\u4F7F\u8BE5\u6B66\u5668\u88C5\u586B\u6570\u6062\u590D\uFF0C\u56E0\u4E3A\u8FD9\u4E2A\u64CD\u4F5C\u53EA\u80FD\u5728\u81EA\u5DF1\u56DE\u5408\u505A\uFF0C\u6240\u4EE5\u9700\u8981\u597D\u597D\u5224\u65AD\u662F\u5426\u9700\u8981\u63D0\u524D\u4E0A\u5F39\uFF0C\u4E0D\u7136\u5373\u4F7F\u7559\u6709AP\u5728\u654C\u4EBA\u653B\u51FB\u4F60\u7684\u65F6\u5019\u4E5F\u65E0\u6CD5\u53CD\u51FB\u7684\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5404\u4F4D\u505A\u5F97\u5F88\u597D\uFF01",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u53EF\u662F\u73B0\u5728\u662F\u666E\u96F7\u4E9A\u5E1D\u56FD\u5DF2\u7ECF\u5BA3\u6218\u4E86\uFF0C\u4E3A\u4EC0\u4E48\u57CE\u5E02\u90FD\u6CA1\u6709\u9A7B\u5B88\u7684\u519B\u961F\uFF1F",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u56E0\u4E3A\u6211\u65B9\u519B\u4E8B\u4F9D\u7136\u76F8\u5BF9\u5904\u4E8E\u5F31\u52BF\uFF0C\u8FD9\u548C\u628A\u4F60\u4EEC\u8C03\u8FC7\u6765\u8FD9\u91CC\u7684\u4E5F\u6709\u4E00\u5B9A\u5173\u7CFB\u7684\u3002\u5173\u4E8E\u8FD9\u4EF6\u4E8B\u60C5\uFF0C\u5927\u5BB6\u90FD\u77E5\u9053\u4E00\u4E9B\u4E86\u5427\uFF1F",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u662F\uFF0C\u957F\u5B98\uFF01",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u6211\u65B9\u7684\u519B\u961F\u5149\u662F\u5728\u8FB9\u5883\u5730\u533A\u4EA4\u6218\u5DF2\u7ECF\u52A8\u7528\u4E86\u7EDD\u5927\u90E8\u5206\u7684\u6218\u6597\u529B\uFF0C\u5982\u679C\u5BF9\u65B9\u4E00\u8FB9\u7275\u5236\u4F4F\u6211\u65B9\u4E3B\u529B\uFF0C\u53E6\u4E00\u65B9\u9762\u518D\u8FDB\u884C\u5077\u88AD\uFF0C\u6211\u65B9\u5C31\u5F88\u96BE\u5E94\u5BF9\u4E86\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u6240\u4EE5\u91C7\u7528\u4EBA\u6570\u4E0D\u9700\u8981\u592A\u591A\u7684\u5C0F\u961F\u6A21\u5F0F\u5417\uFF1F",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u4E0D\u9519\uFF0C\u56E0\u4E3A\u5C0F\u961F\u7684\u6210\u5458\u90FD\u662F\u519B\u961F\u4E2D\u7684\u7CBE\u82F1\uFF0C\u800C\u4E14\u6BCF\u53F0\u673A\u7532\u90FD\u7ECF\u8FC7\u7279\u6B8A\u7684\u6539\u826F\uFF0C\u52A0\u4E0A\u6210\u5458\u80FD\u529B\u7684\u4E92\u8865\u6027\uFF0C\u8FD9\u5C06\u4F1A\u6210\u4E3A\u975E\u5E38\u5F3A\u7684\u6218\u6597\u529B\u3002\u5F53\u7136\u5C0F\u961F\u6A21\u5F0F\u4F1A\u66F4\u80FD\u4F53\u73B0\u673A\u52A8\u6027\u548C\u7075\u6D3B\u6027\uFF0C\u53EF\u4EE5\u5F88\u597D\u5730\u5B8C\u6210\u652F\u63F4\u6216\u7A81\u88AD\u7684\u4EFB\u52A1\uFF0C\u8FD9\u6837\u5373\u4F7F\u654C\u4EBA\u5077\u88AD\u6211\u65B9\u4E5F\u4E0D\u81F3\u4E8E\u675F\u624B\u65E0\u7B56\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u563F\uFF0C\u5C0F\u961F\u4F1A\u6709\u591A\u5C11\u540D\u961F\u5458\uFF1F",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u5C0F\u961F\u5171\u67097\u540D\u961F\u5458\uFF0C\u5176\u4ED6\u961F\u5458\u4F1A\u5728\u4E00\u5468\u5185\u5230\u9F50\u3002\u53E6\u5916\uFF0C\u8FD9\u4E2A\u5C0F\u961F\u662F\u76F4\u63A5\u6388\u547D\u4E8E\u6211\u7684\uFF0C\u800C\u7EB3\u91CC\u65AF\u4E2D\u5C09\u5219\u62C5\u4EFB\u961F\u957F\u3002\u8FD8\u6709\u4EC0\u4E48\u4E0D\u660E\u767D\u7684\u5417\uFF1F",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5475\uFF0C\u660E\u767D\u4E86\uFF01",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u5BF9\u4E86\uFF0C\u81EA\u5DF1\u4EBA\u6709\u65F6\u5019\u5C31\u4E0D\u8981\u592A\u8FC7\u62D8\u675F\u4E86\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u662F\uFF0C\u2026\u597D\u7684\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u5404\u4F4D\u90FD\u8F9B\u82E6\u4E86\uFF0C\u5148\u53BB\u4F11\u606F\u4E0B\u5427\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u6765\u5230\u73B0\u573A\u4E86\uFF0C\u8BF7\u4F20\u8F93\u4E00\u4E0B\u8FD9\u91CC\u7684\u5730\u5F62\u6570\u636E\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u597D\u4E86\uFF0C\u80FD\u786E\u8BA4\u654C\u4EBA\u7684\u4F4D\u7F6E\u4E86\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u54DF\uFF0C\u8981\u5F00\u59CB\u4E86\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u654C\u4EBA\u6570\u91CF\u591A\uFF0C\u4FDD\u6301\u4E00\u5B9A\u7684\u961F\u5F62\u524D\u8FDB\uFF0C\u9010\u4E00\u51FB\u7834\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u5BF9\u4E86\uFF0C\u6211\u5DF2\u7ECF\u53EB\u4ECA\u5929\u4F1A\u6765\u62A5\u5230\u7684\u52A0\u5C14\u5C11\u5C09\u76F4\u63A5\u53BB\u73B0\u573A\uFF0C\u56DB\u56DE\u5408\u5185\u53EF\u4EE5\u8D76\u5230\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u660E\u767D\u4E86\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u80DC\u5229\u6761\u4EF6\uFF1A\n\u51FB\u8D25\u6240\u6709\u654C\u4EBA\n\u5931\u8D25\u6761\u4EF6\uFF1A\n\u6211\u65B9\u961F\u5458\u5168\u706D\n",
+      "Portrait": null,
+      "PortraitRight": false,
+      "Speaker": null
+    },
+    {
+      "Text": "\u54DF\uFF0C\u4F3C\u4E4E\u5DF2\u7ECF\u5230\u4E86\uFF0C\u633A\u51C6\u65F6\u7684\u561B\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u597D\u5389\u5BB3\u2026",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u90A3\u8FB9\u7684\u662F\u52A0\u5C14\u5C11\u5C09\u5417\uFF1F",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u662F\u7684\uFF0C\u8FD9\u91CC\u662F\u52A0\u5C14\u00B7\u591A\u987F\uFF0C\u63A5\u5230\u585E\u514B\u56FE\u65AF\u4E0A\u6821\u7684\u547D\u4EE4\u8FC7\u6765\u652F\u63F4\u3002",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u8BF7\u8BA9\u6211\u4E86\u89E3\u4E00\u4E0B\u4F60\u64C5\u957F\u7684\u4F5C\u6218\u65B9\u5F0F\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u683C\u6597\u5175\uFF0C\u5EA7\u673AFt962-\u521A\u6B66\uFF0C\u642D\u8F7D\u4E86\u52A0\u901F\u88C5\u7F6E\uFF0C\u4E3B\u8981\u4F7F\u7528\u683C\u6597\u6B66\u5668\uFF0C\u64C5\u957F\u63A5\u8FD1\u4F5C\u6218\u3001\u7A81\u88AD\u548C\u5C01\u9501\u654C\u4EBA\u9000\u8DEF\uFF0C\u53EF\u4EE5\u5C0F\u961F\u4F5C\u6218\u6216\u5355\u72EC\u4F5C\u6218\u3002",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u5F88\u597D\uFF0C\u5269\u4E0B\u7684\u654C\u4EBA\u5C31\u5728\u6E2F\u53E3\u4E2D\u5FC3\u533A\u57DF\u4E86\uFF0C\u51C6\u5907\u5305\u56F4\u518D\u9010\u4E00\u51FB\u7834\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u6E05\u695A\u4E86\u3002",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u5475\uFF0C\u603B\u7B97\u56DE\u6765\u4E86\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u4E0D\u8FC7\u6211\u4EEC\u5728\u8FDC\u8DDD\u79BB\u65B9\u9762\u7684\u786E\u5403\u4E8F\u4E86\uFF0C\u5E78\u597D\u8FD9\u6B21\u654C\u4EBA\u6570\u91CF\u4E0D\u591A\uFF0C\u4E0D\u7136\u7684\u8BDD\u2026",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u8FD9\u79CD\u60C5\u51B5\u6211\u4EEC\u4E5F\u9884\u7559\u4E86\u4E00\u4E9B\u63AA\u65BD\u2026",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5230\u5E95\u662F\u4EC0\u4E48\u5462\uFF1F",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u6211\u6765\u4ECB\u7ECD\u4E00\u4E0B\uFF0C\u8FD9\u4F4D\u662F\u5E15\u59AE\u7F57\u4E2D\u5C09\uFF0C\u5979\u4E5F\u662F\u4F60\u4EEC\u5C0F\u961F\u7684\u6210\u5458\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5927\u5BB6\u597D\uFF0C\u6211\u662F\u5E15\u59AE\u7F57\u00B7\u56E0\u683C\uFF0C\u804C\u4E1A\u662F\u72D9\u51FB\u624B\u3002",
+      "Portrait": 6,
+      "PortraitRight": false,
+      "Speaker": "\u5E15\u59AE\u7F57"
+    },
+    {
+      "Text": "\u90A3\u4E48\u4E3A\u4EC0\u4E48\u521A\u624D\u4E0D\u6D3E\u5979\u51FA\u6218\uFF1F",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u56E0\u4E3A\u5979\u7684\u5EA7\u673ASN8-\u9006\u523A\u8FD8\u9700\u8981\u8C03\u6574\uFF0C\u6682\u65F6\u4E0D\u9002\u5408\u51FA\u6218\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u4ECA\u540E\u5C31\u8BF7\u5927\u5BB6\u5173\u7167\u4E86\u3002",
+      "Portrait": 6,
+      "PortraitRight": false,
+      "Speaker": "\u5E15\u59AE\u7F57"
+    },
+    {
+      "Text": "\u54DF\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u53E6\u5916\uFF0C\u7EB3\u91CC\u65AF\u4E2D\u5C09\uFF0C\u8BF7\u4F60\u8FC7\u6765\u4E00\u4E0B\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u8BF7\u95EE\u8FD8\u6709\u4EC0\u4E48\u4E8B\u5417\uFF1F",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u660E\u767D\u4E86\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u8BBE\u7F6E\u5B8C\u6210\u60C5\u51B5\u600E\u4E48\u6837\u4E86\uFF1F",
+      "Portrait": 14,
+      "PortraitRight": true,
+      "Speaker": "\u5A01\u5229"
+    },
+    {
+      "Text": "\u5BF9\u4E0D\u8D77\uFF0C\u957F\u5B98\u3002\u8FD8\u9700\u8981\u4E00\u6BB5\u65F6\u95F4\u3002",
+      "Portrait": 11,
+      "PortraitRight": true,
+      "Speaker": "\u58EB\u5175"
+    },
+    {
+      "Text": "\u62A5\u544A\uFF0C\u5357\u9762\u51FA\u73B0\u654C\u65B9\u673A\u7532\uFF0C\u6570\u91CF5\uFF0C\u578B\u53F7\u5168\u90E8\u6CA1\u6709\u8D44\u6599\u3002",
+      "Portrait": 11,
+      "PortraitRight": true,
+      "Speaker": "\u58EB\u5175"
+    },
+    {
+      "Text": "\u7B2C\u4E00\u5C0F\u961F\u8DDF\u6211\u4F5C\u6218\uFF0C\u5176\u4ED6\u52A0\u7D27\u8BBE\u7F6E\u3002",
+      "Portrait": 14,
+      "PortraitRight": true,
+      "Speaker": "\u5A01\u5229"
+    },
+    {
+      "Text": "\u5DF2\u7ECF\u786E\u8BA4\u76EE\u6807\uFF0C\u4F46\u662F\uFF0C\u90A3\u4E2A\u662F\u2026\uFF1F",
+      "Portrait": 6,
+      "PortraitRight": false,
+      "Speaker": "\u5E15\u59AE\u7F57"
+    },
+    {
+      "Text": "\u5475\uFF0C\u65B0\u578B\u53F7\u7684\u673A\u7532\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u90A3\u53F0\u5927\u6982\u662F\u6307\u6325\u5B98\u673A\uFF0C\u53EA\u8981\u51FB\u5760\u4ED6\u5C31\u80FD\u5BF9\u654C\u4EBA\u9020\u6210\u4E0D\u5C11\u6253\u51FB\u3002",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u8FD9\u5E94\u8BE5\u4E0D\u662F\u4E00\u822C\u7684\u654C\u4EBA\uFF0C\u800C\u4E14\u76EE\u524D\u6CA1\u6709\u4EFB\u4F55\u6570\u636E\uFF0C\u5927\u5BB6\u5C0F\u5FC3\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u660E\u767D\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u80DC\u5229\u6761\u4EF6\uFF1A\n\u6D88\u706D\u6240\u6709\u654C\u4EBA\n\n\u5931\u8D25\u6761\u4EF6\uFF1A\n\u6211\u65B9\u961F\u5458\u5168\u706D",
+      "Portrait": null,
+      "PortraitRight": false,
+      "Speaker": null
+    },
+    {
+      "Text": "\u539F\u6765\u4F60\u4EEC\u4E5F\u5728\u5F00\u53D1\u65B0\u578B\u673A\u7532\u554A\uFF1F\u8FD8\u4E00\u6B21\u6765\u4E86\u8FD9\u4E48\u591A\uFF0C\u90A3\u4E48\u5C31\u8BA9\u6211\u9886\u6559\u4E0B\u5427\u3002",
+      "Portrait": 14,
+      "PortraitRight": true,
+      "Speaker": "\u5A01\u5229"
+    },
+    {
+      "Text": "\u4E0D\u9519\u561B\uFF0C\u4E0D\u8FC7\u5C31\u5FEB\u6709\u597D\u620F\u770B\u4E86\uFF0C\u90A3\u4E48\u6211\u4E5F\u662F\u65F6\u5019\u56DE\u5230\u89C2\u4F17\u5E2D\u4E0A\u4E86\u3002",
+      "Portrait": 14,
+      "PortraitRight": true,
+      "Speaker": "\u5A01\u5229"
+    },
+    {
+      "Text": "\u76EE\u6807\u5168\u90E8\u6E05\u9664\u5B8C\u6210\u4E86\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u54DF\uFF0C\u5E72\u5F97\u4E0D\u9519\u3002",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u6162\u7740\uFF0C\u6709\u70B9\u4E0D\u5BF9\u52B2\u554A\u3002",
+      "Portrait": 6,
+      "PortraitRight": false,
+      "Speaker": "\u5E15\u59AE\u7F57"
+    },
+    {
+      "Text": "\u7CDF\u4E86\uFF0C\u5728\u6865\u4E0B\u9762\uFF01",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u6765\u4E0D\u53CA\u4E86\uFF01",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u5168\u4F53\u64A4\u79BB\uFF01",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u5BF9\u4E0D\u8D77\uFF0C\u8FD9\u6B21\u4EFB\u52A1\u5931\u8D25\u4E86\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u5173\u4E8E\u8FD9\u6B21\u4EFB\u52A1\u7684\u60C5\u51B5\u8BC4\u4F30\u4F1A\u6709\u4EBA\u5904\u7406\u7684\uFF0C\u4E0D\u8FC7\u6211\u8BA4\u4E3A\u654C\u4EBA\u660E\u663E\u662F\u6709\u5145\u5206\u51C6\u5907\u7684\uFF0C\u800C\u4E14\u90A3\u53F0\u4E0D\u660E\u7684\u65B0\u578B\u53F7\u76EE\u524D\u7684\u6218\u6597\u6570\u636E\u770B\u6765\u5E76\u4E0D\u7B80\u5355\uFF0C\u5E03\u4F26\u65AF\u5927\u6865\u8FD9\u6B21\u88AB\u6BC1\u4E5F\u662F\u65E0\u53EF\u5948\u4F55\u7684\u4E8B\u60C5\u3002\u603B\u4E4B\u5927\u5BB6\u4E0D\u8981\u53D7\u8FD9\u4E2A\u5F71\u54CD\uFF0C\u4E0B\u9762\u8FD8\u6709\u5F88\u591A\u4EFB\u52A1\u9700\u8981\u4F60\u4EEC\u5B8C\u6210\u7684\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u4E0B\u6B21\u4E00\u5B9A\u628A\u90A3\u5BB6\u4F19\u51FB\u5760\uFF01",
+      "Portrait": 4,
+      "PortraitRight": false,
+      "Speaker": "\u52A0\u5C14"
+    },
+    {
+      "Text": "\u5404\u4F4D\u5148\u53BB\u4F11\u606F\u4E00\u4E0B\u5427\uFF0C\u660E\u5929\u5C31\u4F1A\u6709\u961F\u5458\u6765\u62A5\u5230\u3002",
+      "Portrait": 9,
+      "PortraitRight": false,
+      "Speaker": "\u585E\u514B\u56FE\u65AF"
+    },
+    {
+      "Text": "\u5475\uFF0C\u4F1A\u662F\u600E\u4E48\u6837\u7684\u4EBA\u5462\uFF1F",
+      "Portrait": 3,
+      "PortraitRight": false,
+      "Speaker": "\u5854\u5E93\u6069"
+    },
+    {
+      "Text": "\u2026\u2026",
+      "Portrait": 6,
+      "PortraitRight": false,
+      "Speaker": "\u5E15\u59AE\u7F57"
+    },
+    {
+      "Text": "\u4E00\u5B9A\u662F\u5F88\u5F3A\u7684\u540C\u4F34\u5427\u3002",
+      "Portrait": 2,
+      "PortraitRight": false,
+      "Speaker": "\u7EF4\u5965\u62C9"
+    },
+    {
+      "Text": "\u961F\u5458\u9010\u6E10\u5230\u9F50\u4E86\uFF0C\u4E0B\u6B21\u4EFB\u52A1\u4E00\u5B9A\u8981\u5B8C\u6210\u5F97\u66F4\u597D\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    },
+    {
+      "Text": "\u660E\u767D\u4E86\u3002",
+      "Portrait": 1,
+      "PortraitRight": false,
+      "Speaker": "\u7EB3\u91CC\u65AF"
+    }
+  ],
+  "Warehouse": [
+    {
+      "Item": "original:weapon:55",
+      "Count": 3,
+      "Upgrade": null
+    },
+    {
+      "Item": "original:weapon:58",
+      "Count": 5,
+      "Upgrade": null
+    },
+    {
+      "Item": "original:weapon:9",
+      "Count": null,
+      "Upgrade": null
+    }
+  ]
+}

@@ -308,6 +308,7 @@ public sealed partial class PackEditor
         TextField(rules, "Rule.Cost", "AP 消耗表达式");
         TextField(rules, "Rule.RequiredLevel", "使用等级表达式");
         TextField(rules, "Rule.Range", "射程表达式");
+        Number(rules, "Rule.TargetRadius", "目标周围半径", 0, 999);
         TextField(rules, "Rule.Duration", "持续时间表达式");
         TextField(rules, "Rule.Condition", "启用条件");
         TextField(rules, "Rule.UnavailableReason", "禁用原因");

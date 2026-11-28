@@ -80,6 +80,11 @@ public sealed partial class TacticalBattle
         var ctx = Context(actor, target);
         return AbilityCell(actor, r, target.X, target.Y) && RuleExpression.Evaluate(r.Condition, ctx) != 0;
     }
+    public bool InAbilityArea(TacticalUnit actor, AbilityRule rule, TacticalUnit center, TacticalUnit recipient) =>
+        recipient.Alive && Hostile(actor, recipient) == (rule.Target == "enemy") &&
+        Math.Abs(center.X - recipient.X) + Math.Abs(center.Y - recipient.Y) <= rule.TargetRadius &&
+        RuleExpression.Evaluate(rule.Condition, Context(actor, recipient)) != 0;
+
     private bool AbilityCell(TacticalUnit actor, AbilityRule rule, int x, int y)
     {
         int dx = x - actor.X, dy = y - actor.Y;
@@ -109,15 +114,15 @@ public sealed partial class TacticalBattle
         {
             var target = State.Units.FirstOrDefault(t => t.Id == command.Target);
             if (target == null || !AbilityTarget(actor, r, target)) return "无效的技能或物品目标";
-            targets = [target];
+            targets = r.TargetRadius == 0 ? [target] : State.Units.Where(t => InAbilityArea(actor, r, target, t)).ToList();
         }
-        if (targets.Any(t => !AbilityTarget(actor, r, t))) return "目标不满足效果条件";
+        if (r.Target == "cell" && targets.Any(t => !AbilityTarget(actor, r, t))) return "目标不满足效果条件";
         if (r.Target == "cell" && targets.Count == 0)
         {
             var cellContext = Context(actor); cellContext["target.hp"] = 0; cellContext["target.maxHp"] = 0; cellContext["target.ap"] = 0; cellContext["target.maxAp"] = 0; cellContext["distance"] = Math.Abs(actor.X - command.X) + Math.Abs(actor.Y - command.Y);
             if (RuleExpression.Evaluate(r.Condition, cellContext) == 0) return "目标格子不满足效果条件";
         }
-        if (r.Target != "cell" && (targets.Count == 0 || targets.Any(t => !AbilityTarget(actor, r, t)))) return "当前没有有效目标";
+        if (r.Target != "cell" && (targets.Count == 0 || r.Target == "self" && !AbilityTarget(actor, r, actor))) return "当前没有有效目标";
         // Evaluate every expression before mutating; expressions observe the same pre-cast state.
         int cost = RuleExpression.Evaluate(r.Cost, Context(actor));
         var changes = targets.Select(t => (target: t, duration: Math.Clamp(RuleExpression.Evaluate(r.Duration, Context(actor, t)), 0, 99), effects: r.Effects.Where(e => e.Hook is "hp.add" or "hp.damage" or "ap.add").Where(e => RuleExpression.Evaluate(e.Condition, Context(actor, t)) != 0).Select(e => (e.Hook, amount: RuleExpression.Evaluate(e.Value, Context(actor, t)))).ToArray())).ToArray();

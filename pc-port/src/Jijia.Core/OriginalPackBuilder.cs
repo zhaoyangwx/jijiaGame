@@ -120,14 +120,13 @@ public static class OriginalPackBuilder
         var repair = pack.Skills["original:skill:38"];
         values = repair.Values.ToArray();
         values[1] = 31;
+        values[9] = 3;
         values[10] = 160;
         var areaRepair = repair with { Id = 48, Name = "修理4", Values = values, UpgradeFrom = "original:skill:38",
-            Description = "以自身为中心，为3×3范围内的每名友军回复1600 HP。使用后可继续行动。" };
+            Description = "选择自身3格内的一名友军（可选自己），为距该目标2格内的所有友军回复1600 HP。使用后可继续行动。" };
         areaRepair.Rule = OriginalAbilityRules.Skill(areaRepair);
-        areaRepair.Rule.Target = "all-allies";
-        for (int y = -1; y <= 1; y++)
-            for (int x = -1; x <= 1; x++)
-                areaRepair.Rule.RangeCells.Add(new(x, y));
+        areaRepair.Rule.Target = "ally";
+        areaRepair.Rule.TargetRadius = 2;
         pack.Skills["original:skill:48"] = areaRepair;
         foreach (var unit in pack.Units)
         {

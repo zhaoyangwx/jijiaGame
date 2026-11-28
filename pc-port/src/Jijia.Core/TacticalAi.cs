@@ -190,6 +190,8 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
                 else foreach (var target in targets)
                 {
                     if (board.Preview(u, target, slot, alternate) is not { } hit) continue;
+                    if (tactics != null && target.GuardSlot < 0 && target.Weapons.Any(w => board.Content.Weapons[w.Definition].Type == 9))
+                        hit = board.PreviewAutoDefense(u, target, slot, alternate, hit);
                     var cmd = board.Command("attack", u.Id, target: target.Id, weapon: slot) with { AlternateMode = alternate };
                     double value = tactics == null ? Score(hit, target.Hp) : tactics.AttackValue(u, target, hit) + Priority(target) -
                         (onlySlot == null && regroup && (long)hit.Damage * hit.Hits < target.Hp && tactics.Incoming(u) == 0 ? 45 : 0);
@@ -207,7 +209,7 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
                 from id in b.LearnedSkills(actor)
                 let rule = b.Content.Skills[id].Rule!
                 where rule.Target == "self" && !rule.EndsAction && rule.Effects.Any(e =>
-                    e.Hook is "counter.percent" or "pierce" or "ignoreFriends" or "ignoreTerrain" ||
+                    e.Hook is "counter.percent" or "ignoreShield" or "pierce" or "ignoreFriends" or "ignoreTerrain" ||
                     e.Hook == "moveFire" && actor.Moved && b.Modifier(actor, "stationary") == 0 && b.Modifier(actor, "moveFire") == 0)
                 where b.SkillFailure(actor, id) == null && b.AbilityDuration(actor, actor, rule) > 0
                 from option in Options([WithSkill(b, actor, id)])
@@ -589,28 +591,43 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
                 if (rule.Target is not ("ally" or "self" or "all-allies") || !rule.Effects.Any(e => e.Hook == "hp.add")) return;
                 if ((skill == null ? b.ActionFailure(actor, "item", slot) : b.SkillFailure(actor, skill)) != null) return;
                 int cost = b.AbilityCost(actor, rule);
-                double group = 0, currentCoverage = 0;
-                foreach (var target in wounded)
+                bool groupRepair = rule.Target == "all-allies" || rule.TargetRadius > 0;
+                bool avoidSelf = skill != null && difficulty != AiDifficulty.Hard;
+                double Coverage(TacticalUnit caster, TacticalUnit? movedPatient = null, bool compareCasts = false)
                 {
-                    // Original r.E skips the caster when choosing a repair skill target. Recovery items are separate.
-                    if (skill != null && difficulty != AiDifficulty.Hard && target == actor) continue;
-                    if (!b.AbilityTarget(actor, rule, target)) continue;
-                    int amount = b.ExpectedHealing(actor, target, rule);
-                    double score = tactics != null ? tactics.RecoveryValue(target, amount, multipleWounded) + Math.Min(3, amount) * 2 :
-                        amount * (2.0 - (double)target.Hp / b.MaxHp(target)) / (1 + cost);
-                    currentCoverage = Math.Max(currentCoverage, score);
-                    if (rule.Target == "all-allies") group += score;
-                    else Choose(score, target.Id);
+                    TacticalUnit AtPlan(TacticalUnit u) => u.Id == caster.Id ? caster : u.Id == movedPatient?.Id ? movedPatient : u;
+                    var patients = wounded.Select(AtPlan).Where(p => !avoidSelf || p.Id != caster.Id)
+                        .Select(p =>
+                        {
+                            int heal = b.ExpectedHealing(caster, p, rule);
+                            double value = tactics != null ? tactics.RecoveryValue(p, heal, multipleWounded) + Math.Min(3, heal) * 2 :
+                                heal * (2.0 - (double)p.Hp / b.MaxHp(p)) / (1 + cost);
+                            return (Unit: p, Value: value);
+                        }).ToArray();
+                    if (rule.Target == "all-allies")
+                        return patients.Where(p => b.AbilityTarget(caster, rule, p.Unit)).Sum(p => p.Value);
+                    double bestCoverage = 0;
+                    var centers = rule.TargetRadius > 0 ? b.State.Units.Select(AtPlan) : patients.Select(p => p.Unit);
+                    foreach (var aim in centers)
+                    {
+                        if (avoidSelf && aim.Id == caster.Id || !b.AbilityTarget(caster, rule, aim)) continue;
+                        double value = patients.Where(p => rule.TargetRadius > 0 ? b.InAbilityArea(caster, rule, aim, p.Unit) :
+                            p.Unit.Id == aim.Id).Sum(p => p.Value);
+                        if (compareCasts) Choose(value, aim.Id);
+                        bestCoverage = Math.Max(value, bestCoverage);
+                    }
+                    return bestCoverage;
                 }
-                if (rule.Target == "all-allies")
+                double currentCoverage = Coverage(actor, compareCasts: true);
+                if (rule.Target == "all-allies") Choose(currentCoverage, "");
+                if (groupRepair)
                 {
-                    Choose(group, "");
-                    if (tactics != null && group > 0 && wounded.Length > 0 &&
+                    if (tactics != null && currentCoverage > 0 && wounded.Length > 0 &&
                         !wounded.Any(p => tactics.Incoming(p) >= p.Hp))
                     {
                         // Compare casting now with one patient moving into the same cast.
                         foreach (var patient in active.Where(p => p != actor && !p.Moved &&
-                            p.Hp < b.MaxHp(p) && !b.AbilityTarget(actor, rule, p)))
+                            p.Hp < b.MaxHp(p)))
                         {
                             var moved = patient.PlanningCopy();
                             var choices = new List<(TacticalCommand Move, double Score)>();
@@ -621,9 +638,9 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
                                 if (path.Steps == 0) continue;
                                 moved.X = cell % b.State.Map.Width; moved.Y = cell / b.State.Map.Width;
                                 moved.Ap = patient.Ap - path.Steps; moved.Moved = true;
-                                if (!b.AbilityTarget(actor, rule, moved)) continue;
-                                int amount = b.ExpectedHealing(actor, moved, rule);
-                                double score = group + tactics.RecoveryValue(patient, amount, multipleWounded) -
+                                double coverage = Coverage(actor, moved);
+                                if (coverage <= currentCoverage) continue;
+                                double score = coverage -
                                     tactics.ApPenalty(patient, path.Steps) - path.Steps -
                                     Math.Max(0, currentShot - BestDirectAttack(b, moved, enemies));
                                 choices.Add((b.Command("move", patient.Id, moved.X, moved.Y), score));
@@ -648,16 +665,8 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
                         moved.Ap -= route.Steps; moved.Moved = true;
                         int castCost = b.AbilityCost(moved, rule);
                         if (moved.Ap < castCost) continue;
-                        double coverage = 0;
-                        foreach (var patient in wounded)
-                        {
-                            var target = patient == actor ? moved : patient;
-                            if (!b.AbilityTarget(moved, rule, target)) continue;
-                            int amount = b.ExpectedHealing(moved, target, rule);
-                            double value = tactics!.RecoveryValue(patient, amount, multipleWounded) + Math.Min(3, amount) * 2;
-                            coverage = rule.Target == "all-allies" ? coverage + value : Math.Max(coverage, value);
-                        }
-                        if (coverage <= (rule.Target == "all-allies" ? group : currentCoverage)) continue;
+                        double coverage = Coverage(moved);
+                        if (coverage <= currentCoverage) continue;
                         double valueAfterMove = coverage - tactics!.ApPenalty(actor, route.Steps + castCost) - route.Steps;
                         if (valueAfterMove > approaches.GetValueOrDefault(cell)) approaches[cell] = valueAfterMove;
                     }
