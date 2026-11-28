@@ -1,0 +1,50 @@
+PASS PAK resource search and actual resource gaps
+PASS All imported maps are lossless for the supported grid data
+PASS Primary wins conflicts; fallback and alternatives are traced
+PASS Malformed resources and path traversal are rejected
+PASS Flood fill respects boundaries; undo/redo includes blocking
+PASS BFS respects occupancy, obstacles, range and turn ownership
+PASS Damage, attack limits, victory and save validation
+PASS Small maps spawn distinct units and reject insufficient walkable area
+PASS Main FE tables and all original sprite/deployment records parse
+PASS Content registry validates package references and independent scenarios
+PASS Terrain water/flight restrictions, overlay precedence and weighted movement
+PASS Original combat math preserves integer ordering and limits
+PASS Every generated scenario creates valid units and weighted routes
+PASS Commands reject stale, wrong-team and impossible moves without mutation
+PASS AI difficulties use legal commands; deterministic journal and save replay
+PASS Loopback multiplayer assigns seats and rejects incompatible content/actor/revision
+PASS Volley AP/ammo, counterattack, reload and terrain defense are applied
+PASS Extension pack adds maps, characters, three teams and explicit asset versions
+PASS Three-team room synchronizes two clients and authority through a full round
+PASS RNG matches the installed Java runtime oracle and save replay retains the seed
+PASS Co-op alliances preserve ownership, prevent friendly attacks and share victory
+PASS Asset versions stay pinned when an on-disk override changes during a match
+PASS Expression DSL is bounded, deterministic and rejects host code
+PASS Skill cast preserves movement, AP cost and atomic move/action replay
+PASS Interference targets enemies, ends activation and expires on owner turns
+PASS Both satellite items execute expressions with correct targets and consumable flags
+PASS New skill and reusable non-final item need configuration only
+PASS Weapon overlays and legal attack previews share range and obstruction checks
+PASS Original double volley and repair resolve through declarative hooks
+PASS Skill/item effects and action flags survive authoritative room synchronization
+PASS Area attack accepts an empty aim, resolves shared footprint and spends one shot
+PASS Directional area rotates and aim blockage samples the adjacent cell
+PASS Alternate weapon bypasses range and chained AP costs floor at zero
+PASS Scenario victory expressions trigger after the configured round and replay
+PASS Area primary can repeat at zero AP; alternate area weapon is single target
+PASS Reordering after acting and outside owner turn preserves weapon state and replay
+AUDIT: 128 characters, 31 machines, 47 skills, 67 weapons/shields, 6 items, 16 maps, 230 deployment records, 182 unknown FE bytes
+PASS Audit completeness of the existing catalog, maps and deployment imports
+PASS Zero movement displays only the origin even on free terrain
+PASS Legacy feedback offsets bounce and hold using integer frame updates
+PASS Attack menu counts only reachable hostile targets, including splash
+PASS Host auto advance checks readiness and revision for another team
+PASS Original campaign scripts decode completely and dialogue runs stay scoped
+PASS Campaign snapshot owns points, optional units and consumable amounts
+PASS Shared, free and campaign scene triggers fire once and replay atomically
+PASS Original HP and AP supplies reject a full relevant resource
+PASS Campaign weapon hits award a level and points through replay
+PASS Friendly-fire protection works with available area patterns
+PASS Campaign completion advances exactly one stage on authoritative victory
+48 passed, 0 failed

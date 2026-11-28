@@ -1,0 +1,1 @@
+1500 entries, zoom and repaint: 287 ms

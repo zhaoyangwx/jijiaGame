@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><OutputType>WinExe</OutputType></PropertyGroup>
+  <PropertyGroup>
+    <Version>0.6.57</Version>
+    <ApplicationIcon>OriginalGame.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AppHostDotNetSearch>AppRelative;EnvironmentVariable;Global</AppHostDotNetSearch>
+    <AppHostRelativeDotNet>../../../work/tools/dotnet10</AppHostRelativeDotNet>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Jijia.Core/Jijia.Core.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="OriginalGame.ico" /></ItemGroup>
+</Project>

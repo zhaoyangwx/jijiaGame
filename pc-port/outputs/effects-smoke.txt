@@ -1,0 +1,1 @@
+PASS: one explosion on destruction, auto advance waits for animation, skips eliminated team, original friendly/enemy banners and round number.

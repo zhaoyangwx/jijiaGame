@@ -1,0 +1,1 @@
+PASS: original skill sprite and icon, repair pose and heal frame, FE weapon mode names, selecting a mode after previewing movement, original feedback, menus and atomic authority.

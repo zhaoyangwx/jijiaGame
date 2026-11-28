@@ -1,0 +1,1 @@
+PASS: original m0 walkable canopy; opaque pixels hide units at 2x and 4x; transparent pixels expose units; ordinary decoration stays below units; cursor/feedback pass stays above.

@@ -1,0 +1,410 @@
+{
+  "Id": "terrainlab",
+  "Version": "1.3.0",
+  "Assets": {},
+  "AssetBases": {
+    "terrainlab:cyan": "primary",
+    "terrainlab:red": "primary"
+  },
+  "Weapons": {
+    "terrainlab:weapon:scatter": {
+      "Id": 100,
+      "Type": 5,
+      "Name": "散射试验炮",
+      "Description": "独立试验武器，可在内容编辑器调整格子和表达式。",
+      "Count": 4,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        84,
+        120,
+        1,
+        8,
+        1,
+        2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Pattern": {
+        "Area": [
+          {
+            "X": 0,
+            "Y": 0
+          },
+          {
+            "X": -1,
+            "Y": 0
+          },
+          {
+            "X": 1,
+            "Y": 0
+          }
+        ],
+        "RotateArea": true,
+        "BlockedByTerrain": true,
+        "BlockedByUnits": true,
+        "CanFireAfterMove": true,
+        "FriendlyFire": true,
+        "SplashDamage": "if(splash.primary, damage, damage / 2)"
+      }
+    },
+    "terrainlab:weapon:flame": {
+      "Id": 101,
+      "Type": 5,
+      "Name": "喷射试验器",
+      "Description": "独立试验武器，可在内容编辑器调整格子和表达式。",
+      "Count": 4,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        75,
+        120,
+        1,
+        8,
+        1,
+        2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Pattern": {
+        "Area": [
+          {
+            "X": 0,
+            "Y": 0
+          },
+          {
+            "X": 0,
+            "Y": -1
+          }
+        ],
+        "RotateArea": true,
+        "BlockedByTerrain": true,
+        "BlockedByUnits": true,
+        "CanFireAfterMove": true,
+        "FriendlyFire": true,
+        "SplashDamage": "damage"
+      }
+    },
+    "terrainlab:weapon:grenade": {
+      "Id": 102,
+      "Type": 5,
+      "Name": "榴弹试验炮",
+      "Description": "独立试验武器，可在内容编辑器调整格子和表达式。",
+      "Count": 4,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        96,
+        120,
+        1,
+        8,
+        2,
+        6,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Pattern": {
+        "Area": [
+          {
+            "X": 0,
+            "Y": 0
+          },
+          {
+            "X": 0,
+            "Y": -1
+          },
+          {
+            "X": 0,
+            "Y": 1
+          },
+          {
+            "X": -1,
+            "Y": 0
+          },
+          {
+            "X": 1,
+            "Y": 0
+          }
+        ],
+        "RotateArea": false,
+        "BlockedByTerrain": false,
+        "BlockedByUnits": false,
+        "CanFireAfterMove": true,
+        "FriendlyFire": true,
+        "SplashDamage": "max(0, damage - splash.distance * 32)"
+      }
+    },
+    "terrainlab:weapon:missile": {
+      "Id": 103,
+      "Type": 5,
+      "Name": "导弹试验架",
+      "Description": "独立试验武器，可在内容编辑器调整格子和表达式。",
+      "Count": 4,
+      "ApCost": 3,
+      "Level": 1,
+      "Price": 0,
+      "Attribute": 0,
+      "Bonus": 0,
+      "Combat": [
+        105,
+        120,
+        1,
+        8,
+        3,
+        8,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Item": null,
+      "Flags": 0,
+      "Pattern": {
+        "Area": [
+          {
+            "X": 0,
+            "Y": 0
+          },
+          {
+            "X": 0,
+            "Y": -1
+          },
+          {
+            "X": 0,
+            "Y": 1
+          },
+          {
+            "X": -1,
+            "Y": 0
+          },
+          {
+            "X": 1,
+            "Y": 0
+          },
+          {
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "X": 1,
+            "Y": -1
+          },
+          {
+            "X": -1,
+            "Y": 1
+          },
+          {
+            "X": 1,
+            "Y": 1
+          }
+        ],
+        "RotateArea": false,
+        "BlockedByTerrain": false,
+        "BlockedByUnits": false,
+        "CanFireAfterMove": false,
+        "FriendlyFire": true,
+        "SplashDamage": "damage / (splash.distance + 1)"
+      }
+    }
+  },
+  "Units": [
+    {
+      "Id": "terrainlab:unit:0",
+      "Name": "青色试验机",
+      "MachineId": 0,
+      "Kind": 0,
+      "Stats": [
+        4,
+        8,
+        5,
+        18,
+        5,
+        10,
+        14,
+        12,
+        9,
+        18,
+        6
+      ],
+      "Hp": 400,
+      "Level": 1,
+      "MovementType": 1,
+      "WeaponMask": 1023,
+      "Sprite": "100",
+      "AssetVersion": "terrainlab:cyan",
+      "Palette": 1,
+      "Weapons": [
+        "original:weapon:0",
+        "original:weapon:5",
+        "original:weapon:55",
+        "original:weapon:60",
+        "original:item:satellite-all",
+        "terrainlab:weapon:scatter",
+        "terrainlab:weapon:flame",
+        "terrainlab:weapon:grenade",
+        "terrainlab:weapon:missile"
+      ],
+      "Skills": [
+        "original:skill:39",
+        "original:skill:36",
+        "original:skill:42"
+      ],
+      "Upgrade": 0
+    },
+    {
+      "Id": "terrainlab:unit:1",
+      "Name": "红色试验机",
+      "MachineId": 0,
+      "Kind": 0,
+      "Stats": [
+        4,
+        8,
+        5,
+        18,
+        5,
+        10,
+        14,
+        12,
+        9,
+        18,
+        6
+      ],
+      "Hp": 400,
+      "Level": 1,
+      "MovementType": 1,
+      "WeaponMask": 1023,
+      "Sprite": "100",
+      "AssetVersion": "terrainlab:red",
+      "Palette": 4,
+      "Weapons": [
+        "original:weapon:0",
+        "original:weapon:5"
+      ],
+      "Skills": [],
+      "Upgrade": 0
+    },
+    {
+      "Id": "terrainlab:unit:2",
+      "Name": "浮空试验机",
+      "MachineId": 0,
+      "Kind": 0,
+      "Stats": [
+        4,
+        8,
+        5,
+        18,
+        5,
+        10,
+        14,
+        12,
+        9,
+        18,
+        6
+      ],
+      "Hp": 400,
+      "Level": 1,
+      "MovementType": 4,
+      "WeaponMask": 1023,
+      "Sprite": "100",
+      "AssetVersion": "terrainlab:cyan",
+      "Palette": 2,
+      "Weapons": [
+        "original:weapon:0",
+        "original:weapon:5"
+      ],
+      "Skills": [],
+      "Upgrade": 0
+    }
+  ],
+  "Scenarios": [
+    {
+      "Id": "terrainlab:bridge",
+      "Name": "扩展验证 · 地形/三方",
+      "Map": "map.json",
+      "Ready": true,
+      "Notes": "新增角色、两套显式素材版本与三方对局示例；浮空单位可以越水，普通单位需要过桥。",
+      "Pickups": [{ "Id": "bridge-supply", "Item": "original:weapon:58", "X": 9, "Y": 6 }],
+      "Spawns": [
+        {
+          "Blueprint": "terrainlab:unit:0",
+          "Team": 0,
+          "X": 1,
+          "Y": 2
+        },
+        {
+          "Blueprint": "terrainlab:unit:1",
+          "Team": 1,
+          "X": 10,
+          "Y": 7
+        },
+        {
+          "Blueprint": "terrainlab:unit:2",
+          "Team": 2,
+          "X": 5,
+          "Y": 2
+        }
+      ]
+    },
+    {
+      "Id": "terrainlab:coop",
+      "Name": "扩展验证 · 双人合作",
+      "Map": "map.json",
+      "Ready": true,
+      "Notes": "队伍0和1同盟，队伍2敌对；各玩家只能控制自己的队伍。",
+      "Spawns": [
+        {
+          "Blueprint": "terrainlab:unit:0",
+          "Team": 0,
+          "X": 1,
+          "Y": 2
+        },
+        {
+          "Blueprint": "terrainlab:unit:1",
+          "Team": 1,
+          "X": 10,
+          "Y": 7
+        },
+        {
+          "Blueprint": "terrainlab:unit:2",
+          "Team": 2,
+          "X": 5,
+          "Y": 2
+        }
+      ],
+      "Alliances": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PASS: keyboard menu and binding round trip; editor tab retention, contextual help and blue/red grid previews; recruitment, shop, character allocation and campaign page resize.

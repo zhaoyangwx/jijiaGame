@@ -1,0 +1,1504 @@
+{
+  "Id": "practice8",
+  "Version": "1.2.0",
+  "Units": [
+    {
+      "Id": "practice8:convoy",
+      "Name": "补给装甲车",
+      "CharacterId": 10,
+      "Portrait": 10,
+      "MachineId": 12,
+      "Kind": 1,
+      "Stats": [
+        7,
+        8,
+        4,
+        18,
+        7,
+        3,
+        6,
+        12,
+        8,
+        18,
+        6
+      ],
+      "Hp": 680,
+      "Level": 1,
+      "MovementType": 3,
+      "WeaponMask": 2,
+      "Sprite": "212",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:sniper",
+      "Name": "桥头狙击手",
+      "CharacterId": 55,
+      "Portrait": 11,
+      "MachineId": 4,
+      "Kind": 3,
+      "Stats": [
+        3,
+        6,
+        4,
+        14,
+        4,
+        1,
+        10,
+        6,
+        6,
+        18,
+        8
+      ],
+      "Hp": 650,
+      "Level": 10,
+      "MovementType": 0,
+      "WeaponMask": 80,
+      "Sprite": "204",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [
+        "original:weapon:31"
+      ],
+      "Skills": [
+        "original:skill:0",
+        "original:skill:16"
+      ],
+      "SkillPool": [
+        "original:skill:0",
+        "original:skill:16",
+        "original:skill:17",
+        "original:skill:18",
+        "original:skill:19",
+        "original:skill:20",
+        "original:skill:21",
+        "original:skill:22",
+        "original:skill:23",
+        "original:skill:24",
+        "original:skill:29",
+        "original:skill:30",
+        "original:skill:31",
+        "original:skill:32",
+        "original:skill:33",
+        "original:skill:34",
+        "original:skill:35"
+      ],
+      "Upgrade": 0,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:infantry",
+      "Name": "守桥格斗兵",
+      "CharacterId": 45,
+      "Portrait": 11,
+      "MachineId": 3,
+      "Kind": 3,
+      "Stats": [
+        3,
+        8,
+        6,
+        12,
+        3,
+        9,
+        1,
+        8,
+        8,
+        17,
+        8
+      ],
+      "Hp": 760,
+      "Level": 10,
+      "MovementType": 1,
+      "WeaponMask": 513,
+      "Sprite": "203",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [
+        "original:weapon:0"
+      ],
+      "Skills": [
+        "original:skill:1",
+        "original:skill:39"
+      ],
+      "SkillPool": [
+        "original:skill:1",
+        "original:skill:2",
+        "original:skill:3",
+        "original:skill:4",
+        "original:skill:5",
+        "original:skill:6",
+        "original:skill:22",
+        "original:skill:23",
+        "original:skill:24",
+        "original:skill:25",
+        "original:skill:26",
+        "original:skill:27",
+        "original:skill:28",
+        "original:skill:29",
+        "original:skill:39",
+        "original:skill:40",
+        "original:skill:41"
+      ],
+      "Upgrade": 0,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:patrol",
+      "Name": "南岸巡逻队",
+      "CharacterId": 25,
+      "Portrait": 11,
+      "MachineId": 1,
+      "Kind": 3,
+      "Stats": [
+        5,
+        5,
+        5,
+        15,
+        3,
+        1,
+        5,
+        5,
+        6,
+        21,
+        8
+      ],
+      "Hp": 660,
+      "Level": 10,
+      "MovementType": 1,
+      "WeaponMask": 514,
+      "Sprite": "201",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [
+        "original:weapon:5",
+        "original:weapon:51"
+      ],
+      "Skills": [
+        "original:skill:1",
+        "original:skill:7",
+        "original:skill:36"
+      ],
+      "SkillPool": [
+        "original:skill:1",
+        "original:skill:2",
+        "original:skill:3",
+        "original:skill:7",
+        "original:skill:8",
+        "original:skill:9",
+        "original:skill:25",
+        "original:skill:26",
+        "original:skill:30",
+        "original:skill:31",
+        "original:skill:32",
+        "original:skill:33",
+        "original:skill:34",
+        "original:skill:35",
+        "original:skill:36",
+        "original:skill:37",
+        "original:skill:38"
+      ],
+      "Upgrade": 0,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:reserves",
+      "Name": "南岸增援",
+      "CharacterId": 15,
+      "Portrait": 11,
+      "MachineId": 0,
+      "Kind": 3,
+      "Stats": [
+        4,
+        7,
+        5,
+        14,
+        4,
+        4,
+        7,
+        8,
+        6,
+        19,
+        8
+      ],
+      "Hp": 690,
+      "Level": 10,
+      "MovementType": 1,
+      "WeaponMask": 523,
+      "Sprite": "200",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [
+        "original:weapon:15",
+        "original:weapon:51"
+      ],
+      "Skills": [
+        "original:skill:10"
+      ],
+      "SkillPool": [
+        "original:skill:4",
+        "original:skill:5",
+        "original:skill:6",
+        "original:skill:7",
+        "original:skill:8",
+        "original:skill:9",
+        "original:skill:10",
+        "original:skill:11",
+        "original:skill:12",
+        "original:skill:25",
+        "original:skill:26",
+        "original:skill:29",
+        "original:skill:30",
+        "original:skill:31",
+        "original:skill:32",
+        "original:skill:33",
+        "original:skill:34",
+        "original:skill:35"
+      ],
+      "Upgrade": 0,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-00",
+      "Name": "训练靶机 / 突击者",
+      "CharacterId": 17,
+      "Portrait": 11,
+      "MachineId": 0,
+      "Kind": 3,
+      "Stats": [
+        4,
+        2,
+        0,
+        16,
+        4,
+        3,
+        5,
+        7,
+        6,
+        11,
+        6
+      ],
+      "Hp": 10000,
+      "Level": 1,
+      "MovementType": 1,
+      "WeaponMask": 523,
+      "Sprite": "200",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-01",
+      "Name": "训练靶机 / 修理员",
+      "CharacterId": 25,
+      "Portrait": 11,
+      "MachineId": 1,
+      "Kind": 3,
+      "Stats": [
+        3,
+        5,
+        0,
+        16,
+        5,
+        6,
+        4,
+        4,
+        7,
+        9,
+        5
+      ],
+      "Hp": 10000,
+      "Level": 1,
+      "MovementType": 1,
+      "WeaponMask": 514,
+      "Sprite": "201",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-02",
+      "Name": "训练靶机 / 导弹兵",
+      "CharacterId": 35,
+      "Portrait": 11,
+      "MachineId": 2,
+      "Kind": 3,
+      "Stats": [
+        5,
+        5,
+        0,
+        17,
+        5,
+        1,
+        16,
+        8,
+        9,
+        19,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 5,
+      "MovementType": 0,
+      "WeaponMask": 384,
+      "Sprite": "202",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-03",
+      "Name": "训练靶机 / 格斗兵",
+      "CharacterId": 45,
+      "Portrait": 11,
+      "MachineId": 3,
+      "Kind": 3,
+      "Stats": [
+        3,
+        4,
+        0,
+        16,
+        5,
+        4,
+        6,
+        5,
+        6,
+        12,
+        7
+      ],
+      "Hp": 10000,
+      "Level": 1,
+      "MovementType": 1,
+      "WeaponMask": 513,
+      "Sprite": "203",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-04",
+      "Name": "训练靶机 / 狙击手",
+      "CharacterId": 55,
+      "Portrait": 11,
+      "MachineId": 4,
+      "Kind": 3,
+      "Stats": [
+        3,
+        6,
+        0,
+        14,
+        4,
+        1,
+        10,
+        6,
+        6,
+        18,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 4,
+      "MovementType": 0,
+      "WeaponMask": 80,
+      "Sprite": "204",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-05",
+      "Name": "训练靶机 / 干扰者",
+      "CharacterId": 65,
+      "Portrait": 11,
+      "MachineId": 5,
+      "Kind": 3,
+      "Stats": [
+        6,
+        9,
+        0,
+        16,
+        5,
+        1,
+        8,
+        16,
+        9,
+        22,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 5,
+      "MovementType": 1,
+      "WeaponMask": 546,
+      "Sprite": "205",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-07",
+      "Name": "训练靶机 / 歼灭者",
+      "CharacterId": 75,
+      "Portrait": 11,
+      "MachineId": 7,
+      "Kind": 3,
+      "Stats": [
+        9,
+        2,
+        0,
+        18,
+        5,
+        1,
+        18,
+        3,
+        4,
+        19,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 5,
+      "MovementType": 0,
+      "WeaponMask": 534,
+      "Sprite": "207",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-08",
+      "Name": "训练靶机 / 坦克",
+      "CharacterId": 11,
+      "Portrait": 10,
+      "MachineId": 8,
+      "Kind": 1,
+      "Stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      "Hp": 10000,
+      "Level": 1,
+      "MovementType": 2,
+      "WeaponMask": 80,
+      "Sprite": "208",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-09",
+      "Name": "训练靶机 / 直升机",
+      "CharacterId": 93,
+      "Portrait": 11,
+      "MachineId": 9,
+      "Kind": 3,
+      "Stats": [
+        1,
+        8,
+        0,
+        11,
+        6,
+        1,
+        10,
+        7,
+        5,
+        18,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 3,
+      "MovementType": 4,
+      "WeaponMask": 6,
+      "Sprite": "209",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-10",
+      "Name": "训练靶机 / 导弹车",
+      "CharacterId": 97,
+      "Portrait": 11,
+      "MachineId": 10,
+      "Kind": 3,
+      "Stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21,
+        10
+      ],
+      "Hp": 10000,
+      "Level": 1,
+      "MovementType": 3,
+      "WeaponMask": 128,
+      "Sprite": "210",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-12",
+      "Name": "训练靶机 / 装甲车",
+      "CharacterId": 105,
+      "Portrait": 11,
+      "MachineId": 12,
+      "Kind": 3,
+      "Stats": [
+        1,
+        4,
+        0,
+        10,
+        4,
+        0,
+        4,
+        4,
+        4,
+        10,
+        6
+      ],
+      "Hp": 10000,
+      "Level": 1,
+      "MovementType": 3,
+      "WeaponMask": 2,
+      "Sprite": "212",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-13",
+      "Name": "训练靶机 / 武装战车",
+      "CharacterId": 109,
+      "Portrait": 11,
+      "MachineId": 13,
+      "Kind": 3,
+      "Stats": [
+        3,
+        7,
+        0,
+        17,
+        5,
+        1,
+        13,
+        18,
+        12,
+        19,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 8,
+      "MovementType": 3,
+      "WeaponMask": 8,
+      "Sprite": "213",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-14",
+      "Name": "训练靶机 / 重装坦克",
+      "CharacterId": 89,
+      "Portrait": 11,
+      "MachineId": 14,
+      "Kind": 3,
+      "Stats": [
+        8,
+        4,
+        0,
+        14,
+        5,
+        1,
+        17,
+        16,
+        5,
+        19,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 8,
+      "MovementType": 2,
+      "WeaponMask": 22,
+      "Sprite": "214",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-15",
+      "Name": "训练靶机 / 重装直升机",
+      "CharacterId": 94,
+      "Portrait": 11,
+      "MachineId": 15,
+      "Kind": 3,
+      "Stats": [
+        2,
+        8,
+        0,
+        10,
+        6,
+        1,
+        10,
+        7,
+        6,
+        17,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 3,
+      "MovementType": 4,
+      "WeaponMask": 16,
+      "Sprite": "215",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-16",
+      "Name": "训练靶机 / 重装导弹车",
+      "CharacterId": 97,
+      "Portrait": 11,
+      "MachineId": 16,
+      "Kind": 3,
+      "Stats": [
+        8,
+        5,
+        0,
+        14,
+        5,
+        1,
+        12,
+        5,
+        4,
+        20,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 5,
+      "MovementType": 3,
+      "WeaponMask": 128,
+      "Sprite": "216",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-17",
+      "Name": "训练靶机 / 重装运输车",
+      "CharacterId": 101,
+      "Portrait": 11,
+      "MachineId": 17,
+      "Kind": 3,
+      "Stats": [
+        4,
+        9,
+        0,
+        15,
+        5,
+        1,
+        7,
+        9,
+        9,
+        20,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 5,
+      "MovementType": 2,
+      "WeaponMask": 4,
+      "Sprite": "217",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-19",
+      "Name": "训练靶机 / 重装战车",
+      "CharacterId": 109,
+      "Portrait": 11,
+      "MachineId": 19,
+      "Kind": 3,
+      "Stats": [
+        6,
+        9,
+        0,
+        19,
+        0,
+        23,
+        22,
+        25,
+        20,
+        18,
+        10
+      ],
+      "Hp": 10000,
+      "Level": 20,
+      "MovementType": 3,
+      "WeaponMask": 256,
+      "Sprite": "219",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-20",
+      "Name": "训练靶机 / 重装突击者",
+      "CharacterId": 15,
+      "Portrait": 11,
+      "MachineId": 20,
+      "Kind": 3,
+      "Stats": [
+        10,
+        9,
+        0,
+        15,
+        5,
+        8,
+        9,
+        12,
+        8,
+        18,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 8,
+      "MovementType": 1,
+      "WeaponMask": 523,
+      "Sprite": "220",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-21",
+      "Name": "训练靶机 / 重装修理兵",
+      "CharacterId": 25,
+      "Portrait": 11,
+      "MachineId": 21,
+      "Kind": 3,
+      "Stats": [
+        9,
+        10,
+        0,
+        18,
+        5,
+        1,
+        14,
+        9,
+        11,
+        23,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 8,
+      "MovementType": 1,
+      "WeaponMask": 518,
+      "Sprite": "221",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    },
+    {
+      "Id": "practice8:target-22",
+      "Name": "训练靶机 / 重装狙击手",
+      "CharacterId": 55,
+      "Portrait": 11,
+      "MachineId": 22,
+      "Kind": 3,
+      "Stats": [
+        7,
+        7,
+        0,
+        18,
+        0,
+        19,
+        21,
+        19,
+        13,
+        16,
+        8
+      ],
+      "Hp": 10000,
+      "Level": 15,
+      "MovementType": 0,
+      "WeaponMask": 80,
+      "Sprite": "222",
+      "AssetVersion": "primary",
+      "Palette": 0,
+      "Weapons": [],
+      "Skills": [],
+      "SkillPool": [],
+      "Upgrade": 0,
+      "CarriedReward": null,
+      "Actions": {
+        "idle": 0,
+        "move": 1,
+        "melee": 2,
+        "ranged": 3,
+        "hit": 11,
+        "death": 12
+      }
+    }
+  ],
+  "Scenarios": [
+    {
+      "Id": "practice8:broken-bridge",
+      "Name": "演习场8",
+      "Map": "map.json",
+      "PracticeOrigin": {
+        "X": 1,
+        "Y": 3
+      },
+      "Ready": true,
+      "Notes": "断桥补给线。护送补给装甲车抵达东岸补给区 (19,4)。北桥近而窄，有狙击手把守。南桥宽一些，进入后会引来增援。",
+      "Escort": {
+        "Blueprint": "practice8:convoy",
+        "Destination": {
+          "X": 19,
+          "Y": 4
+        }
+      },
+      "VictoryMoney": 18000,
+      "Spawns": [
+        {
+          "Blueprint": "practice8:convoy",
+          "Team": 0,
+          "X": 3,
+          "Y": 4,
+          "OriginalTeam": 0,
+          "Temporary": true,
+          "ScriptId": "convoy"
+        },
+        {
+          "Blueprint": "original:m0:unit:0",
+          "Team": 0,
+          "X": 1,
+          "Y": 3,
+          "OriginalTeam": 0,
+          "ScriptId": "rocketeer"
+        },
+        {
+          "Blueprint": "original:m0:unit:1",
+          "Team": 0,
+          "X": 2,
+          "Y": 4,
+          "OriginalTeam": 0,
+          "ScriptId": "assault"
+        },
+        {
+          "Blueprint": "original:m0:unit:2",
+          "Team": 0,
+          "X": 1,
+          "Y": 5,
+          "OriginalTeam": 0,
+          "ScriptId": "engineer"
+        },
+        {
+          "Blueprint": "practice8:sniper",
+          "Team": 1,
+          "X": 15,
+          "Y": 4,
+          "OriginalTeam": 2,
+          "ScriptId": "sniper"
+        },
+        {
+          "Blueprint": "practice8:infantry",
+          "Team": 1,
+          "X": 13,
+          "Y": 4,
+          "OriginalTeam": 2,
+          "ScriptId": "bridge-guard"
+        },
+        {
+          "Blueprint": "practice8:patrol",
+          "Team": 1,
+          "X": 15,
+          "Y": 12,
+          "OriginalTeam": 2,
+          "ScriptId": "patrol"
+        },
+        {
+          "Blueprint": "practice8:reserves",
+          "Team": 1,
+          "X": 19,
+          "Y": 12,
+          "OriginalTeam": 2,
+          "Dormant": true,
+          "ScriptId": "reserve-east"
+        },
+        {
+          "Blueprint": "practice8:reserves",
+          "Team": 1,
+          "X": 19,
+          "Y": 13,
+          "OriginalTeam": 2,
+          "Dormant": true,
+          "ScriptId": "reserve-south"
+        }
+      ],
+      "Events": [
+        {
+          "Id": "southern-reinforcements",
+          "Trigger": "move",
+          "Condition": "scene.south_alert == 0",
+          "Effects": [
+            {
+              "Kind": "message",
+              "Text": "南桥方向有敌军增援！"
+            },
+            {
+              "Kind": "set-variable",
+              "Text": "south_alert",
+              "Value": 1
+            },
+            {
+              "Kind": "deploy",
+              "Unit": "reserve-east",
+              "Parallel": 1
+            },
+            {
+              "Kind": "deploy",
+              "Unit": "reserve-south",
+              "Parallel": 1
+            }
+          ],
+          "Team": 0,
+          "Region": {
+            "X": 9,
+            "Y": 10,
+            "Right": 20,
+            "Bottom": 14
+          }
+        }
+      ],
+      "Pickups": [
+        {
+          "Id": "south-bank-supply",
+          "Item": "original:weapon:58",
+          "X": 16,
+          "Y": 11,
+          "Legacy": true
+        }
+      ],
+      "Conversations": [
+        {
+          "Phase": "opening",
+          "Scope": "all",
+          "Lines": [
+            {
+              "Text": "断桥补给线：护送补给装甲车抵达东岸补给区 (19,4)。装甲车被击毁，任务即告失败。北桥近但有狙击手，南桥绕远，交战后可能引来增援。"
+            }
+          ]
+        },
+        {
+          "Phase": "success",
+          "Scope": "all",
+          "Lines": [
+            {
+              "Text": "补给装甲车已抵达东岸。断桥补给线任务完成。"
+            }
+          ]
+        },
+        {
+          "Phase": "failure",
+          "Scope": "all",
+          "Lines": [
+            {
+              "Text": "补给线已失守，演习结束。"
+            }
+          ]
+        }
+      ],
+      "Variables": {
+        "south_alert": 0
+      },
+      "ObjectiveSets": [
+        {
+          "Id": "convoy-escort",
+          "Text": "护送补给装甲车到东岸补给区 (19,4)。补给车被摧毁即告失败。",
+          "Rules": [
+            {
+              "Name": "补给装甲车被摧毁",
+              "Alliance": 0,
+              "Defeat": true,
+              "Clauses": [
+                {
+                  "Kind": "destroy",
+                  "Unit": "convoy"
+                }
+              ]
+            },
+            {
+              "Name": "抵达东岸补给区",
+              "Alliance": 0,
+              "Clauses": [
+                {
+                  "Kind": "escort",
+                  "Unit": "convoy",
+                  "Region": {
+                    "X": 19,
+                    "Y": 4,
+                    "Right": 19,
+                    "Bottom": 4
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "practice8:training-range",
+      "Name": "演习场9",
+      "Map": "training-range.json",
+      "Ready": true,
+      "PracticeOrigin": {
+        "X": 1,
+        "Y": 3
+      },
+      "Spawns": [
+        {
+          "Blueprint": "original:m0:unit:0",
+          "Team": 0,
+          "OriginalTeam": 0,
+          "X": 4,
+          "Y": 5
+        },
+        {
+          "Blueprint": "original:m0:unit:1",
+          "Team": 0,
+          "OriginalTeam": 0,
+          "X": 4,
+          "Y": 6
+        },
+        {
+          "Blueprint": "original:m0:unit:2",
+          "Team": 0,
+          "OriginalTeam": 0,
+          "X": 4,
+          "Y": 7
+        },
+        {
+          "Blueprint": "practice8:target-00",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 7,
+          "Y": 3
+        },
+        {
+          "Blueprint": "practice8:target-01",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 8,
+          "Y": 3
+        },
+        {
+          "Blueprint": "practice8:target-02",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 9,
+          "Y": 3
+        },
+        {
+          "Blueprint": "practice8:target-03",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 10,
+          "Y": 3
+        },
+        {
+          "Blueprint": "practice8:target-04",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 11,
+          "Y": 3
+        },
+        {
+          "Blueprint": "practice8:target-05",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 7,
+          "Y": 4
+        },
+        {
+          "Blueprint": "practice8:target-07",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 8,
+          "Y": 4
+        },
+        {
+          "Blueprint": "practice8:target-08",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 9,
+          "Y": 4
+        },
+        {
+          "Blueprint": "practice8:target-09",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 10,
+          "Y": 4
+        },
+        {
+          "Blueprint": "practice8:target-10",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 11,
+          "Y": 4
+        },
+        {
+          "Blueprint": "practice8:target-12",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 7,
+          "Y": 6
+        },
+        {
+          "Blueprint": "practice8:target-13",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 8,
+          "Y": 6
+        },
+        {
+          "Blueprint": "practice8:target-14",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 9,
+          "Y": 6
+        },
+        {
+          "Blueprint": "practice8:target-15",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 10,
+          "Y": 6
+        },
+        {
+          "Blueprint": "practice8:target-16",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 11,
+          "Y": 6
+        },
+        {
+          "Blueprint": "practice8:target-17",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 7,
+          "Y": 7
+        },
+        {
+          "Blueprint": "practice8:target-19",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 8,
+          "Y": 7
+        },
+        {
+          "Blueprint": "practice8:target-20",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 9,
+          "Y": 7
+        },
+        {
+          "Blueprint": "practice8:target-21",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 10,
+          "Y": 7
+        },
+        {
+          "Blueprint": "practice8:target-22",
+          "Team": 1,
+          "OriginalTeam": 2,
+          "X": 11,
+          "Y": 7
+        }
+      ],
+      "Notes": "集中训练场。击破全部二十台靶机完成演习。每台靶机有一万点耐久，不会移动或反击。"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PASS: rendered 20 scenarios; editor paint/undo/redo; editor-only grid; current scenario preview with unsaved edits; sandbox creation; 2x/4x nearest-neighbor per-pixel checks.

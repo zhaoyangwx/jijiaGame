@@ -1,0 +1,23 @@
+PASS PAK resource search and actual resource gaps
+PASS All imported maps are lossless for the supported grid data
+PASS Primary wins conflicts; fallback and alternatives are traced
+PASS Malformed resources and path traversal are rejected
+PASS Flood fill respects boundaries; undo/redo includes blocking
+PASS BFS respects occupancy, obstacles, range and turn ownership
+PASS Damage, attack limits, victory and save validation
+PASS Small maps spawn distinct units and reject insufficient walkable area
+PASS Main FE tables and all original sprite/deployment records parse
+PASS Content registry validates package references and independent scenarios
+PASS Terrain water/flight restrictions, overlay precedence and weighted movement
+PASS Original combat math preserves integer ordering and limits
+PASS Every generated scenario creates valid units and weighted routes
+PASS Commands reject stale, wrong-team and impossible moves without mutation
+PASS AI difficulties use legal commands; deterministic journal and save replay
+PASS Loopback multiplayer assigns seats and rejects incompatible content/actor/revision
+PASS Volley AP/ammo, counterattack, reload and terrain defense are applied
+PASS Extension pack adds maps, characters, three teams and explicit asset versions
+PASS Three-team room synchronizes two clients and authority through a full round
+PASS RNG matches the installed Java runtime oracle and save replay retains the seed
+PASS Co-op alliances preserve ownership, prevent friendly attacks and share victory
+PASS Asset versions stay pinned when an on-disk override changes during a match
+22 passed, 0 failed

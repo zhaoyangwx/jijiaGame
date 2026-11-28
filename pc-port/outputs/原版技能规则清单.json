@@ -1,0 +1,2197 @@
+{
+  "original:skill:0": {
+    "Id": 0,
+    "Icon": 0,
+    "Name": "默契",
+    "Description": "范围攻击不会击中同伴",
+    "Values": [
+      2,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 1,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "4",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "默契依赖尚未迁移的范围武器效果",
+      "Effects": [
+        {
+          "Hook": "safeArea",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:1": {
+    "Id": 1,
+    "Icon": 1,
+    "Name": "连击1",
+    "Description": "攻击时连续攻击2次.必杀-5,命中-10.",
+    "Values": [
+      4,
+      3,
+      1,
+      0,
+      0,
+      0,
+      -10,
+      -5,
+      0,
+      0,
+      0,
+      6
+    ],
+    "Flags": 2,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "3",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "-10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "-5",
+          "Condition": "1"
+        },
+        {
+          "Hook": "volleys",
+          "Value": "2",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:2": {
+    "Id": 2,
+    "Icon": 1,
+    "Name": "连击2",
+    "Description": "攻击时连续攻击2次.",
+    "Values": [
+      4,
+      13,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ],
+    "Flags": 4194306,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "13",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "volleys",
+          "Value": "2",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:3": {
+    "Id": 3,
+    "Icon": 1,
+    "Name": "连击3",
+    "Description": "攻击时连续攻击2次.必杀+5,命中+10.",
+    "Values": [
+      4,
+      23,
+      1,
+      0,
+      0,
+      0,
+      10,
+      5,
+      0,
+      0,
+      0,
+      6
+    ],
+    "Flags": 4194306,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "5",
+          "Condition": "1"
+        },
+        {
+          "Hook": "volleys",
+          "Value": "2",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:4": {
+    "Id": 4,
+    "Icon": 2,
+    "Name": "先攻1",
+    "Description": "主动攻击和反击时，一定先攻击，必杀+5",
+    "Values": [
+      4,
+      7,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "Flags": 8,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "7",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "firstStrike",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:5": {
+    "Id": 5,
+    "Icon": 2,
+    "Name": "先攻2",
+    "Description": "主动攻击和反击时，一定先攻击，必杀+10，命中+10",
+    "Values": [
+      4,
+      14,
+      1,
+      0,
+      0,
+      0,
+      10,
+      10,
+      0,
+      0,
+      0,
+      3
+    ],
+    "Flags": 4194312,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "14",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "firstStrike",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:6": {
+    "Id": 6,
+    "Icon": 2,
+    "Name": "先攻3",
+    "Description": "主动攻击和反击时，一定先攻击，必杀+15，命中+20",
+    "Values": [
+      4,
+      21,
+      1,
+      0,
+      0,
+      0,
+      20,
+      15,
+      0,
+      0,
+      0,
+      3
+    ],
+    "Flags": 4194312,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "21",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "20",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "15",
+          "Condition": "1"
+        },
+        {
+          "Hook": "firstStrike",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:7": {
+    "Id": 7,
+    "Icon": 3,
+    "Name": "扫射1",
+    "Description": "本回合使用机枪,火枪攻击时弹数+1,命中-10",
+    "Values": [
+      3,
+      4,
+      1,
+      0,
+      0,
+      1,
+      -10,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 16,
+    "WeaponTypes": [
+      1,
+      5,
+      2
+    ],
+    "Rule": {
+      "RequiredLevel": "4",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "hits.add",
+          "Value": "1",
+          "Condition": "weapon.type == 1 || weapon.type == 5 || weapon.type == 2"
+        },
+        {
+          "Hook": "accuracy.add",
+          "Value": "-10",
+          "Condition": "weapon.type == 1 || weapon.type == 5 || weapon.type == 2"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:8": {
+    "Id": 8,
+    "Icon": 3,
+    "Name": "扫射2",
+    "Description": "本回合使用机枪,火枪攻击时弹数+1",
+    "Values": [
+      3,
+      14,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194320,
+    "WeaponTypes": [
+      1,
+      5,
+      2
+    ],
+    "Rule": {
+      "RequiredLevel": "14",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "hits.add",
+          "Value": "1",
+          "Condition": "weapon.type == 1 || weapon.type == 5 || weapon.type == 2"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:9": {
+    "Id": 9,
+    "Icon": 3,
+    "Name": "扫射3",
+    "Description": "本回合使用机枪,火枪攻击时弹数+1,命中+10",
+    "Values": [
+      3,
+      25,
+      1,
+      0,
+      0,
+      1,
+      10,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194320,
+    "WeaponTypes": [
+      1,
+      5,
+      2
+    ],
+    "Rule": {
+      "RequiredLevel": "25",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "hits.add",
+          "Value": "1",
+          "Condition": "weapon.type == 1 || weapon.type == 5 || weapon.type == 2"
+        },
+        {
+          "Hook": "accuracy.add",
+          "Value": "10",
+          "Condition": "weapon.type == 1 || weapon.type == 5 || weapon.type == 2"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:10": {
+    "Id": 10,
+    "Icon": 4,
+    "Name": "交互1",
+    "Description": "两手装备的武器各攻击1次",
+    "Values": [
+      4,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "3",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "alternate",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:11": {
+    "Id": 11,
+    "Icon": 4,
+    "Name": "交互2",
+    "Description": "两手装备的武器各攻击1次，必杀+10，命中+10",
+    "Values": [
+      4,
+      13,
+      1,
+      0,
+      0,
+      0,
+      10,
+      10,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194308,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "13",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "alternate",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:12": {
+    "Id": 12,
+    "Icon": 4,
+    "Name": "交互3",
+    "Description": "两手装备的武器各攻击1次，必杀+20，命中+20",
+    "Values": [
+      4,
+      23,
+      1,
+      0,
+      0,
+      0,
+      20,
+      20,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194308,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "20",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "20",
+          "Condition": "1"
+        },
+        {
+          "Hook": "alternate",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:13": {
+    "Id": 13,
+    "Icon": 5,
+    "Name": "机动1",
+    "Description": "火箭、导弹能在移动后攻击,命中-15",
+    "Values": [
+      3,
+      6,
+      1,
+      0,
+      0,
+      0,
+      -15,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 32,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "6",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "-15",
+          "Condition": "1"
+        },
+        {
+          "Hook": "moveFire",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:14": {
+    "Id": 14,
+    "Icon": 5,
+    "Name": "机动2",
+    "Description": "火箭、导弹能在移动后攻击",
+    "Values": [
+      3,
+      14,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194336,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "14",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "moveFire",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:15": {
+    "Id": 15,
+    "Icon": 5,
+    "Name": "机动3",
+    "Description": "火箭、导弹能在移动后攻击,命中+20,必杀+5",
+    "Values": [
+      3,
+      22,
+      1,
+      0,
+      0,
+      0,
+      20,
+      5,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194336,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "22",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "20",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "5",
+          "Condition": "1"
+        },
+        {
+          "Hook": "moveFire",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:16": {
+    "Id": 16,
+    "Icon": 6,
+    "Name": "狙击1",
+    "Description": "无视攻击路线上的同伴阻碍 ,必杀+5",
+    "Values": [
+      2,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      3
+    ],
+    "Flags": 262144,
+    "WeaponTypes": [
+      3,
+      5
+    ],
+    "Rule": {
+      "RequiredLevel": "3",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "critical.add",
+          "Value": "5",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreFriends",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:17": {
+    "Id": 17,
+    "Icon": 6,
+    "Name": "狙击2",
+    "Description": "无视攻击路线上的同伴,障碍物阻碍,必杀+10",
+    "Values": [
+      2,
+      12,
+      1,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      3
+    ],
+    "Flags": 4980736,
+    "WeaponTypes": [
+      3,
+      5
+    ],
+    "Rule": {
+      "RequiredLevel": "12",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "critical.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreFriends",
+          "Value": "1",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreTerrain",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:18": {
+    "Id": 18,
+    "Icon": 6,
+    "Name": "狙击3",
+    "Description": "无视攻击路线上的同伴,障碍物,敌人阻碍,必杀+15",
+    "Values": [
+      2,
+      23,
+      1,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      3
+    ],
+    "Flags": 6029312,
+    "WeaponTypes": [
+      3,
+      5
+    ],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "critical.add",
+          "Value": "15",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreFriends",
+          "Value": "1",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreTerrain",
+          "Value": "1",
+          "Condition": "1"
+        },
+        {
+          "Hook": "pierce",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:19": {
+    "Id": 19,
+    "Icon": 7,
+    "Name": "狙杀1",
+    "Description": "本回合命中+30,必杀+10,但不能移动后攻击",
+    "Values": [
+      3,
+      7,
+      1,
+      0,
+      0,
+      0,
+      30,
+      10,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 64,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "7",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "30",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "10",
+          "Condition": "1"
+        },
+        {
+          "Hook": "stationary",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:20": {
+    "Id": 20,
+    "Icon": 7,
+    "Name": "狙杀2",
+    "Description": "本回合命中+60,必杀+20,但不能移动后攻击",
+    "Values": [
+      3,
+      15,
+      1,
+      0,
+      0,
+      0,
+      60,
+      20,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194368,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "15",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "60",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "20",
+          "Condition": "1"
+        },
+        {
+          "Hook": "stationary",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:21": {
+    "Id": 21,
+    "Icon": 7,
+    "Name": "狙杀3",
+    "Description": "本回合命中+100,必杀+30,但不能移动后攻击",
+    "Values": [
+      3,
+      23,
+      1,
+      0,
+      0,
+      0,
+      100,
+      30,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194368,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "accuracy.add",
+          "Value": "100",
+          "Condition": "1"
+        },
+        {
+          "Hook": "critical.add",
+          "Value": "30",
+          "Condition": "1"
+        },
+        {
+          "Hook": "stationary",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:22": {
+    "Id": 22,
+    "Icon": 8,
+    "Name": "强击1",
+    "Description": "对方盾防御无效",
+    "Values": [
+      3,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 128,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "6",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ignoreShield",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:23": {
+    "Id": 23,
+    "Icon": 8,
+    "Name": "强击2",
+    "Description": "对方盾防御无效,必杀+20",
+    "Values": [
+      3,
+      16,
+      1,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194432,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "16",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "critical.add",
+          "Value": "20",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreShield",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:24": {
+    "Id": 24,
+    "Icon": 8,
+    "Name": "强击3",
+    "Description": "对方盾防御无效,必杀+40",
+    "Values": [
+      3,
+      26,
+      1,
+      0,
+      0,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0,
+      4
+    ],
+    "Flags": 4194432,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "26",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "critical.add",
+          "Value": "40",
+          "Condition": "1"
+        },
+        {
+          "Hook": "ignoreShield",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:25": {
+    "Id": 25,
+    "Icon": 9,
+    "Name": "反攻1",
+    "Description": "对方先攻,然后以1.5倍攻击力反击",
+    "Values": [
+      3,
+      10,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 256,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "10",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "preferCounter",
+          "Value": "1",
+          "Condition": "1"
+        },
+        {
+          "Hook": "counter.percent",
+          "Value": "50",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:26": {
+    "Id": 26,
+    "Icon": 9,
+    "Name": "反攻2",
+    "Description": "对方先攻,然后以2倍攻击力反击",
+    "Values": [
+      3,
+      21,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194816,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "21",
+      "Cost": "3",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "preferCounter",
+          "Value": "1",
+          "Condition": "1"
+        },
+        {
+          "Hook": "counter.percent",
+          "Value": "100",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:27": {
+    "Id": 27,
+    "Icon": 10,
+    "Name": "强震1",
+    "Description": "击中后对方不能反击",
+    "Values": [
+      4,
+      12,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 1024,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "12",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "onHit.suppressCounter",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:28": {
+    "Id": 28,
+    "Icon": 10,
+    "Name": "强震2",
+    "Description": "击中后对方不能反击，并且1回合不能移动",
+    "Values": [
+      4,
+      23,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4196352,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "4",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "onHit.root",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:29": {
+    "Id": 29,
+    "Icon": 11,
+    "Name": "战意",
+    "Description": "受到致命攻击时,消耗10AP,HP变成1",
+    "Values": [
+      10,
+      16,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+    ],
+    "Flags": 4096,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "16",
+      "Cost": "10",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "survive",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:30": {
+    "Id": 30,
+    "Icon": 12,
+    "Name": "精神1",
+    "Description": "AP上限+3",
+    "Values": [
+      0,
+      7,
+      -1,
+      9,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 0,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "7",
+      "Cost": "0",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ap.max",
+          "Value": "3",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:31": {
+    "Id": 31,
+    "Icon": 12,
+    "Name": "精神2",
+    "Description": "AP上限+6",
+    "Values": [
+      0,
+      15,
+      -1,
+      9,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "15",
+      "Cost": "0",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ap.max",
+          "Value": "3",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:32": {
+    "Id": 32,
+    "Icon": 12,
+    "Name": "精神3",
+    "Description": "AP上限+9",
+    "Values": [
+      0,
+      23,
+      -1,
+      9,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "0",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ap.max",
+          "Value": "3",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:33": {
+    "Id": 33,
+    "Icon": 13,
+    "Name": "回复1",
+    "Description": "AP回复+1",
+    "Values": [
+      0,
+      9,
+      -1,
+      10,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 0,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "9",
+      "Cost": "0",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ap.regen",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:34": {
+    "Id": 34,
+    "Icon": 13,
+    "Name": "回复2",
+    "Description": "AP回复+2",
+    "Values": [
+      0,
+      16,
+      -1,
+      10,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "16",
+      "Cost": "0",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ap.regen",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:35": {
+    "Id": 35,
+    "Icon": 13,
+    "Name": "回复3",
+    "Description": "AP回复+3",
+    "Values": [
+      0,
+      23,
+      -1,
+      10,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "23",
+      "Cost": "0",
+      "Range": "0",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": true,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "ap.regen",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:36": {
+    "Id": 36,
+    "Icon": 14,
+    "Name": "修理1",
+    "Description": "使1名队员HP回复250",
+    "Values": [
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      25,
+      5
+    ],
+    "Flags": 0,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "1",
+      "Cost": "5",
+      "Range": "2",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "ally",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "hp.add",
+          "Value": "250",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:37": {
+    "Id": 37,
+    "Icon": 14,
+    "Name": "修理2",
+    "Description": "使1名队员HP回复500",
+    "Values": [
+      5,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      50,
+      5
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "11",
+      "Cost": "5",
+      "Range": "2",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "ally",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "hp.add",
+          "Value": "500",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:38": {
+    "Id": 38,
+    "Icon": 14,
+    "Name": "修理3",
+    "Description": "使1名队员HP回复800",
+    "Values": [
+      5,
+      21,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      80,
+      5
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "21",
+      "Cost": "5",
+      "Range": "2",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "ally",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "hp.add",
+          "Value": "800",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:39": {
+    "Id": 39,
+    "Icon": 15,
+    "Name": "加速1",
+    "Description": "移动力增加1",
+    "Values": [
+      2,
+      1,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "Flags": 0,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "1",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "movement.add",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:40": {
+    "Id": 40,
+    "Icon": 15,
+    "Name": "加速2",
+    "Description": "移动力增加2",
+    "Values": [
+      2,
+      9,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "9",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "movement.add",
+          "Value": "2",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:41": {
+    "Id": 41,
+    "Icon": 15,
+    "Name": "加速3",
+    "Description": "移动力增加3",
+    "Values": [
+      2,
+      17,
+      1,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "Flags": 4194304,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "17",
+      "Cost": "2",
+      "Range": "0",
+      "Duration": "1",
+      "Condition": "1",
+      "Target": "self",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "movement.add",
+          "Value": "3",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:42": {
+    "Id": 42,
+    "Icon": 16,
+    "Name": "移动干扰",
+    "Description": "使1名敌人1回合不能移动",
+    "Values": [
+      5,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      0,
+      6
+    ],
+    "Flags": 8192,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "1",
+      "Cost": "5",
+      "Range": "5",
+      "Duration": "2",
+      "Condition": "1",
+      "Target": "enemy",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": true,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "root",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:43": {
+    "Id": 43,
+    "Icon": 17,
+    "Name": "技能干扰",
+    "Description": "使1名敌人1回合不能使用技能",
+    "Values": [
+      5,
+      8,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      0,
+      6
+    ],
+    "Flags": 16384,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "8",
+      "Cost": "5",
+      "Range": "5",
+      "Duration": "2",
+      "Condition": "1",
+      "Target": "enemy",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": true,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "silence",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:44": {
+    "Id": 44,
+    "Icon": 18,
+    "Name": "攻击干扰",
+    "Description": "使1名敌人1回合不能攻击",
+    "Values": [
+      5,
+      18,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      0,
+      6
+    ],
+    "Flags": 32768,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "18",
+      "Cost": "5",
+      "Range": "5",
+      "Duration": "2",
+      "Condition": "1",
+      "Target": "enemy",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": true,
+      "UnavailableReason": "",
+      "Effects": [
+        {
+          "Hook": "disarm",
+          "Value": "1",
+          "Condition": "1"
+        }
+      ]
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:45": {
+    "Id": 45,
+    "Icon": 19,
+    "Name": "探索1",
+    "Description": "",
+    "Values": [
+      5,
+      42,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      99,
+      0,
+      4
+    ],
+    "Flags": 65536,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "42",
+      "Cost": "5",
+      "Range": "99",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "ally",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "探索依赖尚未迁移的战役事件",
+      "Effects": []
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  },
+  "original:skill:46": {
+    "Id": 46,
+    "Icon": 19,
+    "Name": "探索2",
+    "Description": "",
+    "Values": [
+      5,
+      42,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      99,
+      0,
+      4
+    ],
+    "Flags": 4325376,
+    "WeaponTypes": [],
+    "Rule": {
+      "RequiredLevel": "42",
+      "Cost": "5",
+      "Range": "99",
+      "Duration": "0",
+      "Condition": "1",
+      "Target": "ally",
+      "Passive": false,
+      "Consumable": false,
+      "EndsAction": false,
+      "UnavailableReason": "探索依赖尚未迁移的战役事件",
+      "Effects": []
+    },
+    "IconSheet": "skill",
+    "IconAssetVersion": "primary"
+  }
+}

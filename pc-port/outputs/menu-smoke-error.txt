@@ -1,0 +1,2 @@
+System.InvalidOperationException: 仓库解除装备限制未生效。
+   at Jijia.Desktop.StartMenu.Smoke() in C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\StartMenu.cs:line 388

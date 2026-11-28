@@ -1,0 +1,5 @@
+System.InvalidOperationException: 所有武器不可用时攻击入口仍可选
+   at Jijia.Desktop.TacticalForm.<BattleMessagesSmoke>g__Assert|220_0(Boolean ok, String message) in C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\TacticalMessages.cs:line 306
+   at Jijia.Desktop.TacticalForm.BattleMessagesSmoke(String output) in C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\TacticalMessages.cs:line 459
+   at Jijia.Desktop.TacticalForm.Smoke() in C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\TacticalForm.cs:line 829
+   at Jijia.Desktop.TacticalForm.<>c__DisplayClass94_0.<.ctor>b__53() in C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\TacticalForm.cs:line 331

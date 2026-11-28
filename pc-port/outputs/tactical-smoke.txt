@@ -1,0 +1,1 @@
+PASS: 20 scenarios rendered; 3283 animation keyframes/directions; keyboard cursor, zoom, targeting and pause; shield reaction, hover weapon details, object retained through explosion, mission rewards and completion, dialogue, pickups and HP transition.
