@@ -10260,37 +10260,43 @@
     "original:skill:45": {
       "Id": 45,
       "Icon": 19,
-      "Name": "\u63A2\u7D221",
-      "Description": "",
+      "Name": "\u63a2\u7d221",
+      "Description": "\u81ea\u8eab\u5468\u56f410\u683c\u5185\u654c\u65b9\u4e0d\u80fd\u653b\u51fb\u6216\u53cd\u51fb\uff0c\u6301\u7eed1\u56de\u5408",
       "Values": [
-        5,
-        42,
+        4,
+        30,
+        2,
         0,
         0,
         0,
         0,
         0,
         0,
-        0,
-        99,
+        10,
         0,
         4
       ],
       "Flags": 65536,
       "WeaponTypes": [],
       "Rule": {
-        "RequiredLevel": "42",
-        "Cost": "5",
-        "Range": "99",
-        "Duration": "0",
-        "Condition": "1",
-        "Target": "ally",
+        "RequiredLevel": "30",
+        "Cost": "4",
+        "Range": "10",
+        "Duration": "2",
+        "Condition": "distance <= 10",
+        "Target": "all-enemies",
         "RangeCells": [],
         "Passive": false,
         "Consumable": false,
         "EndsAction": false,
-        "UnavailableReason": "\u63A2\u7D22\u4F9D\u8D56\u5C1A\u672A\u8FC1\u79FB\u7684\u6218\u5F79\u4E8B\u4EF6",
-        "Effects": []
+        "UnavailableReason": "",
+        "Effects": [
+          {
+            "Hook": "disarm",
+            "Value": "1",
+            "Condition": "1"
+          }
+        ]
       },
       "IconSheet": "skill",
       "IconAssetVersion": "primary"
@@ -10298,19 +10304,19 @@
     "original:skill:46": {
       "Id": 46,
       "Icon": 19,
-      "Name": "\u63A2\u7D222",
-      "Description": "",
+      "Name": "\u63a2\u7d222",
+      "Description": "\u81ea\u8eab\u5468\u56f410\u683c\u5185\u654c\u65b9\u4e0d\u80fd\u653b\u51fb\u6216\u53cd\u51fb\uff0c\u4e5f\u4e0d\u80fd\u79fb\u52a8\uff0c\u6301\u7eed1\u56de\u5408",
       "Values": [
         5,
         42,
+        2,
         0,
         0,
         0,
         0,
         0,
         0,
-        0,
-        99,
+        10,
         0,
         4
       ],
@@ -10319,16 +10325,27 @@
       "Rule": {
         "RequiredLevel": "42",
         "Cost": "5",
-        "Range": "99",
-        "Duration": "0",
-        "Condition": "1",
-        "Target": "ally",
+        "Range": "10",
+        "Duration": "2",
+        "Condition": "distance <= 10",
+        "Target": "all-enemies",
         "RangeCells": [],
         "Passive": false,
         "Consumable": false,
         "EndsAction": false,
-        "UnavailableReason": "\u63A2\u7D22\u4F9D\u8D56\u5C1A\u672A\u8FC1\u79FB\u7684\u6218\u5F79\u4E8B\u4EF6",
-        "Effects": []
+        "UnavailableReason": "",
+        "Effects": [
+          {
+            "Hook": "root",
+            "Value": "1",
+            "Condition": "1"
+          },
+          {
+            "Hook": "disarm",
+            "Value": "1",
+            "Condition": "1"
+          }
+        ]
       },
       "IconSheet": "skill",
       "IconAssetVersion": "primary"
@@ -10598,7 +10615,9 @@
         "original:skill:33",
         "original:skill:34",
         "original:skill:35",
-        "original:skill:47"
+        "original:skill:47",
+        "original:skill:45",
+        "original:skill:46"
       ],
       "Upgrade": 0,
       "CarriedReward": null,
@@ -11409,7 +11428,9 @@
         "original:skill:29",
         "original:skill:39",
         "original:skill:40",
-        "original:skill:41"
+        "original:skill:41",
+        "original:skill:45",
+        "original:skill:46"
       ],
       "Upgrade": 0,
       "CarriedReward": null,
@@ -12636,6 +12657,8 @@
         "original:skill:42",
         "original:skill:43",
         "original:skill:44",
+        "original:skill:45",
+        "original:skill:46",
         "original:skill:47"
       ],
       "Upgrade": 0,

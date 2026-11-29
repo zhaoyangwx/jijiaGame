@@ -8,7 +8,7 @@
     "original:weapon:68": {
       "Id": 68,
       "Type": 7,
-      "Name": "\u5E1D\u738B\u6BC1\u706D\u70AE",
+      "Name": "帝王毁灭炮",
       "Description": "",
       "Count": -1,
       "ApCost": 9,
@@ -87,7 +87,7 @@
     "original:weapon:67": {
       "Id": 67,
       "Type": 4,
-      "Name": "SS63-\u65AF\u5DF4\u8FBE",
+      "Name": "SS63-斯巴达",
       "Description": "",
       "Count": -1,
       "ApCost": 7,
@@ -118,8 +118,8 @@
     "original:weapon:60": {
       "Id": 60,
       "Type": 10,
-      "Name": "\u536B\u661F\u52A0\u519C\u70AE",
-      "Description": "\u5BF9\u6307\u5B9A\u683C\u5B50\u9020\u6210400\u56FA\u5B9A\u4F24\u5BB3",
+      "Name": "卫星加农炮",
+      "Description": "对指定格子造成400固定伤害",
       "Count": 3,
       "ApCost": 0,
       "Level": 1,
@@ -160,12 +160,13 @@
       "Pattern": null
     }
   },
+  "Mechs": {},
   "Skills": {
     "original:skill:36": {
       "Id": 36,
       "Icon": 14,
-      "Name": "\u4FEE\u74061",
-      "Description": "\u4F7F1\u540D\u961F\u5458HP\u56DE\u590D250",
+      "Name": "修理1",
+      "Description": "使1名队员HP回复250",
       "Values": [
         5,
         1,
@@ -208,8 +209,8 @@
     "original:skill:37": {
       "Id": 37,
       "Icon": 14,
-      "Name": "\u4FEE\u74062",
-      "Description": "\u4F7F1\u540D\u961F\u5458HP\u56DE\u590D500",
+      "Name": "修理2",
+      "Description": "使1名队员HP回复500",
       "Values": [
         5,
         11,
@@ -252,8 +253,8 @@
     "original:skill:38": {
       "Id": 38,
       "Icon": 14,
-      "Name": "\u4FEE\u74063",
-      "Description": "\u4F7F1\u540D\u961F\u5458HP\u56DE\u590D800",
+      "Name": "修理3",
+      "Description": "使1名队员HP回复800",
       "Values": [
         5,
         21,
@@ -299,7 +300,7 @@
   "Scenarios": [
     {
       "Id": "original:m53",
-      "Name": "\u6F14\u4E60\u573A4",
+      "Name": "演习场4",
       "Map": "maps/original-m53.json",
       "CampaignName": null,
       "Spawns": [
@@ -388,7 +389,7 @@
           "ScriptId": null
         }
       ],
-      "Notes": "\u6B64\u90E8\u7F72\u53EA\u542B\u4E00\u65B9\uFF0C\u4F9D\u8D56\u6218\u5F79\u961F\u4F0D\u8FDB\u5165\u6216\u4E8B\u4EF6\u521D\u59CB\u5316\uFF1B\u4FDD\u7559\u6570\u636E\uFF0C\u6682\u4E0D\u4F5C\u4E3A\u72EC\u7ACB\u5BF9\u5C40\u542F\u7528\u3002",
+      "Notes": "此部署只含一方，依赖战役队伍进入或事件初始化；保留数据，暂不作为独立对局启用。",
       "Ready": false,
       "Alliances": {},
       "Victory": [],
@@ -418,7 +419,7 @@
     },
     {
       "Id": "original:m50",
-      "Name": "\u6F14\u4E60\u573A1",
+      "Name": "演习场1",
       "Map": "maps/original-m50.json",
       "CampaignName": null,
       "Spawns": [
@@ -471,7 +472,7 @@
           "ScriptId": null
         }
       ],
-      "Notes": "\u6B64\u90E8\u7F72\u53EA\u542B\u4E00\u65B9\uFF0C\u4F9D\u8D56\u6218\u5F79\u961F\u4F0D\u8FDB\u5165\u6216\u4E8B\u4EF6\u521D\u59CB\u5316\uFF1B\u4FDD\u7559\u6570\u636E\uFF0C\u6682\u4E0D\u4F5C\u4E3A\u72EC\u7ACB\u5BF9\u5C40\u542F\u7528\u3002",
+      "Notes": "此部署只含一方，依赖战役队伍进入或事件初始化；保留数据，暂不作为独立对局启用。",
       "Ready": false,
       "Alliances": {},
       "Victory": [],
@@ -490,7 +491,7 @@
     },
     {
       "Id": "original:m51",
-      "Name": "\u6F14\u4E60\u573A2",
+      "Name": "演习场2",
       "Map": "maps/original-m51.json",
       "CampaignName": null,
       "Spawns": [
@@ -555,7 +556,7 @@
           "ScriptId": null
         }
       ],
-      "Notes": "\u6B64\u90E8\u7F72\u53EA\u542B\u4E00\u65B9\uFF0C\u4F9D\u8D56\u6218\u5F79\u961F\u4F0D\u8FDB\u5165\u6216\u4E8B\u4EF6\u521D\u59CB\u5316\uFF1B\u4FDD\u7559\u6570\u636E\uFF0C\u6682\u4E0D\u4F5C\u4E3A\u72EC\u7ACB\u5BF9\u5C40\u542F\u7528\u3002",
+      "Notes": "此部署只含一方，依赖战役队伍进入或事件初始化；保留数据，暂不作为独立对局启用。",
       "Ready": false,
       "Alliances": {},
       "Victory": [],
@@ -574,7 +575,7 @@
     },
     {
       "Id": "original:m52",
-      "Name": "\u6F14\u4E60\u573A3",
+      "Name": "演习场3",
       "Map": "maps/original-m52.json",
       "CampaignName": null,
       "Spawns": [
@@ -651,7 +652,7 @@
           "ScriptId": null
         }
       ],
-      "Notes": "\u6B64\u90E8\u7F72\u53EA\u542B\u4E00\u65B9\uFF0C\u4F9D\u8D56\u6218\u5F79\u961F\u4F0D\u8FDB\u5165\u6216\u4E8B\u4EF6\u521D\u59CB\u5316\uFF1B\u4FDD\u7559\u6570\u636E\uFF0C\u6682\u4E0D\u4F5C\u4E3A\u72EC\u7ACB\u5BF9\u5C40\u542F\u7528\u3002",
+      "Notes": "此部署只含一方，依赖战役队伍进入或事件初始化；保留数据，暂不作为独立对局启用。",
       "Ready": false,
       "Alliances": {},
       "Victory": [],
@@ -670,7 +671,7 @@
     },
     {
       "Id": "original:m54",
-      "Name": "\u6F14\u4E60\u573A5",
+      "Name": "演习场5",
       "Map": "maps/original-m54.json",
       "CampaignName": null,
       "Spawns": [
@@ -771,7 +772,7 @@
           "ScriptId": null
         }
       ],
-      "Notes": "\u6B64\u90E8\u7F72\u53EA\u542B\u4E00\u65B9\uFF0C\u4F9D\u8D56\u6218\u5F79\u961F\u4F0D\u8FDB\u5165\u6216\u4E8B\u4EF6\u521D\u59CB\u5316\uFF1B\u4FDD\u7559\u6570\u636E\uFF0C\u6682\u4E0D\u4F5C\u4E3A\u72EC\u7ACB\u5BF9\u5C40\u542F\u7528\u3002",
+      "Notes": "此部署只含一方，依赖战役队伍进入或事件初始化；保留数据，暂不作为独立对局启用。",
       "Ready": false,
       "Alliances": {},
       "Victory": [],
@@ -790,7 +791,7 @@
     },
     {
       "Id": "original:m55",
-      "Name": "\u6F14\u4E60\u573A6",
+      "Name": "演习场6",
       "Map": "maps/original-m55.json",
       "CampaignName": null,
       "Spawns": [
@@ -903,7 +904,7 @@
           "ScriptId": null
         }
       ],
-      "Notes": "\u6B64\u90E8\u7F72\u53EA\u542B\u4E00\u65B9\uFF0C\u4F9D\u8D56\u6218\u5F79\u961F\u4F0D\u8FDB\u5165\u6216\u4E8B\u4EF6\u521D\u59CB\u5316\uFF1B\u4FDD\u7559\u6570\u636E\uFF0C\u6682\u4E0D\u4F5C\u4E3A\u72EC\u7ACB\u5BF9\u5C40\u542F\u7528\u3002",
+      "Notes": "此部署只含一方，依赖战役队伍进入或事件初始化；保留数据，暂不作为独立对局启用。",
       "Ready": false,
       "Alliances": {},
       "Victory": [],

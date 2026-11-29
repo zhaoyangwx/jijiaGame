@@ -115,7 +115,7 @@ public static class OriginalCombatMath
 
 public sealed partial class TacticalBattle
 {
-    public const string Compatibility = "original-core-v1/2026-11-28.45";
+    public const string Compatibility = "original-core-v1/2026-11-28.47";
     public IReadOnlyList<BattleEvent> OpeningPresentation { get; private set; } = [];
     public TacticalState State { get; private set; }
     public ContentRegistry Content { get; }
@@ -326,7 +326,9 @@ public sealed partial class TacticalBattle
         if (!w.HasFlag(3)) return true;
         if (a.X != targetX && a.Y != targetY) return false;
         int dx = Math.Sign(targetX - a.X), dy = Math.Sign(targetY - a.Y);
-        for (int d = Math.Max(1, w.Combat[4]); d <= distance; d++)
+        // Area weapons may detonate on the blocking cell. Only intervening cells must be clear.
+        int lastChecked = w.Pattern is { Area.Count: > 0 } ? distance - 1 : distance;
+        for (int d = Math.Max(1, w.Combat[4]); d <= lastChecked; d++)
         {
             int x = a.X + dx * d, y = a.Y + dy * d; var occupant = At(x, y);
             if (Modifier(a, "ignoreTerrain") <= 0 && w.HasFlag(0) && State.Map.Terrain.At(State.Map, x, y)?.Id == w.Combat[11]) return false;

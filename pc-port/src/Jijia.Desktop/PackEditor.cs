@@ -40,6 +40,35 @@ public sealed partial class PackEditor : GameWindow
     private TileLibrary? tiles;
     private SpriteRenderer? sprites;
 
+    private SkillDefinition? previewSkill;
+    private readonly Dictionary<(string Version, string Sheet, int Index), Bitmap> skillImages = [];
+
+    private Bitmap? EditorSkillImage(SkillDefinition? skill)
+    {
+        if (skill == null) return null;
+        var key = (skill.IconAssetVersion, skill.IconSheet, skill.Icon);
+        if (skillImages.TryGetValue(key, out var image)) return image;
+        try
+        {
+            image = SkillIconArt.Load(registry, skill);
+            if (image != null) skillImages[key] = image;
+            return image;
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException) { return null; }
+    }
+
+    private void DrawSkillRow(DrawItemEventArgs e, string id, string label)
+    {
+        e.DrawBackground();
+        int size = Math.Min(e.Bounds.Height - 4, Math.Max(20, Font.Height));
+        if (EditorSkillImage(id == selected ? previewSkill : registry.Skills.GetValueOrDefault(id)) is { } image)
+            LegacyBattleArt.Draw(e.Graphics, image, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + (e.Bounds.Height - size) / 2, size, size));
+        var text = Rectangle.FromLTRB(e.Bounds.Left + size + 7, e.Bounds.Top, e.Bounds.Right, e.Bounds.Bottom);
+        TextRenderer.DrawText(e.Graphics, label, e.Font, text, e.ForeColor,
+            TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+        e.DrawFocusRectangle();
+    }
+
     public PackEditor(string project, string? path, string category, string? initialId = null, string? initialTab = null)
     {
         this.project = project;
@@ -60,6 +89,17 @@ public sealed partial class PackEditor : GameWindow
         MinimumSize = new(700, 465);
         Font = new Font("Microsoft YaHei UI", 9);
         var records = new Panel { Dock = DockStyle.Left, Width = 300, Padding = new Padding(4) };
+        if (category == "技能编辑器")
+        {
+            entries.DrawMode = DrawMode.OwnerDrawFixed;
+            entries.FontChanged += (_, _) => entries.ItemHeight = Math.Max(24, entries.Font.Height + 4);
+            entries.ItemHeight = Math.Max(24, Font.Height + 4);
+            entries.DrawItem += (_, e) =>
+            {
+                if (e.Index >= 0 && entries.Items[e.Index] is Entry entry) DrawSkillRow(e, entry.Id, entry.Name);
+            };
+            Disposed += (_, _) => { foreach (var icon in skillImages.Values) icon.Dispose(); };
+        }
         records.Controls.Add(entries);
         records.Controls.Add(filter);
         var splitter = new Splitter { Dock = DockStyle.Left, MinSize = 170, MinExtra = 260, Width = 5 };

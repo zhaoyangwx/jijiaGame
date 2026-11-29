@@ -74,9 +74,9 @@ public sealed class CharacterProgress
         return null;
     }
 
-    private const int SkillUpgradeFlag = 1 << 22;
+    public const int SkillUpgradeFlag = 1 << 22;
 
-    private static string? PreviousSkill(SkillDefinition skill) =>
+    public static string? PreviousSkill(SkillDefinition skill) =>
         skill.UpgradeFrom ?? ((skill.Flags & SkillUpgradeFlag) != 0 ? $"original:skill:{skill.Id - 1}" : null);
 
     public IEnumerable<string> AvailableSkills(ContentRegistry content, UnitBlueprint unit)

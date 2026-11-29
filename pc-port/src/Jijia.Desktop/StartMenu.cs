@@ -152,6 +152,28 @@ public sealed partial class StartMenu : GameWindow
                 using var editor = new PackEditor(project, null, editorType, editorType == "角色编辑器" ? "original:m6:unit:7" : null);
                 if (editor.VisibleRecordCount == 0)
                     throw new InvalidOperationException("默认资源编辑器没有载入数据：" + editorType);
+                if (editorType == "技能编辑器")
+                {
+                    var table = editor.EditorTabs.TabPages[0].Controls.OfType<Panel>().Single().Controls.OfType<TableLayoutPanel>().Single();
+                    Control Field(string name)
+                    {
+                        var label = table.Controls.OfType<Label>().Single(l => l.Text == name);
+                        return table.GetControlFromPosition(1, table.GetRow(label))!;
+                    }
+                    var picture = (PictureBox)Field("技能图标");
+                    var index = (NumericUpDown)Field("技能图标号");
+                    var firstImage = picture.Image;
+                    index.Value = index.Value == 0 ? 1 : 0;
+                    if (firstImage == null || picture.Image == null || ReferenceEquals(picture.Image, firstImage))
+                        throw new InvalidOperationException("更换图标号后技能预览未更新。");
+                    var previous = Field("前阶技能");
+                    var input = previous.Controls.OfType<ComboBox>().Single();
+                    var icon = previous.Controls.OfType<PictureBox>().Single();
+                    input.Text = "original:skill:1";
+                    if (icon.Image == null) throw new InvalidOperationException("前阶技能未显示图标。");
+                    input.Text = "test:unknown";
+                    if (icon.Image != null) throw new InvalidOperationException("未知技能仍显示旧图标。");
+                }
                 if (editorType == "角色编辑器")
                 {
                     editor.Show(this);

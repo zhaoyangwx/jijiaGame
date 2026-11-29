@@ -102,7 +102,31 @@ public static class OriginalPackBuilder
         pack.Assets.Add("original:extensions:feed.png", "skills/feed.png");
         pack.Assets.Add("original:extensions:feed.sp", "skills/feed.sp");
         AddFourthRanks(pack);
+        ConfigureExploration(pack);
         return pack;
+    }
+
+    private static void ConfigureExploration(ContentPack pack)
+    {
+        const string first = "original:skill:45", second = "original:skill:46";
+        foreach (string id in new[] { first, second })
+        {
+            var skill = pack.Skills[id];
+            var values = skill.Values.ToArray();
+            values[0] = id == first ? 4 : 5;
+            values[1] = id == first ? 30 : 42;
+            values[2] = 2;
+            values[9] = 10;
+            var rule = new AbilityRule { RequiredLevel = values[1].ToString(), Cost = values[0].ToString(),
+                Range = "10", Duration = "2", Condition = "distance <= 10", Target = "all-enemies" };
+            if (id == second) rule.Effects.Add(new("root", "1"));
+            rule.Effects.Add(new("disarm", "1"));
+            pack.Skills[id] = skill with { Values = values, Rule = rule, Description = id == first ?
+                "自身周围10格内敌方不能攻击或反击，持续1回合" : "自身周围10格内敌方不能攻击或反击，也不能移动，持续1回合" };
+        }
+        foreach (var unit in pack.Units.Where(u => u.Id is "original:m0:unit:1" or "original:m1:unit:4"))
+            foreach (string id in new[] { first, second })
+                if (!unit.SkillPool.Contains(id)) unit.SkillPool.Add(id);
     }
 
     public static void AddFourthRanks(ContentPack pack)

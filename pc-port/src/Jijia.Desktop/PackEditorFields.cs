@@ -151,6 +151,13 @@ public sealed partial class PackEditor
         }
 
         var general = Page("基本");
+        var iconSize = Math.Max(28, Font.Height + 4);
+        PictureBox? skillPreview = null;
+        if (category == "技能编辑器")
+        {
+            skillPreview = new PictureBox { Height = iconSize, SizeMode = PictureBoxSizeMode.Normal };
+            Row(general, "技能图标", skillPreview);
+        }
         Panel? unitPreview = null;
         if (category == "角色编辑器")
         {
@@ -295,9 +302,68 @@ public sealed partial class PackEditor
 
         if (category == "技能编辑器")
         {
-            Number(general, "Icon", "技能图标号", 0, 255);
-            TextField(general, "IconSheet", "图标图集");
-            TextField(general, "IconAssetVersion", "图标素材版本");
+            var predecessor = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, DrawMode = DrawMode.OwnerDrawFixed };
+            string initial = CharacterProgress.PreviousSkill(document.Deserialize<SkillDefinition>()!) ?? "";
+            predecessor.Text = initial;
+            var names = new Dictionary<string, string>(StringComparer.Ordinal);
+            bool refreshing = false;
+            predecessor.FontChanged += (_, _) => predecessor.ItemHeight = Math.Max(24, predecessor.Font.Height + 4);
+            predecessor.ItemHeight = Math.Max(24, predecessor.Font.Height + 4);
+            predecessor.DropDown += (_, _) =>
+            {
+                string text = predecessor.Text;
+                refreshing = true;
+                predecessor.BeginUpdate();
+                try
+                {
+                    predecessor.Items.Clear();
+                    names.Clear();
+                    foreach (var entry in registry.Skills.OrderBy(pair => pair.Value.Id).ThenBy(pair => pair.Key, StringComparer.Ordinal))
+                    {
+                        if (entry.Key == selected) continue;
+                        names.Add(entry.Key, entry.Value.Name);
+                        predecessor.Items.Add(entry.Key);
+                    }
+                    predecessor.Text = text;
+                }
+                finally { predecessor.EndUpdate(); refreshing = false; }
+            };
+            predecessor.DrawItem += (_, e) =>
+            {
+                if (e.Index < 0 || predecessor.Items[e.Index] is not string id) return;
+                DrawSkillRow(e, id, names[id]);
+            };
+            var previousIcon = new PictureBox { Width = iconSize + 4, Dock = DockStyle.Left, SizeMode = PictureBoxSizeMode.CenterImage };
+            void UpdatePreviousIcon() => previousIcon.Image = EditorSkillImage(registry.Skills.GetValueOrDefault(predecessor.Text.Trim()));
+            predecessor.TextChanged += (_, _) => { if (!refreshing) { UpdatePreviousIcon(); Changed(); } };
+            UpdatePreviousIcon();
+            var previousField = new Panel { Height = Math.Max(predecessor.PreferredHeight, iconSize) };
+            predecessor.Dock = DockStyle.Fill;
+            previousField.Controls.Add(predecessor);
+            previousField.Controls.Add(previousIcon);
+            Row(general, "前阶技能", previousField);
+            writers.Add(draft =>
+            {
+                string value = predecessor.Text.Trim();
+                if (value == initial) return;
+                draft["UpgradeFrom"] = value.Length == 0 ? null : value;
+                if (value.Length == 0)
+                    draft["Flags"] = (draft["Flags"]?.GetValue<int>() ?? 0) & ~CharacterProgress.SkillUpgradeFlag;
+            });
+            var index = Number(general, "Icon", "技能图标号", 0, 255);
+            var sheet = TextField(general, "IconSheet", "图标图集");
+            var version = TextField(general, "IconAssetVersion", "图标素材版本");
+            var skill = document.Deserialize<SkillDefinition>()!;
+            void PreviewIcon()
+            {
+                previewSkill = skill with { Icon = (int)index.Value, IconSheet = sheet.Text, IconAssetVersion = version.Text };
+                skillPreview!.Image = EditorSkillImage(previewSkill);
+                if (entries.SelectedIndex >= 0) entries.Invalidate(entries.GetItemRectangle(entries.SelectedIndex));
+            }
+            index.ValueChanged += (_, _) => PreviewIcon();
+            sheet.TextChanged += (_, _) => PreviewIcon();
+            version.TextChanged += (_, _) => PreviewIcon();
+            PreviewIcon();
             Toggle(general, "UniversallyLearnable", "所有角色可学习");
             Number(general, "Values", "学习等级", 0, 99, 1);
             Number(general, "Values", "学习点数", 0, 99, 11);

@@ -2,10 +2,16 @@ namespace Jijia.Core;
 
 public enum AiDifficulty { Easy, Normal, Hard }
 public interface ITacticalAgent { TacticalCommand Plan(TacticalBattle battle); }
-public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false, AiDifficulty opposingDifficulty = AiDifficulty.Normal,
+public sealed partial class TacticalAi(AiDifficulty difficulty, bool trainParty = false, AiDifficulty opposingDifficulty = AiDifficulty.Normal,
     CancellationToken cancellation = default) : ITacticalAgent
 {
     public TacticalCommand Plan(TacticalBattle b)
+    {
+        var preferred = PlanStandard(b);
+        return trainParty ? CompareSkillPlans(b, preferred) : preferred;
+    }
+
+    private TacticalCommand PlanStandard(TacticalBattle b)
     {
         var active = b.State.Units.Where(u => u.Alive && u.Team == b.State.Team && !u.Acted).OrderBy(u => u.Id, StringComparer.Ordinal).ToArray();
         var enemies = b.State.Units.Where(u => u.Alive && b.State.Alliances[u.Team] != b.State.Alliances[b.State.Team]).OrderBy(u => u.Id, StringComparer.Ordinal).ToArray();
@@ -99,15 +105,6 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
             if (rendezvous != null) return rendezvous;
         }
         if (PlanHealing(b, active, enemies, tactics) is { } heal) return heal;
-        // A full-health ally cannot benefit from healing yet. Keep one healer in range for the next turn.
-        if (!cleared && patients.Length > 0 && medics.All(m => !m.Acted))
-        {
-            var standby = active.Where(medics.Contains).FirstOrDefault(m =>
-                b.LearnedSkills(m).Select(id => b.Content.Skills[id].Rule!).Any(r =>
-                    !r.Passive && r.Target is ("ally" or "all-allies") && r.Effects.Any(e => e.Hook == "hp.add") &&
-                    patients.Any(a => a.Hp == b.MaxHp(a) && b.AbilityTarget(m, r, a))));
-            if (standby != null) return b.Command("wait", standby.Id);
-        }
         var anchor = party.MaxBy(a => a.Hp)!;
         var threats = enemies.ToDictionary(e => e.Id, e => tactics == null ? 0 :
             (CanRepair(b, e) ? 32 : 0) + (e.Weapons.Any(slot => b.Content.Weapons[slot.Definition].Pattern is { Area.Count: > 0 } ||
@@ -444,12 +441,13 @@ public sealed class TacticalAi(AiDifficulty difficulty, bool trainParty = false,
                     score += bestShot;
                     if (tactics != null && enemies.Length > 0)
                     {
-                        var wounded = b.State.Units.Where(a => a.Alive && a.Id != u.Id && !b.Hostile(u, a) && a.Hp < b.MaxHp(a));
                         double need = 1 - (double)u.Hp / b.MaxHp(u);
                         if (need > .3 && medics.Any(m => m.Id != u.Id))
                             score -= 10 * need * medics.Where(m => m.Id != u.Id).Min(m => Math.Abs(m.X - x) + Math.Abs(m.Y - y));
                         if (medics.Contains(u))
-                            score += wounded.Select(a => (1 - (double)a.Hp / b.MaxHp(a)) *
+                            // Keep support nearby through destination scoring; holding position still allows a shot.
+                            score += allies.Where(a => a.Id != u.Id).Select(a =>
+                                (1 - (double)Math.Max(0, a.Hp - tactics.Incoming(a)) / b.MaxHp(a)) *
                                 (CanRepair(b, a) || b.Content.Scenarios[b.State.Scenario].Escort?.Blueprint == a.Blueprint ? 2 : 1) *
                                 80 / (1 + Math.Abs(a.X - x) + Math.Abs(a.Y - y))).DefaultIfEmpty().Max();
                     }

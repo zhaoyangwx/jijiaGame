@@ -316,7 +316,7 @@ public sealed class ContentRegistry
         foreach (var s in Skills.Values)
             if (s.Values == null || s.Values.Length != 12 || s.WeaponTypes == null || s.Values[0] is < 0 or > 99) throw new InvalidDataException("技能定义无效。");
         foreach (var skill in Skills.Values) { if (skill.Rule == null) throw new InvalidDataException("技能缺少表达式规则。"); skill.Rule.Validate();
-            if (skill.UpgradeFrom is string predecessor && !Skills.ContainsKey(predecessor)) throw new InvalidDataException("技能的前阶不存在：" + predecessor);
+            // A pack may reference a predecessor supplied later by another pack.
             byte[] icon = File.ReadAllBytes(ResolveAsset(skill.IconAssetVersion, skill.IconSheet + ".sp"));
             if (icon.Length < 3 || skill.Icon < 0 || skill.Icon >= icon[0] || icon.Length < 3 + icon[0] * 2 || icon[1] == 0 || icon[2] == 0) throw new InvalidDataException("技能图标定义无效。");
             ResolveAsset(skill.IconAssetVersion, skill.IconSheet + ".png");
