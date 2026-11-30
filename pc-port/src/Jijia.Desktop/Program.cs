@@ -20,6 +20,7 @@ static class Program
         {
             MessageBox.Show("请先运行 scripts/import.ps1 导入原始资源。", "缺少资源"); return;
         }
+        if (!args.Any(a => a.EndsWith("smoke", StringComparison.Ordinal))) LegacyMusic.Initialize(project);
         try { Application.Run(args.Contains("--tactical-smoke") || args.Contains("--battle") ? new TacticalForm(project, args.Contains("--tactical-smoke")) : args.Contains("--smoke") || args.Contains("--workbench") ? new MainForm(project, args.Contains("--smoke")) : new StartMenu(project, args.Contains("--menu-smoke"))); }
         catch (Exception ex)
         {
@@ -28,6 +29,7 @@ static class Program
             Environment.ExitCode = 1;
             if (!args.Any(a => a.Contains("smoke"))) MessageBox.Show(ex.Message, "工作台启动失败");
         }
+        finally { LegacyMusic.Shutdown(); }
     }
     static string FindProject()
     {

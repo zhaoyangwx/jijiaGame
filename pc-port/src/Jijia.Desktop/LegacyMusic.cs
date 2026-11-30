@@ -9,6 +9,18 @@ internal sealed class LegacyMusic(string project) : IDisposable
     private static readonly List<LegacyMusic> screens = [];
     internal static bool Enabled { get; private set; } = true;
     internal static event Action<bool>? EnabledChanged;
+    private static SynthMusic? synth;
+    internal static void Initialize(string project)
+    {
+        try { synth = new SynthMusic(project, Path.Combine(AppContext.BaseDirectory, "audio", "WindowsGM.sf2")); }
+        catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or COMException or InvalidOperationException or NotSupportedException)
+        {
+            Trace.WriteLine($"WASAPI audio unavailable, using MIDI mapper: {error.Message}");
+        }
+    }
+
+    internal static void Shutdown() => synth?.Dispose();
+
     private string track = "title";
 
     public void Show()
@@ -41,8 +53,12 @@ internal sealed class LegacyMusic(string project) : IDisposable
 
     private string TrackPath => Path.Combine(project, "content", "legacy", track + ".mid");
 
-    private static void UpdatePlayback() =>
-        MidiWorker.Request(Enabled ? screens.LastOrDefault()?.TrackPath : null);
+    private static void UpdatePlayback()
+    {
+        string? path = Enabled ? screens.LastOrDefault()?.TrackPath : null;
+        if (synth != null) synth.Select(path);
+        else MidiWorker.Request(path);
+    }
 
     private static class MidiWorker
     {
