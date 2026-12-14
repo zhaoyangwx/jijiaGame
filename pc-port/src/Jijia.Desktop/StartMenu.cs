@@ -5,7 +5,7 @@ namespace Jijia.Desktop;
 
 public sealed partial class StartMenu : GameWindow
 {
-    internal sealed record Preferences(int Zoom = 2, int Difficulty = 1, Dictionary<GameKeyAction, Keys[]>? Keys = null, bool Music = true);
+    internal sealed record Preferences(int Zoom = 2, int Difficulty = 1, Dictionary<GameKeyAction, Keys[]>? Keys = null, bool Music = true, bool UseTimGm = false);
     private readonly LegacyMusic? music;
     private sealed record WorkbenchWindow(int Width, int Height, bool Maximized, int LayoutVersion = 0);
     private readonly string project;
@@ -33,6 +33,7 @@ public sealed partial class StartMenu : GameWindow
         if (!smoke)
         {
             music = new(project);
+            LegacyMusic.SetSoundFont(preferences.UseTimGm);
             LegacyMusic.SetEnabled(preferences.Music);
             void RememberMusic(bool value) => preferences = preferences with { Music = value };
             LegacyMusic.EnabledChanged += RememberMusic;
@@ -275,8 +276,8 @@ public sealed partial class StartMenu : GameWindow
             }
             Settings(); Require("导入设置"); Require("导出设置"); Require("键位设置");
             var settingsFields = page.Controls.OfType<Panel>().Single();
-            if (settingsFields.Controls.OfType<ComboBox>().Count() != 2 ||
-                !settingsFields.Controls.OfType<Label>().Select(label => label.Text).SequenceEqual(["默认画面倍率", "AI 难度"]))
+            if (settingsFields.Controls.OfType<ComboBox>().Count() != 3 ||
+                !settingsFields.Controls.OfType<Label>().Select(label => label.Text).SequenceEqual(["默认画面倍率", "AI 难度", "MIDI 音色"]))
                 throw new InvalidOperationException("设置项缺少左侧标签。");
             var alternates = GameKeyboard.Bindings(new() { [GameKeyAction.Confirm] = [Keys.Control | Keys.K, Keys.Enter] });
             var configured = new Preferences(Keys: alternates);
@@ -919,7 +920,11 @@ public sealed partial class StartMenu : GameWindow
         Directory.CreateDirectory(Path.GetDirectoryName(settingsPath)!);
         AtomicFile.Write(settingsPath, JsonSerializer.Serialize(value, MapDocument.JsonOptions));
         preferences = value;
-        if (music != null) LegacyMusic.SetEnabled(value.Music);
+        if (music != null)
+        {
+            LegacyMusic.SetSoundFont(value.UseTimGm);
+            LegacyMusic.SetEnabled(value.Music);
+        }
         keyboard = GameKeyboard.Bindings(value.Keys);
     }
 
@@ -927,33 +932,33 @@ public sealed partial class StartMenu : GameWindow
     {
         using var update = Begin("设置");
         int[] scales = [1, 2, 4];
-        var fields = new Panel { BackColor = Color.Transparent };
-        var zoomLabel = new Label { Text = "默认画面倍率", AutoSize = true, BackColor = Color.Transparent };
-        var difficultyLabel = new Label { Text = "AI 难度", AutoSize = true, BackColor = Color.Transparent };
-        fields.Controls.AddRange([zoomLabel, difficultyLabel]);
-        var zoom = Choice(scales.Select(value => (object)(value + "×")), Array.IndexOf(scales, preferences.Zoom), fields);
-        var difficulty = Choice(["简单", "普通", "困难"], preferences.Difficulty, fields);
+        var fields = new TableLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 2, RowCount = 4, BackColor = Color.Transparent };
+        fields.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        fields.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        var zoom = AddOption(0, "默认画面倍率", scales.Select(value => (object)(value + "×")), Array.IndexOf(scales, preferences.Zoom));
+        var difficulty = AddOption(1, "AI 难度", ["简单", "普通", "困难"], preferences.Difficulty);
+        var soundFont = AddOption(2, "MIDI 音色", ["Windows GM", "TimGM6mb"], preferences.UseTimGm ? 1 : 0);
         var toggle = new CheckBox { Text = "背景音乐", Checked = preferences.Music, AutoSize = true, BackColor = Color.Transparent };
+        fields.Controls.Add(toggle, 1, 3);
         toggle.CheckedChanged += (_, _) => SavePreferences(preferences with { Music = toggle.Checked });
-        fields.Controls.Add(toggle);
-        zoom.Width = difficulty.Width = 210;
-        void PlaceOptions()
-        {
-            const int gap = 10;
-            int column = TextRenderer.MeasureText(zoomLabel.Text, fields.Font).Width + gap;
-            int row = Math.Max(fields.Font.Height, Math.Max(zoom.Height, difficulty.Height)) + gap;
-            zoomLabel.Location = new(0, 2);
-            difficultyLabel.Location = new(0, row + 2);
-            zoom.Location = new(column, 0);
-            difficulty.Location = new(column, row);
-            toggle.Location = new(column, row * 2);
-            fields.Size = new(column + Math.Max(zoom.Width, toggle.PreferredSize.Width), row * 2 + toggle.PreferredSize.Height);
-        }
-        fields.FontChanged += (_, _) => PlaceOptions();
-        zoom.SizeChanged += (_, _) => PlaceOptions();
-        difficulty.SizeChanged += (_, _) => PlaceOptions();
+        soundFont.SelectedIndexChanged += (_, _) => SavePreferences(preferences with { UseTimGm = soundFont.SelectedIndex == 1 });
         page.Controls.Add(fields);
-        PlaceOptions();
+
+        ComboBox AddOption(int row, string label, IEnumerable<object> choices, int selected)
+        {
+            fields.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 0, 10, 0), BackColor = Color.Transparent }, 0, row);
+            var input = Choice(choices, selected, fields);
+            input.ForeColor = SystemColors.WindowText;
+            input.Dock = DockStyle.Fill;
+            fields.SetCellPosition(input, new TableLayoutPanelCellPosition(1, row));
+            void ResizeInput() => input.MinimumSize = new Size(input.Items.Cast<object>()
+                .Max(item => TextRenderer.MeasureText(item.ToString(), input.Font).Width) + SystemInformation.VerticalScrollBarWidth + 16, 0);
+            input.FontChanged += (_, _) => ResizeInput();
+            ResizeInput();
+            return input;
+        }
         Add("保存设置", () => SavePreferences(preferences with { Zoom = scales[zoom.SelectedIndex], Difficulty = difficulty.SelectedIndex }));
         Add("键位设置", () =>
         {

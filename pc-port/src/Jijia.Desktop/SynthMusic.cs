@@ -9,10 +9,10 @@ namespace Jijia.Desktop;
 internal sealed class SynthMusic : ISampleProvider, IDisposable
 {
     private readonly Dictionary<string, MidiFile> tracks;
-    private readonly Synthesizer synth;
-    private readonly MidiFileSequencer sequencer;
+    private readonly Synthesizer[] synths;
+    private readonly MidiFileSequencer[] sequencers;
     private readonly WasapiOut output;
-    private sealed record Track(MidiFile File, bool Loop);
+    private sealed record Track(MidiFile File, bool Loop, int SoundFont);
     private Track? requested;
     private Track? playing;
 
@@ -24,11 +24,16 @@ internal sealed class SynthMusic : ISampleProvider, IDisposable
         string[] names = ["title", "world", "p", "e", "win", "over"];
         tracks = names.Select(name => Path.Combine(legacy, name + ".mid"))
             .ToDictionary(path => path, path => new MidiFile(path), StringComparer.OrdinalIgnoreCase);
-        synth = new Synthesizer(soundFont, WaveFormat.SampleRate) { MasterVolume = .3f };
-        sequencer = new MidiFileSequencer(synth);
-        synth.NoteOn(0, 60, 1);
-        sequencer.RenderInterleaved(new float[512]);
-        synth.Reset();
+        synths = new[] { soundFont, Path.Combine(Path.GetDirectoryName(soundFont)!, "TimGM6mb.sf2") }
+            .Select(path => new Synthesizer(path, WaveFormat.SampleRate) { MasterVolume = .3f }).ToArray();
+        sequencers = synths.Select(synth => new MidiFileSequencer(synth)).ToArray();
+        var warmup = new float[512];
+        for (int i = 0; i < synths.Length; i++)
+        {
+            synths[i].NoteOn(0, 60, 1);
+            sequencers[i].RenderInterleaved(warmup);
+            synths[i].Reset();
+        }
 
         output = new WasapiOut(AudioClientShareMode.Shared, true, 40);
         try
@@ -43,10 +48,10 @@ internal sealed class SynthMusic : ISampleProvider, IDisposable
         }
     }
 
-    public void Select(string? path)
+    public void Select(string? path, bool useTimGm)
     {
         Track? next = path != null && tracks.TryGetValue(path, out var file)
-            ? new(file, Path.GetFileNameWithoutExtension(path) is not ("win" or "over"))
+            ? new(file, Path.GetFileNameWithoutExtension(path) is not ("win" or "over"), useTimGm ? 1 : 0)
             : null;
         Volatile.Write(ref requested, next);
     }
@@ -56,14 +61,17 @@ internal sealed class SynthMusic : ISampleProvider, IDisposable
         var next = Volatile.Read(ref requested);
         if (next != playing)
         {
-            sequencer.Stop();
-            synth.Reset();
-            if (next != null) sequencer.Play(next.File, next.Loop);
+            if (playing != null)
+            {
+                sequencers[playing.SoundFont].Stop();
+                synths[playing.SoundFont].Reset();
+            }
+            if (next != null) sequencers[next.SoundFont].Play(next.File, next.Loop);
             playing = next;
         }
         var samples = buffer.AsSpan(offset, count);
         if (playing == null) samples.Clear();
-        else sequencer.RenderInterleaved(samples);
+        else sequencers[playing.SoundFont].RenderInterleaved(samples);
         return count;
     }
 

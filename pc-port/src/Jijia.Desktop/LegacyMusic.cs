@@ -9,6 +9,14 @@ internal sealed class LegacyMusic(string project) : IDisposable
     private static readonly List<LegacyMusic> screens = [];
     internal static bool Enabled { get; private set; } = true;
     internal static event Action<bool>? EnabledChanged;
+    private static bool useTimGm;
+    internal static void SetSoundFont(bool timGm)
+    {
+        if (useTimGm == timGm) return;
+        useTimGm = timGm;
+        UpdatePlayback();
+    }
+
     private static SynthMusic? synth;
     internal static void Initialize(string project)
     {
@@ -56,7 +64,7 @@ internal sealed class LegacyMusic(string project) : IDisposable
     private static void UpdatePlayback()
     {
         string? path = Enabled ? screens.LastOrDefault()?.TrackPath : null;
-        if (synth != null) synth.Select(path);
+        if (synth != null) synth.Select(path, useTimGm);
         else MidiWorker.Request(path);
     }
 

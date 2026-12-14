@@ -76,6 +76,7 @@ public sealed partial class TacticalForm : GameWindow
         if (!smoke)
         {
             music = new(project);
+            LegacyMusic.SetSoundFont(preferences.UseTimGm);
             LegacyMusic.SetEnabled(preferences.Music);
             Shown += (_, _) => { UpdateBattleMusic(); music.Show(); };
             Disposed += (_, _) => music.Dispose();

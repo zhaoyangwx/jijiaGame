@@ -550,15 +550,18 @@ public sealed partial class TacticalForm
         var extent = TextRenderer.MeasureText(graphics, feedback.Text, font, Size.Empty, flags);
         var icon = SkillIcon(content.Skills[feedback.Skill]);
         int Px(float value) => (int)Math.Round(value * scale);
-        int iconSpace = icon == null ? 0 : Px(14);
+        int iconWidth = icon == null ? 0 : Math.Max(1, Px(icon.Width / 2f));
+        int iconHeight = icon == null ? 0 : Math.Max(1, Px(icon.Height / 2f));
+        int iconSpace = icon == null ? 0 : iconWidth + Px(2);
+        int height = Math.Max(extent.Height, iconHeight);
         int left = (int)Math.Round(x) - (extent.Width + iconSpace) / 2;
-        int top = (int)Math.Round(bottom) - extent.Height;
+        int top = (int)Math.Round(bottom) - height;
         using var background = new SolidBrush(Color.FromArgb(0x39, 0x59, 0x59));
-        var box = new Rectangle(left - Px(4), top - Px(2), extent.Width + iconSpace + Px(8), extent.Height + Px(4));
+        var box = new Rectangle(left - Px(4), top - Px(2), extent.Width + iconSpace + Px(8), height + Px(4));
         graphics.FillRectangle(background, box);
         menuArt.DrawLabelFrame(graphics, box, scale, sides: true);
-        if (icon != null) LegacyBattleArt.Draw(graphics, icon, new(left, top + Px(1), Px(icon.Width / 2f), Px(icon.Height / 2f)));
-        TextRenderer.DrawText(graphics, feedback.Text, font, new Point(left + iconSpace, top), Color.Yellow, flags);
+        if (icon != null) LegacyBattleArt.Draw(graphics, icon, new(left, top + (height - iconHeight) / 2, iconWidth, iconHeight));
+        TextRenderer.DrawText(graphics, feedback.Text, font, new Point(left + iconSpace, top + (height - extent.Height) / 2), Color.Yellow, flags);
     }
 
     private void DrawExhaustedBadge(Graphics g, float x, float y, float tile)

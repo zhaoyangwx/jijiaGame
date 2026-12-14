@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Jijia.Desktop/0.6.63": {
+      "Jijia.Desktop/0.6.65": {
         "dependencies": {
           "Jijia.Core": "1.0.0",
           "MeltySynth": "2.4.1",
@@ -54,7 +54,7 @@
     }
   },
   "libraries": {
-    "Jijia.Desktop/0.6.63": {
+    "Jijia.Desktop/0.6.65": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -370,6 +370,78 @@ Check("Interference targets enemies, ends activation and expires on owner turns"
     for (int i = 0; i < 5; i++) Assert(b.Apply(b.Command("end-turn")).Accepted);
     target = b.State.Units[2]; Assert(target.ActiveEffects.Count == 0 && b.MovementAllowance(target) > 0); b.Validate();
 });
+Check("Default exploration ranks unlock for both pilots and disable enemies within ten cells for their next turn", () =>
+{
+    const string first = "original:skill:45", second = "original:skill:46";
+    foreach (string pilot in new[] { "original:m0:unit:1", "original:m1:unit:4" })
+    {
+        var unit = registry.Units[pilot];
+        var growth = CharacterProgress.From(unit);
+        growth.Level = 30; growth.Points = 8;
+        Assert(growth.Learn(registry, unit, first) && !growth.Learn(registry, unit, second));
+        growth.Level = 42;
+        Assert(growth.Learn(registry, unit, second) && !growth.Skills!.Contains(first) && growth.Points == 0);
+    }
+    foreach (string id in new[] { first, second })
+    {
+        var b = TacticalBattle.Create(registry, "original:m0", mode: BattleMode.Campaign);
+        var actor = b.State.Units.First(u => u.Team == 0);
+        var foes = b.State.Units.Where(u => u.Team != 0 && u.Alive).Take(2).ToArray();
+        actor.X = 0; actor.Y = 0; actor.Progress!.Skills = [id]; actor.Ap = b.MaxAp(actor);
+        foes[0].X = 6; foes[0].Y = 4; foes[1].X = 6; foes[1].Y = 5;
+        int ap = actor.Ap;
+        Assert(b.Apply(b.Command("skill", actor.Id, skill: id)).Accepted && actor.Ap == ap - (id == first ? 4 : 5) && !actor.Acted);
+        Assert(b.Modifier(foes[0], "disarm") == 1 && b.Modifier(foes[1], "disarm") == 0 && b.Modifier(actor, "disarm") == 0);
+        Assert(b.Modifier(foes[0], "root") == (id == second ? 1 : 0));
+        Assert(b.AttackFailure(foes[0], 0, counter: true) == "攻击受到干扰");
+        Assert(b.Apply(b.Command("end-turn")).Accepted && b.AttackFailure(foes[0], 0) == "攻击受到干扰");
+        for (int i = 0; i < b.State.TurnOrder.Count; i++) Assert(b.Apply(b.Command("end-turn")).Accepted);
+        Assert(b.Modifier(foes[0], "disarm") == 0 && b.Modifier(foes[0], "root") == 0);
+    }
+});
+Check("Autopilot uses movement skill to reach a finishing attack", () =>
+{
+    var c = ContentRegistry.Load(Path.Combine(project, "content"), Path.Combine(project, "examples"));
+    const string skill = "test:advance";
+    c.Skills.Add(skill, new SkillDefinition(999, 0, "Advance", "", new int[12], 0, [])
+        { Rule = new AbilityRule { Cost = "1", Effects = [new("movement.add", "3")] } });
+    var unit = c.Units["terrainlab:unit:0"];
+    unit.Skills = [skill]; unit.Weapons = ["original:weapon:0"]; unit.Stats[2] = 0;
+    unit.Stats[9] = 30; unit.WeaponMask = 1023;
+    c.Units["terrainlab:unit:1"].Weapons.Clear();
+    var scene = c.Scenarios["terrainlab:bridge"];
+    scene.Spawns = [new(unit.Id, 0, 1, 2), new("terrainlab:unit:1", 1, 4, 2)];
+    var b = TacticalBattle.Create(c, scene.Id);
+    var actor = b.State.Units[0]; var target = b.State.Units[1];
+    target.Hp = 1; actor.Weapons[0].AccuracyUpgrade = 100;
+    Assert(b.Reachable(actor).Count == 1 && b.Preview(actor, target, 0) == null);
+    var ai = new TacticalAi(AiDifficulty.Hard, trainParty: true);
+    var cast = ai.Plan(b);
+    Assert(cast.Skill == skill && b.Apply(cast).Accepted, cast.ToString());
+    var move = ai.Plan(b);
+    Assert(move.Kind == "move" && b.Apply(move).Accepted, move.ToString());
+    var attack = ai.Plan(b);
+    Assert(attack.Kind == "attack" && b.Apply(attack).Accepted && target.Hp == 0, attack.ToString());
+});
+Check("Autopilot forecasts an original or custom area disarm before the enemy can attack", () =>
+{
+    foreach (string id in new[] { "original:skill:45", "terrainlab:skill:disruption" })
+    {
+        var c = ContentRegistry.Load(Path.Combine(project, "content"), Path.Combine(project, "examples"));
+        if (!c.Skills.ContainsKey(id)) c.Skills.Add(id, c.Skills["original:skill:45"] with { Name = "测试力场" });
+        var caster = c.Units["terrainlab:unit:0"];
+        caster.Level = 42; caster.Skills = [id]; caster.Weapons.Clear(); caster.Stats[2] = 0;
+        var enemy = c.Units["terrainlab:unit:1"];
+        enemy.Weapons = ["original:weapon:0"]; enemy.WeaponMask = 1023; enemy.Skills.Clear();
+        var scene = c.Scenarios["terrainlab:bridge"];
+        scene.Spawns = [new(caster.Id, 0, 1, 2), new(enemy.Id, 1, 2, 2)];
+        var b = TacticalBattle.Create(c, scene.Id);
+        b.State.Units[0].Hp = 1;
+        string before = b.State.Digest();
+        var plan = new TacticalAi(AiDifficulty.Hard, trainParty: true).Plan(b);
+        Assert(before == b.State.Digest() && plan.Skill == id && b.Apply(plan).Accepted, plan.ToString());
+    }
+});
 Check("Both satellite items execute expressions with correct targets and consumable flags", () =>
 {
     var c = ContentRegistry.Load(Path.Combine(project, "content"), Path.Combine(project, "examples")); var b = TacticalBattle.Create(c, "terrainlab:bridge");
@@ -475,6 +547,30 @@ Check("Directional area rotates and aim blockage samples the adjacent cell", () 
     Assert(b.ImpactCells(actor, flame, x, y).Contains(b.State.Map.Index(x + 1, y)));
     b.State.Map.Blocked[b.State.Map.Index(x - 1, y)] = true;
     Assert(!b.CanAimAt(actor, flame, x, y) && b.CanAimAt(actor, grenade, x, y));
+});
+Check("Original area shot can detonate on the first obstruction but not beyond it", () =>
+{
+    var b = TacticalBattle.Create(registry, "original:m0");
+    var actor = b.State.Units.First(u => u.Team == 0);
+    var friend = b.State.Units.First(u => u.Team == 0 && u != actor);
+    var foe = b.State.Units.First(u => u.Team != 0);
+    foreach (var u in b.State.Units.Where(u => u != actor && u != friend && u != foe)) u.Dormant = true;
+    actor.X = 1; actor.Y = 3; friend.X = 2; friend.Y = 4; foe.X = 5; foe.Y = 3;
+    actor.FreeWeapons = true;
+    actor.Weapons = [new() { Definition = "original:weapon:36", Ammo = 2 }, new() { Definition = "original:weapon:35", Ammo = 2 }];
+    actor.Ap = b.MaxAp(actor);
+    var map = b.State.Map;
+    for (int x = 2; x <= 6; x++) map.Terrain.Overrides[map.Index(x, 3)] = 0;
+    int obstacle = b.Weapon(actor, 0).Combat![11];
+    map.Terrain.Overrides[map.Index(4, 3)] = obstacle;
+    Assert(b.WeaponRange(actor, 0).Contains(map.Index(4, 3)) && b.CanAimAt(actor, 0, 4, 3));
+    Assert(!b.CanAimAt(actor, 0, 5, 3) && !b.WeaponRange(actor, 1).Contains(map.Index(4, 3)));
+    friend.X = 3; friend.Y = 3;
+    Assert(b.CanAimAt(actor, 0, 3, 3) && !b.CanAimAt(actor, 0, 4, 3));
+    friend.Y = 4;
+    Assert(b.ImpactCells(actor, 0, 4, 3).Contains(map.Index(foe.X, foe.Y)));
+    var fired = b.Apply(b.Command("attack", actor.Id, x: 4, y: 3, weapon: 0));
+    Assert(fired.Accepted && fired.Events.Any(e => e.Target == foe.Id && e.Kind is "hit" or "miss"), fired.Message);
 });
 Check("Alternate weapon bypasses range and chained AP costs floor at zero", () =>
 {
@@ -791,26 +887,29 @@ Check("Campaign weapon hits award a level and points through replay", () =>
     Assert(actor.Progress is { Points: 0 } && actor.Progress.Allocated[1] == 5);
     Assert(roster[key].Level == 1 && TacticalBattle.Replay(c, battle.State).State.Digest() == battle.State.Digest());
 });
-Check("Fourth repair covers only the surrounding nine friendly cells and keeps the action", () =>
+Check("Fourth repair selects an ally within three and heals only allies within two of that target", () =>
 {
     var b = TacticalBattle.Create(registry, "original:m0", mode: BattleMode.Campaign);
     var friends = b.State.Units.Where(u => u.Team == 0).ToArray();
     var medic = friends.Single(u => b.Blueprint(u).Sprite == "101");
     var others = friends.Where(u => u != medic).ToArray();
     var enemy = b.State.Units.First(u => u.Team != 0);
-    medic.X = 4; medic.Y = 4; others[0].X = 5; others[0].Y = 5;
-    others[1].X = 6; others[1].Y = 4; enemy.X = 3; enemy.Y = 4;
+    medic.X = 3; medic.Y = 4; others[0].X = 6; others[0].Y = 4;
+    others[1].X = 7; others[1].Y = 5; enemy.X = 6; enemy.Y = 5;
     foreach (var unit in friends) { unit.Progress!.HpOverride = 3000; unit.Hp = 400; }
     enemy.Hp = 100;
     medic.Progress!.Skills = ["original:skill:48"];
     int ap = medic.Ap;
-    var cast = b.Apply(b.Command("skill", medic.Id, skill: "original:skill:48"));
-    Assert(cast.Accepted && !medic.Acted && medic.Ap == ap - 5 && medic.Hp == 2000 && others[0].Hp == 2000);
-    Assert(others[1].Hp == 400 && enemy.Hp == 100 && cast.Events.Count(e => e.Kind == "heal") == 2);
+    CommandResult Cast(TacticalUnit center) => b.Apply(b.Command("skill", medic.Id, target: center.Id, skill: "original:skill:48"));
+    Assert(!Cast(others[1]).Accepted && !Cast(enemy).Accepted && medic.Ap == ap);
+    var cast = Cast(others[0]);
+    Assert(cast.Accepted && !medic.Acted && medic.Ap == ap - 5 && medic.Hp == 400 && others[0].Hp == 2000);
+    Assert(others[1].Hp == 2000 && enemy.Hp == 100 && cast.Events.Count(e => e.Kind == "heal") == 2);
     others[0].Hp = b.MaxHp(others[0]);
-    var full = b.Apply(b.Command("skill", medic.Id, skill: "original:skill:48"));
+    var full = Cast(others[0]);
     Assert(full.Accepted && full.Events.Any(e => e.Kind == "heal" && e.Target == others[0].Id && e.Value == 0) &&
         full.Events.Any(e => e.Kind == "experience" && e.Unit == others[0].Id && e.Value == 1));
+    Assert(Cast(medic).Accepted && medic.Hp == 2000);
     Assert(Enumerable.Range(36, 3).All(n => registry.Skills[$"original:skill:{n}"].Rule!.EndsAction));
 });
 Check("Autopilot brings two wounded pilots into the same repair before attacking", () =>
@@ -821,7 +920,7 @@ Check("Autopilot brings two wounded pilots into the same repair before attacking
     var patients = friends.Where(u => u != medic && !u.Temporary).Take(2).ToArray();
     foreach (var other in friends.Where(u => u != medic && !patients.Contains(u))) other.Dormant = true;
     medic.X = 4; medic.Y = 4; medic.Progress!.Skills = ["original:skill:48"];
-    patients[0].X = 4; patients[0].Y = 5; patients[1].X = 6; patients[1].Y = 4;
+    patients[0].X = 8; patients[0].Y = 4; patients[1].X = 9; patients[1].Y = 4;
     foreach (var ally in patients) { ally.Hp = b.MaxHp(ally) * 2 / 5; ally.Acted = true; }
     foreach (var enemy in b.State.Units.Where(u => b.Hostile(medic, u))) enemy.Weapons.Clear();
     var ai = new TacticalAi(AiDifficulty.Hard, trainParty: true);
@@ -842,7 +941,7 @@ Check("Autopilot moves a patient before a stationary medic casts group repair", 
         if (other.Team == 0) other.Dormant = true; else other.Weapons.Clear();
     medic.X = 4; medic.Y = 4; medic.Moved = true; medic.Progress!.Skills = ["original:skill:48"];
     patients[0].X = 4; patients[0].Y = 5; patients[0].Acted = true;
-    patients[1].X = 6; patients[1].Y = 4;
+    patients[1].X = 8; patients[1].Y = 4;
     foreach (var p in patients) { p.Hp = b.MaxHp(p) / 2; p.Progress!.Skills = []; }
     var ai = new TacticalAi(AiDifficulty.Hard, trainParty: true);
     var move = ai.Plan(b);
@@ -1004,6 +1103,15 @@ Check("Autopilot recognizes combined enemy fire, including an enemy that must mo
         return copy.State.Units.Single(u => u.Id == ally.Id).Hp;
     }
     Assert(AfterEnemyTurn(null) == 0 && AfterEnemyTurn(response) > 0, "Repair must actually prevent the projected loss.");
+    medic.Progress!.Skills = ["original:skill:48"];
+    medic.Ap = b.MaxAp(medic);
+    var repair = ai.Plan(b);
+    Assert(repair.Skill == "original:skill:48" && b.Apply(repair).Accepted && !medic.Acted && ally.Hp == b.MaxHp(ally));
+    Assert(medic.Weapons.Select((w, i) => b.Preview(medic, dummy, i)).Any(p => p != null), "A finishing shot must still be available.");
+    var followup = ai.Plan(b);
+    Assert(followup.Kind == "attack" && followup.Unit == medic.Id && b.Apply(followup).Accepted,
+        $"Repair IV must leave the medic free to attack even while a full-health ally is threatened: {followup}");
+
 });
 Check("Untimed autopilot moves a unit without counterfire behind a battle-ready teammate", () =>
 {
@@ -1313,6 +1421,30 @@ Check("Autopilot sets up a safe boosted attack and a piercing shot at the middle
         var result = b.Apply(attack);
         Assert(result.Accepted && result.Events.Count(e => e.Kind is "hit" or "miss") == (piercing ? 3 : 1));
     }
+});
+Check("Autopilot uses shield penetration against an automatic shield reaction", () =>
+{
+    var c = ContentRegistry.Load(Path.Combine(project, "content"), Path.Combine(project, "examples"));
+    var pilot = c.Units["terrainlab:unit:0"];
+    pilot.Weapons = ["original:weapon:63"]; pilot.Skills = ["original:skill:22"];
+    pilot.Level = 30; pilot.WeaponMask = 1023; pilot.Stats[9] = pilot.Stats[10] = 30;
+    var rival = c.Units["terrainlab:unit:1"];
+    rival.Weapons = ["original:weapon:54"]; rival.Skills.Clear(); rival.WeaponMask = 1023;
+    rival.Level = 30; rival.Hp = 10000; rival.Stats[0] = 0; rival.Stats[9] = 30;
+    var scene = c.Scenarios["terrainlab:bridge"];
+    scene.Spawns = [new(pilot.Id, 0, 1, 2), new(rival.Id, 1, 5, 2)];
+    var b = TacticalBattle.Create(c, scene.Id, 1);
+    var ai = new TacticalAi(AiDifficulty.Hard, trainParty: true);
+    var attacker = b.State.Units[0]; var defender = b.State.Units[1];
+    attacker.Weapons[0].AccuracyUpgrade = 100;
+    defender.Ap = b.MaxAp(defender);
+    Assert(b.CounterOptions(defender, attacker).Any(o => o.Weapon.Type == 9));
+    ulong random = b.State.RandomState;
+    var setup = ai.Plan(b);
+    Assert(defender.GuardSlot == -1 && b.State.RandomState == random && setup.Skill == "original:skill:22", setup.ToString());
+    Assert(b.Apply(setup).Accepted);
+    var attack = ai.Plan(b);
+    Assert(attack.Kind == "attack" && b.Apply(attack).Events.Any(e => e.Kind == "hit" && e.Guarded));
 });
 Check("Autopilot steps into direct range instead of firing a weak empty-cell splash", () =>
 {
