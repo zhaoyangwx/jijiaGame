@@ -129,20 +129,23 @@ public sealed partial class TacticalForm
         for (int layer = 0; layer < 3; layer++) tiles.Draw(e.Graphics, map, DisplayMapTile(cell.X, cell.Y, layer) ?? map.Layers[layer][index], preview, layer);
     }
 
+    private readonly SolidBrush gaugeBackgroundBrush = new(Color.FromArgb(55, 50, 29));
+    private readonly SolidBrush gaugeInteriorBrush = new(Color.FromArgb(57, 89, 89));
+    private readonly SolidBrush gaugeHpBrush = new(Color.FromArgb(194, 232, 18));
+    private readonly SolidBrush gaugeApBrush = new(Color.FromArgb(255, 168, 0));
+
     private void DrawGauge(Graphics graphics, Bitmap icon, float current, int maximum, int x, int y, bool ap)
     {
         LegacyBattleArt.Draw(graphics, icon, new(x, y, StatusPixels(icon.Width), StatusPixels(icon.Height)));
         x += StatusPixels(icon.Width + 2);
         int barY = y + StatusPixels(icon.Height - 7) / 2;
-        using var background = new SolidBrush(Color.FromArgb(55, 50, 29));
-        using var interior = new SolidBrush(Color.FromArgb(57, 89, 89));
-        using var fill = new SolidBrush(ap ? Color.FromArgb(255, 168, 0) : Color.FromArgb(194, 232, 18));
+        var fill = ap ? gaugeApBrush : gaugeHpBrush;
         int inset = StatusPixels(1);
-        graphics.FillRectangle(background, x, barY, StatusPixels(24), StatusPixels(7));
-        graphics.FillRectangle(interior, x + inset, barY + inset, StatusPixels(22), StatusPixels(5));
+        graphics.FillRectangle(gaugeBackgroundBrush, x, barY, StatusPixels(24), StatusPixels(7));
+        graphics.FillRectangle(gaugeInteriorBrush, x + inset, barY + inset, StatusPixels(22), StatusPixels(5));
         int width = maximum > 0 && current > 0 ? Math.Max(1, (int)Math.Clamp(current * 22 / maximum, 0, 22)) : 0;
         graphics.FillRectangle(fill, x + inset, barY + inset, StatusPixels(width), StatusPixels(5));
-        using var font = new Font("Microsoft YaHei UI", StatusPixels(9), FontStyle.Regular, GraphicsUnit.Pixel);
+        var font = CachedFont(StatusPixels(9), FontStyle.Regular);
         TextRenderer.DrawText(graphics, $"{(int)current}/{maximum}", font, new Point(x + StatusPixels(26), y - inset), Color.White, TextFormatFlags.NoPadding);
     }
 }

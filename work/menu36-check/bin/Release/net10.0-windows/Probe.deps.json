@@ -1,0 +1,55 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Probe/1.0.0": {
+        "dependencies": {
+          "Jijia.Desktop": "0.6.36"
+        },
+        "runtime": {
+          "Probe.dll": {}
+        }
+      },
+      "Jijia.Core/1.0.0": {
+        "runtime": {
+          "Jijia.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Jijia.Desktop/0.6.36": {
+        "dependencies": {
+          "Jijia.Core": "1.0.0"
+        },
+        "runtime": {
+          "Jijia.Desktop.dll": {
+            "assemblyVersion": "0.6.36.0",
+            "fileVersion": "0.6.36.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Probe/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Jijia.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Jijia.Desktop/0.6.36": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

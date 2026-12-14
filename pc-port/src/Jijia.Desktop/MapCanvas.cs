@@ -1,4 +1,5 @@
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.ComponentModel;
 using Jijia.Core;
 
@@ -30,10 +31,44 @@ public sealed class MapCanvas : Control
     internal Action<int>? ZoomInterface;
     internal event Action? ZoomChanged;
     internal Func<int, int, int, int?>? DisplayTile;
+    internal Func<bool>? HasDynamicTiles;
     private readonly TileLibrary tiles;
     private bool dragging, painting, advanceOnRelease;
     private Point last, lastCell = new(-1, -1);
     private Size previousViewport;
+    private readonly Pen gridLinePen = new(Color.FromArgb(55, 210, 225, 230));
+    private readonly SolidBrush blockedBrush = new(Color.FromArgb(110, 245, 72, 72));
+    private readonly SolidBrush moveBrush = new(Color.FromArgb(85, 70, 200, 250));
+    private readonly SolidBrush terrainBackingBrush = new(Color.FromArgb(184, 16, 26, 35));
+    private Font? cachedTerrainFont;
+    private float cachedTerrainFontSize;
+    private Bitmap? terrainBackground, terrainForeground;
+    private MapDocument? cachedMap;
+    private TerrainRules? cachedForegroundTerrain;
+    private HashSet<int>? cachedForegroundIds;
+    private float cachedZoom;
+    private PointF cachedPan;
+    private bool cachedLayer0, cachedLayer1, cachedLayer2, cachedHasBattle;
+    private string? cachedAssetVersion, cachedAtlas;
+    private int cachedTransparentColor;
+    private bool terrainCacheDirty = true;
+
+    internal void InvalidateTerrainCache() => terrainCacheDirty = true;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            gridLinePen.Dispose();
+            blockedBrush.Dispose();
+            moveBrush.Dispose();
+            terrainBackingBrush.Dispose();
+            cachedTerrainFont?.Dispose();
+            terrainBackground?.Dispose();
+            terrainForeground?.Dispose();
+        }
+        base.Dispose(disposing);
+    }
     public MapCanvas(MapDocument map, TileLibrary library)
     {
         Map = map; tiles = library; DoubleBuffered = true; BackColor = Color.FromArgb(20, 27, 34); Dock = DockStyle.Fill;
@@ -217,35 +252,66 @@ public sealed class MapCanvas : Control
             int left = (int)Math.Round(Pan.X + x * size), top = (int)Math.Round(Pan.Y + y * size);
             return Rectangle.FromLTRB(left, top, (int)Math.Round(Pan.X + (x + 1) * size), (int)Math.Round(Pan.Y + (y + 1) * size));
         }
-        var reachable = Battle != null && Selected != null ? Battle.Reachable(Selected) : new Dictionary<int, int>();
-        using var line = new Pen(Color.FromArgb(55, 210, 225, 230));
-        using var blocked = new SolidBrush(Color.FromArgb(110, 245, 72, 72));
-        using var move = new SolidBrush(Color.FromArgb(85, 70, 200, 250));
-        using var terrainFont = Information && Battle == null ? new Font(Font.FontFamily, Math.Clamp(size / 4, 8, 18), GraphicsUnit.Pixel) : null;
-        using var terrainBacking = new SolidBrush(Color.FromArgb(184, 16, 26, 35));
-        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++)
+        var reachable = Battle != null && Selected != null ? Battle.Reachable(Selected) : null;
+        Font? terrainFont = null;
+        if (Information && Battle == null)
         {
-            int i = Map.Index(x, y);
-            var r = TileBounds(x, y);
-            for (int l = 0; l < 3; l++)
-                if (Battle != null || LayerVisibility[l]) tiles.Draw(g, Map, DisplayTile?.Invoke(x, y, l) ?? Map.Layers[l][i], r, l);
-            if (ShowBlocked && Map.Terrain.Cost(Map, x, y, Selected?.MovementType ?? MovementTypeForPreview) >= 99) { g.FillRectangle(blocked, r); g.DrawLine(Pens.IndianRed, r.Left, r.Top, r.Right, r.Bottom); }
-            if (reachable.ContainsKey(i)) g.FillRectangle(move, r);
-            if (DisplaysGrid) g.DrawRectangle(line, r);
-            if (terrainFont != null && r.Width >= 12 && r.Height >= 12)
+            float fontSize = Math.Clamp(size / 4, 8, 18);
+            if (cachedTerrainFont == null || cachedTerrainFontSize != fontSize)
             {
-                g.FillRectangle(terrainBacking, r);
-                string text = Map.Blocked[i] ? "阻挡" : Map.Terrain.At(Map, x, y)?.Name ?? "未配置";
-                TextRenderer.DrawText(g, text, terrainFont, r, Color.White, TextFormatFlags.HorizontalCenter |
-                    TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+                cachedTerrainFont?.Dispose();
+                cachedTerrainFont = new Font(Font.FontFamily, fontSize, GraphicsUnit.Pixel);
+                cachedTerrainFontSize = fontSize;
+            }
+            terrainFont = cachedTerrainFont;
+        }
+        bool hasDynamicTiles = HasDynamicTiles?.Invoke() == true;
+        bool useStaticTerrainCache = !hasDynamicTiles && (DrawWorldUnits != null || Battle != null) && !ShowBlocked && !DisplaysGrid && terrainFont == null && reachable == null;
+        if (useStaticTerrainCache)
+        {
+            bool integerGrid = Zoom >= 1 && Pan.X == MathF.Floor(Pan.X) && Pan.Y == MathF.Floor(Pan.Y) && size == MathF.Floor(size);
+            bool l0 = Battle != null || LayerVisibility[0];
+            bool l1 = Battle != null || LayerVisibility[1];
+            bool l2 = Battle != null || LayerVisibility[2];
+            bool hasBattle = Battle != null;
+            if (terrainCacheDirty || !ReferenceEquals(cachedMap, Map) || cachedZoom != Zoom ||
+                (!integerGrid && (cachedPan != Pan || terrainBackground?.Size != ClientSize)) ||
+                cachedLayer0 != l0 || cachedLayer1 != l1 || cachedLayer2 != l2 || cachedHasBattle != hasBattle ||
+                cachedAssetVersion != Map.AssetVersion || cachedAtlas != Map.Atlas || cachedTransparentColor != Map.TransparentColor)
+            {
+                RebuildTerrainCache(size, l0, l1, l2, hasBattle, integerGrid);
+            }
+            int baseX = integerGrid ? (int)Pan.X : 0;
+            int baseY = integerGrid ? (int)Pan.Y : 0;
+            DrawCachedLayer(g, terrainBackground, baseX, baseY, e.ClipRectangle);
+        }
+        else
+        {
+            for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++)
+            {
+                int i = Map.Index(x, y);
+                var r = TileBounds(x, y);
+                for (int l = 0; l < 3; l++)
+                    if (Battle != null || LayerVisibility[l]) tiles.Draw(g, Map, DisplayTile?.Invoke(x, y, l) ?? Map.Layers[l][i], r, l);
+                if (ShowBlocked && Map.Terrain.Cost(Map, x, y, Selected?.MovementType ?? MovementTypeForPreview) >= 99) { g.FillRectangle(blockedBrush, r); g.DrawLine(Pens.IndianRed, r.Left, r.Top, r.Right, r.Bottom); }
+                if (reachable != null && reachable.ContainsKey(i)) g.FillRectangle(moveBrush, r);
+                if (DisplaysGrid) g.DrawRectangle(gridLinePen, r);
+                if (terrainFont != null && r.Width >= 12 && r.Height >= 12)
+                {
+                    g.FillRectangle(terrainBackingBrush, r);
+                    string text = Map.Blocked[i] ? "阻挡" : Map.Terrain.At(Map, x, y)?.Name ?? "未配置";
+                    TextRenderer.DrawText(g, text, terrainFont, r, Color.White, TextFormatFlags.HorizontalCenter |
+                        TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+                }
             }
         }
         DrawWorldUnits?.Invoke(g);
         if (Battle != null)
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            foreach (var u in Battle.Units.Where(u => u.Hp > 0))
+            foreach (var u in Battle.Units)
             {
+                if (u.Hp <= 0) continue;
                 var r = new RectangleF(Pan.X + u.X * size + size * .12f, Pan.Y + u.Y * size + size * .12f, size * .76f, size * .76f);
                 using var brush = new SolidBrush(u.Team == 0 ? Color.FromArgb(35, 153, 230) : Color.FromArgb(230, 85, 75));
                 g.FillEllipse(brush, r); using var outline = new Pen(u == Selected ? Color.Gold : Color.White, u == Selected ? 3 : 1);
@@ -257,15 +323,116 @@ public sealed class MapCanvas : Control
         // layer-2 pixels over units. The same tile alpha controls which parts remain visible.
         if (Map.Atlas == "original" && (DrawWorldUnits != null || Battle != null))
         {
-            var foreground = Map.Terrain.Tiles.Where(tile => tile.Attribute != 0).Select(tile => tile.Id).ToHashSet();
-            g.SmoothingMode = SmoothingMode.None;
-            for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++)
+            if (useStaticTerrainCache)
             {
-                int tile = DisplayTile?.Invoke(x, y, 1) ?? Map.Layers[1][Map.Index(x, y)];
-                if (foreground.Contains(tile)) tiles.Draw(g, Map, tile, TileBounds(x, y), 1);
+                bool integerGrid = Zoom >= 1 && Pan.X == MathF.Floor(Pan.X) && Pan.Y == MathF.Floor(Pan.Y) && size == MathF.Floor(size);
+                DrawCachedLayer(g, terrainForeground, integerGrid ? (int)Pan.X : 0, integerGrid ? (int)Pan.Y : 0, e.ClipRectangle);
+            }
+            else
+            {
+                var foreground = ForegroundIds();
+                g.SmoothingMode = SmoothingMode.None;
+                for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++)
+                {
+                    int tile = DisplayTile?.Invoke(x, y, 1) ?? Map.Layers[1][Map.Index(x, y)];
+                    if (foreground.Contains(tile)) tiles.Draw(g, Map, tile, TileBounds(x, y), 1);
+                }
             }
         }
         DrawAboveForeground?.Invoke(g);
+    }
+
+    private HashSet<int> ForegroundIds()
+    {
+        if (!ReferenceEquals(cachedForegroundTerrain, Map.Terrain) || cachedForegroundIds == null)
+        {
+            cachedForegroundTerrain = Map.Terrain;
+            cachedForegroundIds = Map.Terrain.Tiles.Where(tile => tile.Attribute != 0).Select(tile => tile.Id).ToHashSet();
+        }
+        return cachedForegroundIds;
+    }
+
+    private static void DrawCachedLayer(Graphics g, Bitmap? layer, int baseX, int baseY, Rectangle clip)
+    {
+        if (layer == null) return;
+        var src = Rectangle.Intersect(new Rectangle(0, 0, layer.Width, layer.Height),
+            new Rectangle(clip.X - baseX, clip.Y - baseY, clip.Width, clip.Height));
+        if (src.Width <= 0 || src.Height <= 0) return;
+        g.DrawImage(layer, new Rectangle(baseX + src.X, baseY + src.Y, src.Width, src.Height), src, GraphicsUnit.Pixel);
+    }
+
+    private void RebuildTerrainCache(float size, bool l0, bool l1, bool l2, bool hasBattle, bool integerGrid)
+    {
+        terrainBackground?.Dispose();
+        terrainForeground?.Dispose();
+        terrainBackground = null;
+        terrainForeground = null;
+
+        int originX = integerGrid ? 0 : (int)Math.Floor(Pan.X);
+        int originY = integerGrid ? 0 : (int)Math.Floor(Pan.Y);
+        int width = integerGrid ? (int)Math.Round(Map.Width * size) : Math.Max(1, ClientSize.Width);
+        int height = integerGrid ? (int)Math.Round(Map.Height * size) : Math.Max(1, ClientSize.Height);
+        if (width > 0 && height > 0)
+        {
+            float panX = integerGrid ? 0f : Pan.X;
+            float panY = integerGrid ? 0f : Pan.Y;
+            int xStart = integerGrid ? 0 : Math.Max(0, (int)Math.Floor(-panX / size));
+            int yStart = integerGrid ? 0 : Math.Max(0, (int)Math.Floor(-panY / size));
+            int xEnd = integerGrid ? Map.Width : Math.Min(Map.Width, (int)Math.Ceiling((width - panX) / size));
+            int yEnd = integerGrid ? Map.Height : Math.Min(Map.Height, (int)Math.Ceiling((height - panY) / size));
+
+            terrainBackground = new Bitmap(width, height, PixelFormat.Format32bppPArgb);
+            using (var bg = Graphics.FromImage(terrainBackground))
+            {
+                bg.InterpolationMode = InterpolationMode.NearestNeighbor;
+                bg.PixelOffsetMode = PixelOffsetMode.Half;
+                for (int y = yStart; y < yEnd; y++) for (int x = xStart; x < xEnd; x++)
+                {
+                    int i = Map.Index(x, y);
+                    int left = (int)Math.Round(panX + x * size), top = (int)Math.Round(panY + y * size);
+                    var r = Rectangle.FromLTRB(left, top, (int)Math.Round(panX + (x + 1) * size), (int)Math.Round(panY + (y + 1) * size));
+                    if (l0) tiles.Draw(bg, Map, Map.Layers[0][i], r, 0);
+                    if (l1) tiles.Draw(bg, Map, Map.Layers[1][i], r, 1);
+                    if (l2) tiles.Draw(bg, Map, Map.Layers[2][i], r, 2);
+                }
+            }
+
+            if (Map.Atlas == "original")
+            {
+                var foreground = ForegroundIds();
+                bool anyForeground = false;
+                for (int y = yStart; y < yEnd && !anyForeground; y++)
+                    for (int x = xStart; x < xEnd; x++)
+                        if (foreground.Contains(Map.Layers[1][Map.Index(x, y)])) { anyForeground = true; break; }
+                if (anyForeground)
+                {
+                    terrainForeground = new Bitmap(width, height, PixelFormat.Format32bppPArgb);
+                    using var fg = Graphics.FromImage(terrainForeground);
+                    fg.InterpolationMode = InterpolationMode.NearestNeighbor;
+                    fg.PixelOffsetMode = PixelOffsetMode.Half;
+                    for (int y = yStart; y < yEnd; y++) for (int x = xStart; x < xEnd; x++)
+                    {
+                        int tile = Map.Layers[1][Map.Index(x, y)];
+                        if (!foreground.Contains(tile)) continue;
+                        int left = (int)Math.Round(panX + x * size), top = (int)Math.Round(panY + y * size);
+                        var r = Rectangle.FromLTRB(left, top, (int)Math.Round(panX + (x + 1) * size), (int)Math.Round(panY + (y + 1) * size));
+                        tiles.Draw(fg, Map, tile, r, 1);
+                    }
+                }
+            }
+        }
+
+        cachedMap = Map;
+        cachedZoom = Zoom;
+        cachedPan = Pan;
+        cachedLayer0 = l0;
+        cachedLayer1 = l1;
+        cachedLayer2 = l2;
+        cachedHasBattle = hasBattle;
+        cachedAssetVersion = Map.AssetVersion;
+        cachedAtlas = Map.Atlas;
+        cachedTransparentColor = Map.TransparentColor;
+        terrainCacheDirty = false;
     }
 }
 

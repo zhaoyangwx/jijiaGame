@@ -6,29 +6,61 @@ namespace Jijia.Desktop;
 
 public sealed class SpriteRenderer(ContentRegistry content) : IDisposable
 {
-    private readonly Dictionary<string, LegacySprite> sprites = new();
-    private readonly Dictionary<string, List<SpriteRegion>> regions = new();
-    private readonly Dictionary<string, Bitmap> images = new();
-    public LegacySprite Sprite(string name, string profile = "primary")
+    private sealed class CachedSprite
     {
-        string key = profile + ":" + name;
-        if (!sprites.TryGetValue(key, out var sprite)) sprites[key] = sprite = LegacySprite.Read(File.ReadAllBytes(content.ResolveAsset(profile, name + ".spr")), Regions(profile, name.StartsWith("mov")).Count, name.StartsWith("mov"));
-        return sprite;
+        public LegacySprite Raw { get; }
+        public Dictionary<int, (SpriteAction Action, int TotalTicks)> ActionMap { get; }
+        public (SpriteAction Action, int TotalTicks) FallbackAction { get; }
+
+        public CachedSprite(LegacySprite raw)
+        {
+            Raw = raw;
+            ActionMap = new Dictionary<int, (SpriteAction, int)>(raw.Actions.Count);
+            foreach (var a in raw.Actions)
+            {
+                int total = 0;
+                foreach (var k in a.Keys) total += k.Ticks;
+                ActionMap.TryAdd(a.Code, (a, total));
+            }
+            var first = raw.Actions[0];
+            int firstTotal = 0;
+            foreach (var k in first.Keys) firstTotal += k.Ticks;
+            FallbackAction = (first, firstTotal);
+        }
+
+        public (SpriteAction Action, int TotalTicks) ResolveAction(int code) =>
+            ActionMap.TryGetValue(code, out var entry) ? entry : FallbackAction;
+    }
+
+    private readonly Dictionary<(string Profile, string Name), CachedSprite> sprites = new();
+    private readonly Dictionary<(string Profile, bool Movie), List<SpriteRegion>> regions = new();
+    private readonly Dictionary<(string Profile, int Sheet, int Palette), Bitmap> images = new();
+    public LegacySprite Sprite(string name, string profile = "primary") => Cached(name, profile).Raw;
+    private CachedSprite Cached(string name, string profile)
+    {
+        var key = (profile, name);
+        if (!sprites.TryGetValue(key, out var cached))
+        {
+            bool movie = name.StartsWith("mov", StringComparison.Ordinal);
+            var raw = LegacySprite.Read(File.ReadAllBytes(content.ResolveAsset(profile, name + ".spr")), Regions(profile, movie).Count, movie);
+            sprites[key] = cached = new CachedSprite(raw);
+        }
+        return cached;
     }
     private List<SpriteRegion> Regions(string profile, bool movie)
     {
-        string key = profile + (movie ? ":mov" : ":all");
+        var key = (profile, movie);
         if (!regions.TryGetValue(key, out var list)) regions[key] = list = LegacySprite.ReadRegions(File.ReadAllBytes(content.ResolveAsset(profile, movie ? "mov.fr" : "all.fr")));
         return list;
     }
     public Bitmap Image(int sheet, int palette, string profile)
     {
         if (sheet == 401) sheet = 1; if (sheet == 601) sheet = 201;
-        string key = $"{profile}:{sheet}:{palette}";
+        var key = (profile, sheet, palette);
         if (images.TryGetValue(key, out var image)) return image;
         byte[] bytes = File.ReadAllBytes(content.ResolveAsset(profile, sheet + ".png"));
         if (palette > 0 && sheet is 0 or 200) bytes = ReplacePalette(bytes, File.ReadAllBytes(content.ResolveAsset(profile, palette + ".pl")));
-        using var stream = new MemoryStream(bytes); using var source = new Bitmap(stream); images[key] = image = new Bitmap(source); return image;
+        using var stream = new MemoryStream(bytes); using var source = new Bitmap(stream); images[key] = image = TileLibrary.ToPArgb(source); return image;
     }
     public static byte[] ReplacePalette(byte[] png, byte[] palette)
     {
@@ -51,10 +83,11 @@ public sealed class SpriteRenderer(ContentRegistry content) : IDisposable
 
     internal void DrawThumbnail(Graphics graphics, UnitBlueprint unit, Rectangle target, int bank, int palette, string profile)
     {
-        var sprite = Sprite(unit.Sprite, profile);
+        var cached = Cached(unit.Sprite, profile);
+        var sprite = cached.Raw;
         int idle = unit.Actions.GetValueOrDefault("idle", 0);
-        var action = sprite.Actions.FirstOrDefault(entry => entry.Code == idle) ?? sprite.Actions[0];
-        var table = Regions(profile, unit.Sprite.StartsWith("mov"));
+        var action = cached.ResolveAction(idle).Action;
+        var table = Regions(profile, unit.Sprite.StartsWith("mov", StringComparison.Ordinal));
         Rectangle bounds = Rectangle.Empty;
         foreach (var part in sprite.Frames[action.Keys[0].Frame].Parts)
         {
@@ -76,9 +109,10 @@ public sealed class SpriteRenderer(ContentRegistry content) : IDisposable
         if (opacity <= 0) return;
         using var fade = opacity < 1 ? new System.Drawing.Imaging.ImageAttributes() : null;
         fade?.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix { Matrix33 = opacity });
-        var sprite = Sprite(name, profile); var table = Regions(profile, name.StartsWith("mov"));
-        var action = sprite.Actions.FirstOrDefault(a => a.Code == actionCode) ?? sprite.Actions[0];
-        int total = action.Keys.Sum(k => k.Ticks); long phase = loop ? Math.Max(0, ticks) % total : Math.Min(total - 1, Math.Max(0, ticks));
+        var cached = Cached(name, profile); var sprite = cached.Raw;
+        var table = Regions(profile, name.StartsWith("mov", StringComparison.Ordinal));
+        var (action, total) = cached.ResolveAction(actionCode);
+        long phase = loop ? Math.Max(0, ticks) % total : Math.Min(total - 1, Math.Max(0, ticks));
         int frame = action.Keys[^1].Frame;
         foreach (var key in action.Keys) { if (phase < key.Ticks) { frame = key.Frame; break; } phase -= key.Ticks; }
         g.InterpolationMode = InterpolationMode.NearestNeighbor; g.PixelOffsetMode = PixelOffsetMode.Half;

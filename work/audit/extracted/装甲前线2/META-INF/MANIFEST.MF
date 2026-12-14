@@ -1,0 +1,23 @@
+Manifest-Version: 1.0
+MIDlet-Vendor: Gameislive
+MIDlet-Version: 2.8
+MicroEdition-Configuration: CLDC-1.0
+MIDlet-1: Armor Front, /icon.png, GameMIDlet
+MIDlet-Install-Notify: http://g3.3g.qq.com/g/s?aid=g_install&cpid=49&g
+ ameid=019&agent=N6230i
+Created-By: 1.6.0_02-b05 (Sun Microsystems Inc.)
+MIDlet-Icon: icon.png
+MIDlet-Data-Size: 10000
+MIDlet-Name: Armor Front
+MIDlet-Description: A SLG Game
+MicroEdition-Profile: MIDP-1.0
+ChannelFirst: WAP
+ChannelSecond: CS
+InterChannel: IC
+QQ: 0
+SmsCode1: 30C5C2E8DB21536Cf7177163c833dff4b38fc8d2872f1ec6
+SmsCode2: 8475C531E898AC4E1ae317c33bd344440157e85303d49d82
+SmsDest1: ADB0FFA03412F5D862A9BB7A09BB9FC5556e54ed762b14af190786a498e8b358
+SmsDest2: 06818C025AF3AF5F28A0EF594665BC31f41e7e7fd50d6204121747b893d62a45
+FreeCode: 5E477C897F925939ef0d3930a7b6c95bd2b32ed45989c61f
+FreeDest: 06818C025AF3AF5F5E477C897F9259397a1fa43673750e5a9f1a6b14c5f1a27e

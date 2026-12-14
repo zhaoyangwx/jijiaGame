@@ -1,6 +1,6 @@
 # 装甲特战队 · PC 迁移工作台
 
-《装甲特战队》是一款 J2ME 回合制机甲战棋。这个项目把原作的剧情、像素素材和战斗规则迁移到 Windows，并提供自由对战、AI 托管、局域网联机和内容编辑器。当前 PC 版为 **0.6.65**。在本仓库中可直接[启动游戏](pc-port/outputs/app-v0.6.65/Play.cmd)，也可以从源码运行。
+《装甲特战队》是一款 J2ME 回合制机甲战棋。这个项目把原作的剧情、像素素材和战斗规则迁移到 Windows，并提供自由对战、AI 托管、局域网联机和内容编辑器。当前 PC 版为 **0.6.66**。在本仓库中可直接[启动游戏](pc-port/outputs/app-v0.6.66/Play.cmd)，也可以从源码运行。0.6.66 优化了战斗地图绘制和界面刷新。[修改日志](pc-port/outputs/第二阶段迁移与扩展.md) · [验证结果](pc-port/outputs/验证结果.md)
 
 ## 游戏讲的是什么
 
@@ -10,7 +10,7 @@ PN173 年，普雷亚帝国依靠机甲取得军事优势，向德赛纳联盟�
 
 ## 第一次游玩
 
-1. 在 Windows 上打开 [0.6.65 启动文件](pc-port/outputs/app-v0.6.65/Play.cmd)，进入「剧情模式 → 新游戏」。发布程序会向上查找项目资源，请保留它与 `pc-port/content/` 的目录关系。如果是刚取得的源码副本，尚无导入资源，请先按下文准备 SDK，再运行 `pc-port/scripts/run.ps1`。
+1. 在 Windows 上打开 [0.6.66 启动文件](pc-port/outputs/app-v0.6.66/Play.cmd)，进入「剧情模式 → 新游戏」。发布程序会向上查找项目资源，请保留它与 `pc-port/content/` 的目录关系。如果是刚取得的源码副本，尚无导入资源，请先按下文准备 SDK，再运行 `pc-port/scripts/run.ps1`。
 2. 在整备界面选中人物，通过「人物属性／加点」查看驾驶员，通过「机甲库」管理装备，再点「出击」。只想试武器和阵容，可以从主菜单进「自由模式」，直接选择地图和队伍。
 3. 在战场上点选己方单位，蓝格显示可达位置。点目的地后出现指令菜单，点脚下可以原地行动。选择「攻击」和武器后，蓝格改为射程，红格预览作用范围。确认前可以右键返回。
 4. **进度需手动保存。** 整备用「保存进度」记录战役队伍；战斗中用「保存战斗」记录当前战局。两种保存都可以选择文件或另存。下次要从战斗中途继续，请选「读取战斗进度」。
@@ -72,14 +72,14 @@ PN173 年，普雷亚帝国依靠机甲取得军事优势，向德赛纳联盟�
 .\pc-port\scripts\check.ps1           # 检查规则、场景、存档和内容包
 .\pc-port\scripts\smoke.ps1           # 地图编辑器界面检查
 .\pc-port\scripts\tactical-smoke.ps1  # 战斗界面检查
-.\pc-port\scripts\publish.ps1         # 输出到 pc-port/outputs/app-v0.6.65/
+.\pc-port\scripts\publish.ps1         # 输出到 pc-port/outputs/app-v0.6.66/
 ```
 
 ## 仓库导航
 
 | 位置 | 内容 |
 | --- | --- |
-| [prototype/](prototype/) · [demo/](demo/) | 两份原始 JAR，以及早期 PC 迁移尝试。当前开发在 `pc-port/` 中进行。 |
+| [prototype/](prototype/) | 两份原始 JAR。早期 PC 迁移的历史资料见进度报告，当前开发在 `pc-port/` 中进行。 |
 | [pc-port/src/](pc-port/src/) · [tests/](pc-port/tests/) | 战斗与地图规则、资源导入器、Windows 桌面程序及自动检查。 |
 | [pc-port/content/](pc-port/content/) | 可重建的默认内容。导入器先展开 PAK，再按逻辑资源名决定来源；同名冲突取主版，主版缺项由辅助版补齐。文件来源和哈希见[导入报告](pc-port/content/import-report.json)。 |
 | [pc-port/user-data/](pc-port/user-data/) | 用户设置、默认存档位置、已安装的扩展包和自定义数据。备份时也请保留另存到其他位置的存档。 |

@@ -31,7 +31,8 @@ internal sealed class LegacyBattleArt : IDisposable
     public LegacyBattleArt(ContentRegistry content)
     {
         this.content = content;
-        Bitmap Load(string name) => new(content.ResolveAsset("primary", name + ".png"));
+        Bitmap LoadRaw(string name) => new(content.ResolveAsset("primary", name + ".png"));
+        Bitmap Load(string name) { using var raw = LoadRaw(name); return TileLibrary.ToPArgb(raw); }
         Atlas Digits(string name)
         {
             var sheet = Load(name);
@@ -59,15 +60,17 @@ internal sealed class LegacyBattleArt : IDisposable
         Spent = Load("equip");
         TurnCornerStart = Load("corner_00");
         TurnCornerEnd = Load("corner_03");
-        RangeBlue = Load("alpha");
-        RangeRed = new Bitmap(RangeBlue.Width, RangeBlue.Height);
-        for (int y = 0; y < RangeBlue.Height; y++)
-        for (int x = 0; x < RangeBlue.Width; x++)
+        using var rawRangeBlue = LoadRaw("alpha");
+        using var rawRangeRed = new Bitmap(rawRangeBlue.Width, rawRangeBlue.Height);
+        for (int y = 0; y < rawRangeBlue.Height; y++)
+        for (int x = 0; x < rawRangeBlue.Width; x++)
         {
-            var pixel = RangeBlue.GetPixel(x, y);
-            RangeRed.SetPixel(x, y, pixel.R == pixel.G && pixel.G == pixel.B ? pixel :
+            var pixel = rawRangeBlue.GetPixel(x, y);
+            rawRangeRed.SetPixel(x, y, pixel.R == pixel.G && pixel.G == pixel.B ? pixel :
                 Color.FromArgb(pixel.A, pixel.B, pixel.R, pixel.R));
         }
+        RangeBlue = TileLibrary.ToPArgb(rawRangeBlue);
+        RangeRed = TileLibrary.ToPArgb(rawRangeRed);
         Hp = Load("hp"); Ap = Load("ap");
         ForecastIcons = Load("atc");
         PickupMarker = Load("flicon");
@@ -90,7 +93,10 @@ internal sealed class LegacyBattleArt : IDisposable
     {
         if (type is < 0 or > 10) return null;
         if (!itemIcons.TryGetValue(type, out var icon))
-            itemIcons[type] = icon = new Bitmap(content.ResolveAsset("primary", $"item{type}.png"));
+        {
+            using var raw = new Bitmap(content.ResolveAsset("primary", $"item{type}.png"));
+            itemIcons[type] = icon = TileLibrary.ToPArgb(raw);
+        }
         return icon;
     }
 

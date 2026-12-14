@@ -1,0 +1,12 @@
+menu dispatch ms=37.9
+battle dispatch ms=1.2
+enemy dispatch ms=0.1
+ally dispatch ms=0.3
+rapid dispatch ms=0.2
+mute dispatch ms=0.3
+unmute dispatch ms=0.2
+return dispatch ms=0.5
+exit dispatch ms=0.1
+short loop dispatch ms=0.0
+short result dispatch ms=0.2
+verified loop and single play

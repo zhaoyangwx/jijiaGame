@@ -1,0 +1,12 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Jijia.Core;
+var path = "pc-port/content/original.pack.json";
+var json = JsonNode.Parse(File.ReadAllBytes(path))!;
+var pack = json.Deserialize<ContentPack>()!;
+OriginalPackBuilder.AddFourthRanks(pack);
+foreach (int n in new[]{36,37,38}) json["Skills"]![$"original:skill:{n}"]!["Rule"]!["EndsAction"]=true;
+foreach (int n in new[]{47,48}) json["Skills"]![$"original:skill:{n}"]=JsonSerializer.SerializeToNode(pack.Skills[$"original:skill:{n}"]);
+for (int i=0;i<pack.Units.Count;i++) json["Units"]![i]!["SkillPool"]=JsonSerializer.SerializeToNode(pack.Units[i].SkillPool);
+File.WriteAllText(path,json.ToJsonString(MapDocument.JsonOptions));
+foreach (int n in new[]{47,48}) Console.WriteLine($"{n}: {pack.Units.Count(u=>u.SkillPool.Contains($"original:skill:{n}"))} units");

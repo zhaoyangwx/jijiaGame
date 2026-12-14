@@ -59,6 +59,24 @@ public sealed partial class TacticalForm : GameWindow
     private long animationTail;
     private string? lastRenderError;
     private long renderTime;
+    private long lastCanvasTick65 = -1, lastCanvasTick250 = -1;
+    private Point? lastInfoHoverCell;
+    private string? lastInfoSelected;
+    private readonly Dictionary<(float Size, FontStyle Style), Font> cachedFonts = [];
+    private readonly SolidBrush healthBarBrush = new(Color.Black);
+    private readonly List<(TacticalUnit Unit, StoryUnitPose Pose)> sortedUnits = [];
+    private readonly List<(int X, int Y)> expiredBreakingTiles = [];
+    private (TacticalBattle? Battle, long Revision, string? UnitId) moveReachableKey;
+    private IReadOnlyCollection<int> moveReachableCells = Array.Empty<int>();
+    private readonly PointF[] pickupDiamond = new PointF[4];
+
+    private Font CachedFont(float pixelSize, FontStyle style)
+    {
+        var key = (pixelSize, style);
+        if (!cachedFonts.TryGetValue(key, out var font))
+            cachedFonts[key] = font = new Font("Microsoft YaHei UI", pixelSize, style, GraphicsUnit.Pixel);
+        return font;
+    }
     private readonly string[] scenarioIds;
     internal const string BattleFileFilter = "战斗进度|*.battle.json|所有 JSON 存档|*.json";
     private readonly bool smoke;
@@ -256,6 +274,7 @@ public sealed partial class TacticalForm : GameWindow
         canvas.DrawWorldUnits += DrawUnits;
         canvas.DrawAboveForeground += DrawBattleOverlay;
         canvas.DisplayTile = DisplayMapTile;
+        canvas.HasDynamicTiles = () => breakingTiles.Count > 0;
         commandMenu.Paint += (_, e) => menuArt.DrawGround(e.Graphics, commandMenu.ClientRectangle, Math.Max(1, commandMenu.DeviceDpi / 96));
         commandMenu.MouseDown += CancelMenuOnRightClick;
         canvas.Controls.Add(commandMenu);
@@ -283,7 +302,23 @@ public sealed partial class TacticalForm : GameWindow
                 }
                 return;
             }
-            InteractionTick(); canvas.Invalidate(); if (hoverCell != null || Selected() != null) info.Invalidate();
+            InteractionTick();
+            long tickNow = watch.ElapsedMilliseconds;
+            long tick65 = tickNow / LegacyFloatMotion.TickMilliseconds;
+            long tick250 = tickNow / 250;
+            bool continuous = motions.Count > 0 || healthChanges.Count > 0 || playingStory || storyCameraFollower != null;
+            if (continuous || tick65 != lastCanvasTick65 || tick250 != lastCanvasTick250)
+            {
+                lastCanvasTick65 = tick65;
+                lastCanvasTick250 = tick250;
+                canvas.Invalidate();
+            }
+            if ((hoverCell != null || Selected() != null) && (healthChanges.Count > 0 || hoverCell != lastInfoHoverCell || selected != lastInfoSelected))
+            {
+                lastInfoHoverCell = hoverCell;
+                lastInfoSelected = selected;
+                info.Invalidate();
+            }
             if (missionResult.Visible)
             {
                 if (completionDeadline > 0 && watch.ElapsedMilliseconds >= completionDeadline) AdvanceMissionResult();
@@ -369,7 +404,7 @@ public sealed partial class TacticalForm : GameWindow
             await Offline();
             Close();
         };
-        FormClosed += (_, _) => { timer.Stop(); timer.Dispose(); menuTips.Dispose(); cheatMenu.Dispose(); sprites.Dispose(); battleArt.Dispose(); tiles.Dispose(); foreach (var icon in skillIcons.Values) icon.Dispose(); };
+        FormClosed += (_, _) => { timer.Stop(); timer.Dispose(); menuTips.Dispose(); cheatMenu.Dispose(); sprites.Dispose(); battleArt.Dispose(); tiles.Dispose(); foreach (var icon in skillIcons.Values) icon.Dispose(); foreach (var f in cachedFonts.Values) f.Dispose(); healthBarBrush.Dispose(); bannerBackdropBrush.Dispose(); cachedTurnBanner?.Dispose(); gaugeBackgroundBrush.Dispose(); gaugeInteriorBrush.Dispose(); gaugeHpBrush.Dispose(); gaugeApBrush.Dispose(); };
         Disposed += (_, _) => menuArt.Dispose();
         Write("原版核心、动态指令菜单、表达式技能/物品已接入。选单位后可先用技能，或预览移动再选择行动；右键 / Esc 返回。剧情模式已接入序章与第一个可出击场景。");
         if (smoke) File.AppendAllText(Path.Combine(project, ".local", "tactical-trace.txt"), "constructor-end\n");
@@ -668,7 +703,7 @@ public sealed partial class TacticalForm : GameWindow
             music.Select(winner == friendly ? "win" : "over");
         else music.Select(state.Alliances[state.Team] == friendly ? "p" : "e");
     }
-    private void UpdateState() { if (selected == null) ResetInteraction(); canvas.Map = View.State.Map; UpdateBattleMusic(); UpdateInfo(); canvas.Invalidate(); }
+    private void UpdateState() { if (selected == null) ResetInteraction(); canvas.Map = View.State.Map; canvas.InvalidateTerrainCache(); UpdateBattleMusic(); UpdateInfo(); canvas.Invalidate(); }
     private void UpdateInfo()
     {
         if (battlePaused)
@@ -699,7 +734,13 @@ public sealed partial class TacticalForm : GameWindow
             if (targetMode.Length > 0) DrawRange(g, selectedUnit, size);
             else
             {
-                foreach (int cell in View.Reachable(selectedUnit).Keys)
+                var key = (View, View.State.Revision, selectedUnit.Id);
+                if (moveReachableKey != key)
+                {
+                    moveReachableKey = key;
+                    moveReachableCells = View.Reachable(selectedUnit).Keys;
+                }
+                foreach (int cell in moveReachableCells)
                 {
                     int x = cell % canvas.Map.Width, y = cell / canvas.Map.Width;
                     DrawRangeTile(g, x, y, size, false);
@@ -719,13 +760,40 @@ public sealed partial class TacticalForm : GameWindow
                 continue;
             }
             float radius = size / 6;
-            g.FillPolygon(Brushes.Gold, [new PointF(x, y - radius), new PointF(x + radius, y), new PointF(x, y + radius), new PointF(x - radius, y)]);
+            pickupDiamond[0] = new PointF(x, y - radius);
+            pickupDiamond[1] = new PointF(x + radius, y);
+            pickupDiamond[2] = new PointF(x, y + radius);
+            pickupDiamond[3] = new PointF(x - radius, y);
+            g.FillPolygon(Brushes.Gold, pickupDiamond);
         }
-        foreach (var (u, pose) in View.State.Units.Select(unit => (unit, pose: StoryPose(unit))).OrderBy(entry => entry.pose.Y).ThenBy(entry => entry.pose.X))
+        sortedUnits.Clear();
+        foreach (var unit in View.State.Units)
+            sortedUnits.Add((unit, StoryPose(unit)));
+        sortedUnits.Sort(static (a, b) =>
+        {
+            int cmp = a.Pose.Y.CompareTo(b.Pose.Y);
+            return cmp != 0 ? cmp : a.Pose.X.CompareTo(b.Pose.X);
+        });
+        foreach (var (u, pose) in sortedUnits)
         {
             if (pose.Dormant) continue;
-            var clips = actions.GetValueOrDefault(u.Id); var a = clips?.LastOrDefault(c => c.Start <= now && c.End > now); bool playing = a != null;
-            if (pose.Hp <= 0 && clips?.Any(c => c.End > now) != true && (!explosions.TryGetValue(u.Id, out var destruction) || now >= destruction.End)) continue;
+            var clips = actions.GetValueOrDefault(u.Id);
+            ActionClip? a = null;
+            bool hasActiveClip = false;
+            if (clips != null)
+            {
+                for (int ci = 0; ci < clips.Count; ci++)
+                {
+                    var c = clips[ci];
+                    if (c.End > now)
+                    {
+                        hasActiveClip = true;
+                        if (c.Start <= now) a = c;
+                    }
+                }
+            }
+            bool playing = a != null;
+            if (pose.Hp <= 0 && !hasActiveClip && (!explosions.TryGetValue(u.Id, out var destruction) || now >= destruction.End)) continue;
             float x = pose.X, y = pose.Y;
             if (motions.TryGetValue(u.Id, out var motion) && motion.end > now)
             {
@@ -744,8 +812,8 @@ public sealed partial class TacticalForm : GameWindow
             {
                 float px = canvas.Pan.X + x * size, py = canvas.Pan.Y + y * size;
                 g.FillRectangle(Brushes.Black, px, py + size - 4, size, 4); float ratio = Math.Clamp(visibleHp / View.MaxHp(u), 0, 1);
-                using var health = new SolidBrush(Color.FromArgb((int)(255 * (1 - ratio)), (int)(200 * ratio), 30));
-                g.FillRectangle(health, px, py + size - 4, size * ratio, 4);
+                healthBarBrush.Color = Color.FromArgb((int)(255 * (1 - ratio)), (int)(200 * ratio), 30);
+                g.FillRectangle(healthBarBrush, px, py + size - 4, size * ratio, 4);
                 if (exhausted) DrawExhaustedBadge(g, px, py, size);
             }
         }
@@ -775,8 +843,17 @@ public sealed partial class TacticalForm : GameWindow
     private void DrawBattleOverlay(Graphics g)
     {
         if (storyBlackout) { g.Clear(Color.Black); return; }
-        foreach (var tile in breakingTiles.Where(entry => entry.Value.End <= renderTime).Select(entry => entry.Key).ToArray())
-            breakingTiles.Remove(tile);
+        if (breakingTiles.Count > 0)
+        {
+            expiredBreakingTiles.Clear();
+            foreach (var entry in breakingTiles)
+                if (entry.Value.End <= renderTime) expiredBreakingTiles.Add(entry.Key);
+            if (expiredBreakingTiles.Count > 0)
+            {
+                foreach (var tile in expiredBreakingTiles) breakingTiles.Remove(tile);
+                if (breakingTiles.Count == 0) canvas.InvalidateTerrainCache();
+            }
+        }
         if (content.Scenarios[battle.State.Scenario].Escort is { } escort)
         {
             var point = canvas.CellCenter(escort.Destination.X, escort.Destination.Y);

@@ -500,12 +500,14 @@ public sealed partial class TacticalForm
     {
         int tick = LegacyFloatMotion.TickMilliseconds;
         feedback.RemoveAll(f => now - f.Start >= (long)f.Frames.Count * tick);
+        if (feedback.Count == 0) return;
         float tile = canvas.Map.TileSize * canvas.Zoom;
         float logicalScale = tile / 24;
         int spriteScale = Math.Max(1, (int)Math.Round(logicalScale));
-        var experienceBoxes = new List<Rectangle>();
-        foreach (var f in feedback.Where(f => now >= f.Start))
+        experienceBoxes.Clear();
+        foreach (var f in feedback)
         {
+            if (now < f.Start) continue;
             var frame = f.Frames[(int)((now - f.Start) / tick)];
             float x = canvas.Pan.X + (f.X + .5f) * tile + (f.OffsetX + frame.X) * logicalScale;
             float bottom = canvas.Pan.Y + f.Y * tile + (f.OffsetY + frame.Y) * logicalScale;
@@ -520,16 +522,15 @@ public sealed partial class TacticalForm
                     DrawSkillFeedback(g, f, x, bottom, logicalScale);
                     break;
                 case FloatAppearance.Experience:
-                    using (var font = FeedbackFont(logicalScale))
                     {
+                        var font = CachedFont(Math.Max(12, 11 * logicalScale), FontStyle.Bold);
                         Size experienceSize = TextRenderer.MeasureText(f.Text, font);
                         int horizontal = (int)Math.Round(logicalScale * 4), vertical = (int)Math.Round(logicalScale * 2);
                         var box = new Rectangle((int)x - experienceSize.Width / 2 - horizontal, (int)bottom - experienceSize.Height - vertical,
                             experienceSize.Width + horizontal * 2, experienceSize.Height + vertical * 2);
                         while (experienceBoxes.Any(previous => previous.IntersectsWith(box))) box.Offset(0, -(box.Height + 2));
                         experienceBoxes.Add(box);
-                        using var backdrop = new SolidBrush(Color.FromArgb(0x39, 0x59, 0x59));
-                        g.FillRectangle(backdrop, box);
+                        g.FillRectangle(bannerBackdropBrush, box);
                         g.DrawRectangle(Pens.Black, box);
                         TextRenderer.DrawText(g, f.Text, font, box, Color.Yellow, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                     }
@@ -541,11 +542,11 @@ public sealed partial class TacticalForm
         }
     }
 
-    private static Font FeedbackFont(float scale) => new("Microsoft YaHei UI", Math.Max(12, 11 * scale), FontStyle.Bold, GraphicsUnit.Pixel);
+    private readonly List<Rectangle> experienceBoxes = [];
 
     private void DrawSkillFeedback(Graphics graphics, FloatingText feedback, float x, float bottom, float scale)
     {
-        using var font = FeedbackFont(scale);
+        var font = CachedFont(Math.Max(12, 11 * scale), FontStyle.Bold);
         const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         var extent = TextRenderer.MeasureText(graphics, feedback.Text, font, Size.Empty, flags);
         var icon = SkillIcon(content.Skills[feedback.Skill]);
@@ -556,9 +557,8 @@ public sealed partial class TacticalForm
         int height = Math.Max(extent.Height, iconHeight);
         int left = (int)Math.Round(x) - (extent.Width + iconSpace) / 2;
         int top = (int)Math.Round(bottom) - height;
-        using var background = new SolidBrush(Color.FromArgb(0x39, 0x59, 0x59));
         var box = new Rectangle(left - Px(4), top - Px(2), extent.Width + iconSpace + Px(8), height + Px(4));
-        graphics.FillRectangle(background, box);
+        graphics.FillRectangle(bannerBackdropBrush, box);
         menuArt.DrawLabelFrame(graphics, box, scale, sides: true);
         if (icon != null) LegacyBattleArt.Draw(graphics, icon, new(left, top + (height - iconHeight) / 2, iconWidth, iconHeight));
         TextRenderer.DrawText(graphics, feedback.Text, font, new Point(left + iconSpace, top + (height - extent.Height) / 2), Color.Yellow, flags);

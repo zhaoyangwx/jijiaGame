@@ -1,0 +1,4 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  Jijia.Core -> C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Core\bin\Release\net10.0\Jijia.Core.dll
+CSC : error CS2012: 无法打开“C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\obj\Release\net10.0-windows\Jijia.Desktop.dll”以进行写入 - Access to the path 'C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\obj\Release\net10.0-windows\Jijia.Desktop.dll' is denied. [C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\Jijia.Desktop.csproj]

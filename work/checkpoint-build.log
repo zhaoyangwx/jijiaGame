@@ -1,0 +1,12 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  Jijia.Core -> C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Core\bin\Release\net10.0\Jijia.Core.dll
+C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\TacticalForm.cs(187,13): error CS0191: 无法分配到只读字段(除非在定义了该字段的类型的构造函数或 init-only 资源库中，或者在变量初始值设定项中) [C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\Jijia.Desktop.csproj]
+
+生成失败。
+
+C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\TacticalForm.cs(187,13): error CS0191: 无法分配到只读字段(除非在定义了该字段的类型的构造函数或 init-only 资源库中，或者在变量初始值设定项中) [C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\Jijia.Desktop.csproj]
+    0 个警告
+    1 个错误
+
+已用时间 00:00:12.38

@@ -1,0 +1,97 @@
+PASS PAK resource search and actual resource gaps
+PASS All imported maps are lossless for the supported grid data
+PASS Primary wins conflicts; fallback and alternatives are traced
+PASS Malformed resources and path traversal are rejected
+PASS Flood fill respects boundaries; undo/redo includes blocking
+PASS BFS respects occupancy, obstacles, range and turn ownership
+PASS Damage, attack limits, victory and save validation
+PASS Small maps spawn distinct units and reject insufficient walkable area
+PASS Main FE tables and all original sprite/deployment records parse
+PASS Content registry validates package references and independent scenarios
+PASS Terrain water/flight restrictions, overlay precedence and weighted movement
+PASS Original combat math preserves integer ordering and limits
+PASS Every generated scenario creates valid units and weighted routes
+PASS Commands reject stale, wrong-team and impossible moves without mutation
+PASS AI difficulties use legal commands; deterministic journal and save replay
+PASS Loopback multiplayer assigns seats and rejects incompatible content/actor/revision
+PASS Volley AP/ammo, counterattack, reload and terrain defense are applied
+PASS Extension pack adds maps, characters, three teams and explicit asset versions
+PASS Three-team room synchronizes two clients and authority through a full round
+PASS RNG matches the installed Java runtime oracle and save replay retains the seed
+PASS Co-op alliances preserve ownership, prevent friendly attacks and share victory
+PASS Asset versions stay pinned when an on-disk override changes during a match
+PASS Expression DSL is bounded, deterministic and rejects host code
+PASS Skill cast preserves movement, AP cost and atomic move/action replay
+PASS Learning upgrades learned ranks normally, preserves both with cheats, and ignores levels only after learning
+PASS Interference targets enemies, ends activation and expires on owner turns
+PASS Both satellite items execute expressions with correct targets and consumable flags
+PASS New skill and reusable non-final item need configuration only
+PASS Weapon overlays and legal attack previews share range and obstruction checks
+PASS Original double volley and repair resolve through declarative hooks
+PASS Skill/item effects and action flags survive authoritative room synchronization
+PASS Area attack accepts an empty aim, resolves shared footprint and spends one shot
+PASS Primary Z83 grenade mode fires 4–6 cells and splashes a five-cell cross
+PASS Directional area rotates and aim blockage samples the adjacent cell
+PASS Alternate weapon bypasses range and chained AP costs floor at zero
+PASS Defender can choose a shield or decline counterattacking
+PASS LAN attack waits for the defending seat and applies only its choice
+PASS Scenario victory expressions trigger after the configured round and replay
+PASS Area primary can repeat at zero AP; alternate area weapon is single target
+PASS Reordering after acting and outside owner turn preserves weapon state and replay
+AUDIT: 128 characters, 31 machines, 47 skills, 67 weapons/shields, 6 items, 16 maps, 230 deployment records, 182 unknown FE bytes
+PASS Audit completeness of the existing catalog, maps and deployment imports
+PASS Zero movement displays only the origin even on free terrain
+PASS Legacy feedback offsets bounce and hold using integer frame updates
+PASS Attack menu counts only reachable hostile targets, including splash
+PASS Host auto advance checks readiness and revision for another team
+PASS Original campaign scripts decode completely and dialogue runs stay scoped
+PASS Campaign snapshot owns points, optional units and consumable amounts
+PASS Shared, free and campaign scene triggers fire once and replay atomically
+PASS Original HP and AP supplies reject a full relevant resource
+PASS Campaign weapon hits award a level and points through replay
+PASS Fourth repair covers only the surrounding nine friendly cells and keeps the action
+PASS Idle autopilot trains several skills before spending its action
+PASS Autopilot weighs finishing a target against repair action cost and next-turn AP
+PASS Autopilot recognizes combined enemy fire, including an enemy that must move first
+PASS Untimed autopilot moves a unit without counterfire behind a battle-ready teammate
+PASS Easy and normal AI use repair but do not activate offensive skills
+PASS Hard AI repairs allies and itself before attacking, and reloads before moving
+PASS Hard AI activates a combat skill, attacks afterwards and can disrupt an enemy
+PASS Practice autopilot trains the lowest-level permanent pilot before veterans
+PASS Original active skill grants 15 experience in campaign through replay
+PASS Campaign growth exceeds the former level, points and attribute caps
+PASS Campaign stock, independent upgrades and loadout deploy from the campaign save
+PASS Weapon batches price five consecutive levels and unrestricted warehouse equip preserves stored stats
+PASS Local cheats restore resources, lift post-move fire restrictions and replay
+PASS HP cheat revives at a legal cell and awards only actual friendly recovery
+PASS Enemy wipe can defer completion, advance friendly rounds and pick up equipment
+PASS Practice 3 chooses and reloads the stronger original rocket against an isolated target
+PASS Autopilot protects a friend and uses an empty aim cell for a splash-only shot
+PASS Friendly-fire protection works with available area patterns
+PASS Area hits award friendly-fire experience without giving the enemy XP
+PASS Practice 9 deploys twenty different stationary unarmed targets in both modes
+PASS Practice 8 supports default and saved deployment, turns up reserves, and requires the escort
+PASS Campaign completion advances exactly one stage on authoritative victory
+PASS Primary prologue portraits, missiles and every map's treasure and practice reward load
+PASS Free growth, uncapped upgrades and warehouse preserve save state and funds
+PASS Cheat can edit any attribute and learn off-frame skills while temporary actors remain temporary
+PASS Primary m0 supply crate is a weapon target and moves its exact drop to the warehouse
+PASS Primary oil barrel breaks and damages both teams only on the four neighboring tiles
+PASS All ten story battles inherit the roster and settle in chapter order
+PASS Cleared campaign stages can be replayed without recruiting new characters
+PASS Final chapter replay keeps dormant reinforcements and their scheduled dialogue
+PASS Paired modes share one store item, ammunition and upgrade in practice
+PASS Game defaults can be edited in a validated, separately fingerprinted overlay
+PASS Interaction 4 and Combo 3 fire all four weapon slots twice in order
+PASS Emperor strike cannon fires Interaction 4 through repeated war spirit until the target dies
+PASS A depleted consumable is removed and cannot be reloaded
+PASS Normal skill list unlocks by promotion and keeps the upgrade prerequisite
+PASS Free recruits from an enemy template persist in clear replays and practice
+PASS Objective victory remains finishable while continuing with enemies still present
+PASS A dormant story unit slides off an occupied entry cell on reveal
+PASS Campaign load can adopt edited definitions after an explicit decision
+PASS Weapon range and impact masks save and reload every cell of the editor
+PASS Editable scene triggers cross a region, update objectives and replay deterministically
+PASS Original scene override keeps the harbor script and edits its trigger in a validated draft
+PASS Default pack contains all primary scene sources and the unified timelines
+95 passed, 0 failed

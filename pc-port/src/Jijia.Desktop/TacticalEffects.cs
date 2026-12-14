@@ -29,11 +29,16 @@ public sealed partial class TacticalForm
     private readonly Queue<string> pendingAllocations = new();
     private sealed record PickupBanner(string Message, int ItemType, long Start, long End, string? ReloadWeapon = null);
     private readonly List<PickupBanner> pickupBanners = [];
+    private readonly SolidBrush bannerBackdropBrush = new(Color.FromArgb(0x39, 0x59, 0x59));
+    private readonly List<string> expiredExplosions = [];
+    private Bitmap? cachedTurnBanner;
+    private (bool Friendly, int Round, Size Viewport, float Scale) cachedTurnBannerKey;
+
     private void DrawLevelBanner(Graphics graphics, long now)
     {
         levelBanners.RemoveAll(entry => entry.End <= now);
         if (levelBanners.LastOrDefault(entry => entry.Start <= now) is not { } level) return;
-        using var font = new Font("Microsoft YaHei UI", 13 * canvas.Zoom, FontStyle.Bold, GraphicsUnit.Pixel);
+        var font = CachedFont(13 * canvas.Zoom, FontStyle.Bold);
         string text = $"{battleArt.LevelTitle}  {level.Name}\n等级 {level.Before} → 等级 {level.After}" +
             (level.NewSkill ? "\n（获得新技能）" : "");
         var extent = TextRenderer.MeasureText(text, font, Size.Empty, TextFormatFlags.NoPadding);
@@ -60,7 +65,7 @@ public sealed partial class TacticalForm
         pickupBanners.RemoveAll(entry => entry.End <= now);
         if (pickupBanners.FirstOrDefault(entry => entry.Start <= now) is not { } reward) return;
         float scale = canvas.Zoom;
-        using var font = new Font("Microsoft YaHei UI", 13 * scale, FontStyle.Regular, GraphicsUnit.Pixel);
+        var font = CachedFont(13 * scale, FontStyle.Regular);
         const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
         string heading = reward.ReloadWeapon ?? battleArt.PickupTitle;
         var title = TextRenderer.MeasureText(graphics, heading, font, Size.Empty, flags);
@@ -73,8 +78,7 @@ public sealed partial class TacticalForm
         int rowHeight = Math.Max(message.Height, iconHeight);
         int width = Math.Max(title.Width, message.Width + space) + Px(16), height = title.Height + rowHeight + Px(12);
         var box = new Rectangle((canvas.Width - width) / 2, (canvas.Height - height) / 2, width, height);
-        using var background = new SolidBrush(Color.FromArgb(0x39, 0x59, 0x59));
-        graphics.FillRectangle(background, box);
+        graphics.FillRectangle(bannerBackdropBrush, box);
         if (reward.ReloadWeapon != null) menuArt.DrawLabelFrame(graphics, box, scale, sides: false);
         else graphics.DrawRectangle(Pens.Black, box.X, box.Y, box.Width - 1, box.Height - 1);
         TextRenderer.DrawText(graphics, heading, font, new Point(box.X + (width - title.Width) / 2, box.Y + Px(4)), Color.Yellow, flags);
@@ -166,9 +170,24 @@ public sealed partial class TacticalForm
     private void DrawExplosions(Graphics graphics, long now)
     {
         float tile = canvas.Map.TileSize * canvas.Zoom;
-        foreach (var expired in explosions.Where(pair => pair.Value.End <= now).Select(pair => pair.Key).ToArray()) explosions.Remove(expired);
+        if (explosions.Count > 0)
+        {
+            expiredExplosions.Clear();
+            foreach (var pair in explosions)
+                if (pair.Value.End <= now) expiredExplosions.Add(pair.Key);
+            foreach (var expired in expiredExplosions) explosions.Remove(expired);
+        }
         impactEffects.RemoveAll(effect => effect.End <= now);
-        foreach (var entry in impactEffects.Concat(explosions.Values))
+        foreach (var entry in impactEffects)
+        {
+            if (now < entry.Start || now >= entry.End) continue;
+            long tick = (now - entry.Start) / LegacyFloatMotion.TickMilliseconds;
+            if (entry.ExtendedFirstFrame) tick = Math.Max(0, tick - 2);
+            sprites.Draw(graphics, "99", entry.Action, tick,
+                canvas.Pan.X + (entry.X + .5f) * tile, canvas.Pan.Y + (entry.Y + 1) * tile,
+                tile / 24, loop: false);
+        }
+        foreach (var entry in explosions.Values)
         {
             if (now < entry.Start || now >= entry.End) continue;
             long tick = (now - entry.Start) / LegacyFloatMotion.TickMilliseconds;
@@ -188,10 +207,25 @@ public sealed partial class TacticalForm
 
     private void DrawTurnBanner(Graphics graphics, TurnBanner banner, Size viewport, float scale)
     {
+        if (viewport.Width <= 0 || viewport.Height <= 0) return;
+        var key = (banner.Friendly, banner.Round, viewport, scale);
+        if (cachedTurnBanner == null || cachedTurnBannerKey != key)
+        {
+            cachedTurnBanner?.Dispose();
+            cachedTurnBanner = new Bitmap(viewport.Width, viewport.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            cachedTurnBannerKey = key;
+            using var surface = Graphics.FromImage(cachedTurnBanner);
+            RenderTurnBanner(surface, banner, viewport, scale);
+        }
+        graphics.DrawImageUnscaled(cachedTurnBanner, 0, 0);
+    }
+
+    private void RenderTurnBanner(Graphics graphics, TurnBanner banner, Size viewport, float scale)
+    {
         int Px(int value) => Math.Max(1, (int)Math.Round(value * scale));
         string title = banner.Friendly ? battleArt.AllyTurn : battleArt.EnemyTurn;
         string subtitle = battleArt.RoundFormat.Replace("%U", banner.Round.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
-        using var font = new Font("Microsoft YaHei UI", 12 * scale, FontStyle.Regular, GraphicsUnit.Pixel);
+        var font = CachedFont(12 * scale, FontStyle.Regular);
         const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         int width = TextRenderer.MeasureText(graphics, title, font, Size.Empty, flags).Width + Px(30);
         if (banner.Friendly) width = Math.Max(width, TextRenderer.MeasureText(graphics, subtitle, font, Size.Empty, flags).Width + Px(12));

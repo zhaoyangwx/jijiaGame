@@ -1,0 +1,6 @@
+  正在确定要还原的项目…
+  已还原 C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\Jijia.Desktop.csproj (用时 242 毫秒)。
+  1 个项目(共 2 个)是最新的，无法还原。
+  Jijia.Core -> C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Core\bin\Release\net10.0\Jijia.Core.dll
+  Jijia.Desktop -> C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\bin\Release\net10.0-windows\Jijia.Desktop.dll
+  Jijia.Desktop -> C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\outputs\app-v0.6.57\

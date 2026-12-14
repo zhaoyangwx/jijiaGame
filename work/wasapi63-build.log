@@ -1,0 +1,5 @@
+  正在确定要还原的项目…
+  已还原 C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Core\Jijia.Core.csproj (用时 146 毫秒)。
+  已还原 C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\Jijia.Desktop.csproj (用时 1.24 秒)。
+  Jijia.Core -> C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Core\bin\Release\net10.0\Jijia.Core.dll
+CSC : error CS2012: 无法打开“C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\obj\Release\net10.0-windows\Jijia.Desktop.dll”以进行写入 - Access to the path 'C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\obj\Release\net10.0-windows\Jijia.Desktop.dll' is denied. [C:\Users\Administrator\Source\Repos\jijiaGame\pc-port\src\Jijia.Desktop\Jijia.Desktop.csproj]

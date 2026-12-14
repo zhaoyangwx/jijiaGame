@@ -1,0 +1,9 @@
+menu dispatch ms=2406.9
+battle dispatch ms=2319.4
+enemy dispatch ms=2660.3
+ally dispatch ms=2335.4
+rapid dispatch ms=5173.3
+mute dispatch ms=58.8
+unmute dispatch ms=829.1
+return dispatch ms=2277.0
+exit dispatch ms=139.4
